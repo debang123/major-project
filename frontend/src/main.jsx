@@ -3,7 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {Bot,CheckCircle2,Lock,Send,Sparkles,Target} from 'lucide-react';
 import './style.css';
 import './polish.css';
-const API='http://127.0.0.1:8000/api';
+const API = `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/api`;
 async function request(path,method='GET',body){const r=await fetch(API+path,{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});const d=await r.json();if(!r.ok)throw Error(d.detail||'Request failed');return d}
 function Metric({label,value,sub}){return <div className="metric"><small>{label}</small><strong>{value}</strong><span>{sub}</span></div>}
 function App(){
