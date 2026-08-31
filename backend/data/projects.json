@@ -1,0 +1,260 @@
+{
+  "HTML": [
+    {
+      "title": "Personal Resume Page",
+      "description": "Create a static webpage highlighting your experience and profile using semantic HTML tags.",
+      "difficulty": "Beginner",
+      "estimated_hours": 3
+    }
+  ],
+  "CSS": [
+    {
+      "title": "Responsive Product Card Grid",
+      "description": "Design a responsive grid layout of shop items using Flexbox and CSS Grid with hover transition effects.",
+      "difficulty": "Beginner",
+      "estimated_hours": 4
+    }
+  ],
+  "JavaScript": [
+    {
+      "title": "Interactive Expense Tracker",
+      "description": "Build an app to add, view, and calculate expenses stored in LocalStorage.",
+      "difficulty": "Beginner",
+      "estimated_hours": 6
+    },
+    {
+      "title": "Word Typing Speed Tester",
+      "description": "Create a typing test that counts words per minute and character accuracy dynamically.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 10
+    }
+  ],
+  "TypeScript": [
+    {
+      "title": "Typed Inventory Management Library",
+      "description": "Write a strongly typed system in TS with interfaces, generics, and namespaces to track stock.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 6
+    }
+  ],
+  "React": [
+    {
+      "title": "Weather Dashboard",
+      "description": "Create a React app using hooks to search for weather by city and display dynamic weather cards.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 10
+    },
+    {
+      "title": "Task Planner Kanban Board",
+      "description": "Build a drag-and-drop workflow tracking board with customizable task columns.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 15
+    }
+  ],
+  "State Management": [
+    {
+      "title": "E-Commerce Shopping Cart",
+      "description": "Construct a product store utilizing Redux Toolkit or Zustand to coordinate cart updates across independent pages.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 12
+    }
+  ],
+  "REST APIs": [
+    {
+      "title": "Public API Explorer",
+      "description": "Design a page that fetches and filters items from the Github public API, displaying user profiles and repo lists.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 6
+    }
+  ],
+  "Testing": [
+    {
+      "title": "Tested Auth Utility",
+      "description": "Write a login authentication helper library and achieve 95% unit test coverage using Jest.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 8
+    }
+  ],
+  "Deployment": [
+    {
+      "title": "Deployed Static Portfolio",
+      "description": "Deploy a frontend project on Vercel or Netlify, setting up continuous deployments from a GitHub repo.",
+      "difficulty": "Beginner",
+      "estimated_hours": 2
+    }
+  ],
+  "Git": [
+    {
+      "title": "Collaborative Repo Simulation",
+      "description": "Create a test repository, make branches, generate merge conflicts locally, and resolve them using git rebase.",
+      "difficulty": "Beginner",
+      "estimated_hours": 2
+    }
+  ],
+  "Python Basics": [
+    {
+      "title": "Command-line Task Manager",
+      "description": "Build a CLI script allowing users to add, delete, and list tasks saved to a local text file.",
+      "difficulty": "Beginner",
+      "estimated_hours": 4
+    }
+  ],
+  "OOP": [
+    {
+      "title": "RPG Text Battle Engine",
+      "description": "Design a console-based battle system using python classes, encapsulation, inheritance, and polymorphism for game characters.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 8
+    }
+  ],
+  "SQL": [
+    {
+      "title": "Library Catalog Schema",
+      "description": "Define database tables for books, authors, and borrows, write composite JOIN queries, and verify indexes.",
+      "difficulty": "Beginner",
+      "estimated_hours": 5
+    }
+  ],
+  "Pandas": [
+    {
+      "title": "Sales Report Generator",
+      "description": "Read multi-sheet CSV transaction records, group sales by categories/months, handle empty cells, and output summary sheets.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 6
+    }
+  ],
+  "Data Visualization": [
+    {
+      "title": "Covid-19 Global Analytics Dashboard",
+      "description": "Plot trends, heatmap regions, and draw comparison histograms using Seaborn and Plotly charts.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 8
+    }
+  ],
+  "Statistics": [
+    {
+      "title": "A/B Testing Sign-up Experiment Analysis",
+      "description": "Given landing page variant logs, calculate p-values, z-scores, confidence intervals, and write a summary report.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 10
+    }
+  ],
+  "Machine Learning Basics": [
+    {
+      "title": "House Price Prediction",
+      "description": "Clean a housing dataset, extract key features, fit a Linear Regression model, and evaluate performance using RMSE.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 12
+    },
+    {
+      "title": "Customer Churn Classifier",
+      "description": "Build a Random Forest classifier to identify customers at risk of cancellation, tuning hyper-parameters with GridSearch.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 15
+    }
+  ],
+  "Neural Networks": [
+    {
+      "title": "MNIST Digit Classifier from Scratch",
+      "description": "Implement forward and backward propagation formulas manually to classify handwritten numbers.",
+      "difficulty": "Advanced",
+      "estimated_hours": 15
+    }
+  ],
+  "Deep Learning": [
+    {
+      "title": "Image Classifier Transfer Learning",
+      "description": "Train a pre-trained network to categorize food items from a custom image dataset.",
+      "difficulty": "Advanced",
+      "estimated_hours": 18
+    }
+  ],
+  "PyTorch": [
+    {
+      "title": "Sentiment Classifier",
+      "description": "Build a PyTorch network using embedding layers and LSTM cells to predict movie review polarities.",
+      "difficulty": "Advanced",
+      "estimated_hours": 16
+    }
+  ],
+  "Large Language Models": [
+    {
+      "title": "Chatbot with Memory Buffer",
+      "description": "Integrate an open-source LLM client to sustain conversations, preserving key discussion history contextually.",
+      "difficulty": "Advanced",
+      "estimated_hours": 12
+    }
+  ],
+  "Retrieval Augmented Generation": [
+    {
+      "title": "PDF Document Q&A Bot",
+      "description": "Create a system that processes PDF files, chunks text into a vector store, and uses RAG to answer queries grounded in the file.",
+      "difficulty": "Advanced",
+      "estimated_hours": 20
+    }
+  ],
+  "Prompt Engineering": [
+    {
+      "title": "AI Assistant System Prompts Builder",
+      "description": "Author structured system templates for different personas and test outputs systematically against safety guardrails.",
+      "difficulty": "Beginner",
+      "estimated_hours": 3
+    }
+  ],
+  "Docker": [
+    {
+      "title": "Dockerized Web App Stack",
+      "description": "Write Dockerfiles for a frontend and backend, configuring a compose file to spin up databases together.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 5
+    }
+  ],
+  "Kubernetes": [
+    {
+      "title": "Microservice Deployment Cluster",
+      "description": "Deploy a multi-service web app, defining YAML manifests for rolling-update Deployments, Services, and Ingress routing.",
+      "difficulty": "Advanced",
+      "estimated_hours": 15
+    }
+  ],
+  "CI/CD": [
+    {
+      "title": "Lint, Test, and Deploy Pipeline",
+      "description": "Construct a GitHub actions YAML workflow triggered on PR events to check styles, run tests, and publish to hosting.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 6
+    }
+  ],
+  "AWS Basics": [
+    {
+      "title": "Static Web Hosting and CDN Setup",
+      "description": "Configure S3 bucket page hosting, distribute content globally via CloudFront CDN, and set up secure SSL certificates.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 5
+    }
+  ],
+  "Network Security": [
+    {
+      "title": "Packet Capture Port Scanner",
+      "description": "Write a Python script that analyzes networks, lists open ports, and flags potential security exposures.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 10
+    }
+  ],
+  "React Native": [
+    {
+      "title": "Daily Habit Tracker App",
+      "description": "Build a React Native app with checklists, custom streak counts, and reminders using local push notifications.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 15
+    }
+  ],
+  "Flutter": [
+    {
+      "title": "Cryptocurrency Tracker Mobile App",
+      "description": "Develop a Dart app fetching live coin price tickers and plotting chart histories in Flutter.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 12
+    }
+  ]
+}

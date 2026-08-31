@@ -1,0 +1,370 @@
+{
+  "HTML": [
+    {
+      "title": "MDN HTML Basics",
+      "type": "Documentation",
+      "difficulty": "Beginner",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML",
+      "estimated_hours": 5
+    },
+    {
+      "title": "W3Schools HTML Tutorial",
+      "type": "Tutorial",
+      "difficulty": "Beginner",
+      "url": "https://www.w3schools.com/html/",
+      "estimated_hours": 8
+    }
+  ],
+  "CSS": [
+    {
+      "title": "MDN Learn CSS",
+      "type": "Documentation",
+      "difficulty": "Beginner",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS",
+      "estimated_hours": 12
+    },
+    {
+      "title": "CSS Diner - Interactive Selector game",
+      "type": "Practice",
+      "difficulty": "Beginner",
+      "url": "https://flukeout.github.io/",
+      "estimated_hours": 2
+    }
+  ],
+  "JavaScript": [
+    {
+      "title": "MDN JavaScript Guide",
+      "type": "Documentation",
+      "difficulty": "Beginner",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "estimated_hours": 20
+    },
+    {
+      "title": "JavaScript.info - The Modern JS Tutorial",
+      "type": "Tutorial",
+      "difficulty": "Intermediate",
+      "url": "https://javascript.info/",
+      "estimated_hours": 25
+    }
+  ],
+  "TypeScript": [
+    {
+      "title": "TypeScript for New Programmers",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html",
+      "estimated_hours": 10
+    }
+  ],
+  "React": [
+    {
+      "title": "React.dev Quick Start",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://react.dev/learn",
+      "estimated_hours": 8
+    },
+    {
+      "title": "Scrimba - Learn React for Free",
+      "type": "Courses",
+      "difficulty": "Intermediate",
+      "url": "https://scrimba.com/learn/learnreact",
+      "estimated_hours": 15
+    }
+  ],
+  "State Management": [
+    {
+      "title": "Redux Toolkit Getting Started",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://redux-toolkit.js.org/introduction/getting-started",
+      "estimated_hours": 10
+    },
+    {
+      "title": "Zustand Github & Quickstart",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://github.com/pmndrs/zustand",
+      "estimated_hours": 4
+    }
+  ],
+  "REST APIs": [
+    {
+      "title": "What is a REST API? - MDN Web Docs",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/REST",
+      "estimated_hours": 3
+    },
+    {
+      "title": "FreeCodeCamp - REST API Tutorial",
+      "type": "Tutorial",
+      "difficulty": "Intermediate",
+      "url": "https://www.freecodecamp.org/news/rest-api-design-best-practices-build-a-rest-api/",
+      "estimated_hours": 6
+    }
+  ],
+  "Testing": [
+    {
+      "title": "Jest Getting Started",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://jestjs.io/docs/getting-started",
+      "estimated_hours": 6
+    },
+    {
+      "title": "Testing Library Core Concepts",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://testing-library.com/docs/guiding-principles/",
+      "estimated_hours": 4
+    }
+  ],
+  "Deployment": {
+    "title": "Netlify/Vercel Deployment Guide",
+    "type": "Tutorial",
+    "difficulty": "Intermediate",
+    "url": "https://docs.netlify.com/cli/get-started/",
+    "estimated_hours": 3
+  },
+  "Git": [
+    {
+      "title": "Git Handbook - Github Guide",
+      "type": "Documentation",
+      "difficulty": "Beginner",
+      "url": "https://docs.github.com/en/get-started/using-git/about-git",
+      "estimated_hours": 4
+    },
+    {
+      "title": "Git Branching Game (Interactive)",
+      "type": "Practice",
+      "difficulty": "Beginner",
+      "url": "https://learngitbranching.js.org/",
+      "estimated_hours": 4
+    }
+  ],
+  "Python Basics": [
+    {
+      "title": "Python.org Tutorial",
+      "type": "Documentation",
+      "difficulty": "Beginner",
+      "url": "https://docs.python.org/3/tutorial/index.html",
+      "estimated_hours": 15
+    },
+    {
+      "title": "Kaggle Python Course",
+      "type": "Courses",
+      "difficulty": "Beginner",
+      "url": "https://www.kaggle.com/learn/python",
+      "estimated_hours": 5
+    }
+  ],
+  "OOP": [
+    {
+      "title": "Real Python OOP guide",
+      "type": "Tutorial",
+      "difficulty": "Intermediate",
+      "url": "https://realpython.com/python3-object-oriented-programming/",
+      "estimated_hours": 8
+    }
+  ],
+  "SQL": [
+    {
+      "title": "Select Star SQL",
+      "type": "Practice",
+      "difficulty": "Beginner",
+      "url": "https://selectstarsql.com/",
+      "estimated_hours": 6
+    },
+    {
+      "title": "SQLZoo Interactive Exercises",
+      "type": "Practice",
+      "difficulty": "Beginner",
+      "url": "https://sqlzoo.net/wiki/SQL_Tutorial",
+      "estimated_hours": 8
+    }
+  ],
+  "Pandas": [
+    {
+      "title": "Kaggle Pandas Course",
+      "type": "Courses",
+      "difficulty": "Intermediate",
+      "url": "https://www.kaggle.com/learn/pandas",
+      "estimated_hours": 4
+    },
+    {
+      "title": "Pandas Getting Started Guide",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://pandas.pydata.org/docs/getting_started/index.html",
+      "estimated_hours": 6
+    }
+  ],
+  "NumPy": [
+    {
+      "title": "NumPy Absolute Beginner Tutorial",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://numpy.org/doc/stable/user/absolute_beginners.html",
+      "estimated_hours": 5
+    }
+  ],
+  "Data Visualization": [
+    {
+      "title": "Seaborn Tutorial",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://seaborn.pydata.org/tutorial.html",
+      "estimated_hours": 6
+    },
+    {
+      "title": "Kaggle Data Visualization Course",
+      "type": "Courses",
+      "difficulty": "Intermediate",
+      "url": "https://www.kaggle.com/learn/data-visualization",
+      "estimated_hours": 4
+    }
+  ],
+  "Statistics": [
+    {
+      "title": "OpenIntro Statistics Book",
+      "type": "Documentation",
+      "difficulty": "Beginner",
+      "url": "https://www.openintro.org/book/os/",
+      "estimated_hours": 30
+    }
+  ],
+  "Machine Learning Basics": [
+    {
+      "title": "Scikit-Learn Getting Started",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://scikit-learn.org/stable/getting_started.html",
+      "estimated_hours": 6
+    },
+    {
+      "title": "Kaggle Intro to Machine Learning",
+      "type": "Courses",
+      "difficulty": "Intermediate",
+      "url": "https://www.kaggle.com/learn/intro-to-machine-learning",
+      "estimated_hours": 5
+    }
+  ],
+  "Neural Networks": [
+    {
+      "title": "But what is a neural network? (3Blue1Brown)",
+      "type": "Videos",
+      "difficulty": "Intermediate",
+      "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+      "estimated_hours": 2
+    }
+  ],
+  "Deep Learning": [
+    {
+      "title": "Fast.ai Practical Deep Learning for Coders",
+      "type": "Courses",
+      "difficulty": "Advanced",
+      "url": "https://course.fast.ai/",
+      "estimated_hours": 40
+    }
+  ],
+  "PyTorch": [
+    {
+      "title": "PyTorch Tutorials",
+      "type": "Documentation",
+      "difficulty": "Advanced",
+      "url": "https://pytorch.org/tutorials/",
+      "estimated_hours": 15
+    }
+  ],
+  "Large Language Models": [
+    {
+      "title": "Andrej Karpathy - Intro to Large Language Models",
+      "type": "Videos",
+      "difficulty": "Advanced",
+      "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+      "estimated_hours": 2
+    }
+  ],
+  "Retrieval Augmented Generation": [
+    {
+      "title": "LangChain RAG Quickstart",
+      "type": "Documentation",
+      "difficulty": "Advanced",
+      "url": "https://python.langchain.com/v0.2/docs/tutorials/rag/",
+      "estimated_hours": 6
+    }
+  ],
+  "Prompt Engineering": [
+    {
+      "title": "Prompt Engineering Guide",
+      "type": "Documentation",
+      "difficulty": "Beginner",
+      "url": "https://www.promptingguide.ai/",
+      "estimated_hours": 5
+    }
+  ],
+  "Docker": [
+    {
+      "title": "Docker Getting Started Guide",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://docs.docker.com/get-started/",
+      "estimated_hours": 6
+    }
+  ],
+  "Kubernetes": [
+    {
+      "title": "Kubernetes Basics Tutorial",
+      "type": "Tutorial",
+      "difficulty": "Advanced",
+      "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+      "estimated_hours": 8
+    }
+  ],
+  "CI/CD": [
+    {
+      "title": "GitHub Actions Quickstart",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://docs.github.com/en/actions/writing-workflows/quickstart",
+      "estimated_hours": 4
+    }
+  ],
+  "AWS Basics": [
+    {
+      "title": "AWS Cloud Practitioner Essentials",
+      "type": "Courses",
+      "difficulty": "Intermediate",
+      "url": "https://aws.amazon.com/training/digital/aws-cloud-practitioner-essentials/",
+      "estimated_hours": 6
+    }
+  ],
+  "Network Security": [
+    {
+      "title": "CompTIA Security+ Course - Professor Messer",
+      "type": "Videos",
+      "difficulty": "Intermediate",
+      "url": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video-index/",
+      "estimated_hours": 20
+    }
+  ],
+  "React Native": [
+    {
+      "title": "React Native Express",
+      "type": "Tutorial",
+      "difficulty": "Intermediate",
+      "url": "https://www.reactnativeexpress.com/",
+      "estimated_hours": 10
+    }
+  ],
+  "Flutter": [
+    {
+      "title": "Flutter Codelabs",
+      "type": "Tutorial",
+      "difficulty": "Intermediate",
+      "url": "https://docs.flutter.dev/reference/tutorials",
+      "estimated_hours": 12
+    }
+  ]
+}

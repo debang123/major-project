@@ -1,0 +1,32 @@
+{
+  "Frontend Developer": {
+    "required_skills": ["HTML", "CSS", "JavaScript", "TypeScript", "React", "State Management", "REST APIs", "Testing", "Deployment"]
+  },
+  "Backend Developer": {
+    "required_skills": ["Python Basics", "SQL", "Databases", "REST APIs", "Docker", "Git", "Security Basics", "Testing", "CI/CD"]
+  },
+  "Full Stack Developer": {
+    "required_skills": ["HTML", "CSS", "JavaScript", "React", "Python Basics", "SQL", "REST APIs", "Databases", "Deployment", "Git"]
+  },
+  "Data Scientist": {
+    "required_skills": ["Python Basics", "SQL", "Pandas", "NumPy", "Data Visualization", "Statistics", "Machine Learning Basics", "Supervised Learning", "Unsupervised Learning"]
+  },
+  "Data Analyst": {
+    "required_skills": ["Excel for Analytics", "SQL", "Tableau", "Power BI", "Statistics", "Data Visualization", "Pandas", "Data Cleaning"]
+  },
+  "Machine Learning Engineer": {
+    "required_skills": ["Python Basics", "Pandas", "NumPy", "Statistics", "Machine Learning Basics", "Supervised Learning", "Unsupervised Learning", "Neural Networks", "Deep Learning", "PyTorch"]
+  },
+  "AI Engineer": {
+    "required_skills": ["Python Basics", "REST APIs", "Machine Learning Basics", "Neural Networks", "Deep Learning", "Natural Language Processing", "Large Language Models", "Retrieval Augmented Generation", "Prompt Engineering"]
+  },
+  "Cloud Engineer": {
+    "required_skills": ["Linux Basics", "AWS Basics", "Docker", "Kubernetes", "CI/CD", "Infrastructure as Code", "Network Security"]
+  },
+  "Cybersecurity Analyst": {
+    "required_skills": ["Linux Basics", "Network Security", "Cryptography Basics", "Ethical Hacking", "Identity and Access Management", "Vulnerability Assessment", "Incident Response"]
+  },
+  "Mobile Developer": {
+    "required_skills": ["JavaScript", "TypeScript", "React Native", "Flutter", "Mobile UI Design", "REST APIs", "Git", "App Store Deployment"]
+  }
+}

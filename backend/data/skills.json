@@ -1,0 +1,282 @@
+{
+  "HTML": {
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "prerequisites": []
+  },
+  "CSS": {
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "prerequisites": []
+  },
+  "JavaScript": {
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "prerequisites": ["HTML", "CSS"]
+  },
+  "TypeScript": {
+    "category": "Web Development",
+    "difficulty": "Intermediate",
+    "prerequisites": ["JavaScript"]
+  },
+  "React": {
+    "category": "Web Development",
+    "difficulty": "Intermediate",
+    "prerequisites": ["HTML", "CSS", "JavaScript"]
+  },
+  "State Management": {
+    "category": "Web Development",
+    "difficulty": "Intermediate",
+    "prerequisites": ["React"]
+  },
+  "REST APIs": {
+    "category": "Web Development",
+    "difficulty": "Intermediate",
+    "prerequisites": ["JavaScript"]
+  },
+  "Testing": {
+    "category": "Web Development",
+    "difficulty": "Intermediate",
+    "prerequisites": ["JavaScript"]
+  },
+  "Deployment": {
+    "category": "Web Development",
+    "difficulty": "Intermediate",
+    "prerequisites": ["Git"]
+  },
+  "Git": {
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "prerequisites": []
+  },
+  "Python Basics": {
+    "category": "Python",
+    "difficulty": "Beginner",
+    "prerequisites": []
+  },
+  "OOP": {
+    "category": "Python",
+    "difficulty": "Intermediate",
+    "prerequisites": ["Python Basics"]
+  },
+  "File Handling": {
+    "category": "Python",
+    "difficulty": "Beginner",
+    "prerequisites": ["Python Basics"]
+  },
+  "Virtual Environments": {
+    "category": "Python",
+    "difficulty": "Beginner",
+    "prerequisites": ["Python Basics"]
+  },
+  "Databases": {
+    "category": "Python",
+    "difficulty": "Intermediate",
+    "prerequisites": ["SQL"]
+  },
+  "SQL": {
+    "category": "Data Science",
+    "difficulty": "Beginner",
+    "prerequisites": []
+  },
+  "Pandas": {
+    "category": "Data Science",
+    "difficulty": "Intermediate",
+    "prerequisites": ["Python Basics", "SQL"]
+  },
+  "NumPy": {
+    "category": "Data Science",
+    "difficulty": "Intermediate",
+    "prerequisites": ["Python Basics"]
+  },
+  "Data Cleaning": {
+    "category": "Data Science",
+    "difficulty": "Intermediate",
+    "prerequisites": ["Pandas"]
+  },
+  "Data Visualization": {
+    "category": "Data Science",
+    "difficulty": "Intermediate",
+    "prerequisites": ["Pandas", "NumPy"]
+  },
+  "Statistics": {
+    "category": "Data Science",
+    "difficulty": "Beginner",
+    "prerequisites": []
+  },
+  "Excel for Analytics": {
+    "category": "Data Analytics",
+    "difficulty": "Beginner",
+    "prerequisites": []
+  },
+  "Tableau": {
+    "category": "Data Analytics",
+    "difficulty": "Intermediate",
+    "prerequisites": ["Data Visualization"]
+  },
+  "Power BI": {
+    "category": "Data Analytics",
+    "difficulty": "Intermediate",
+    "prerequisites": ["Data Visualization"]
+  },
+  "A/B Testing": {
+    "category": "Data Analytics",
+    "difficulty": "Advanced",
+    "prerequisites": ["Statistics"]
+  },
+  "Machine Learning Basics": {
+    "category": "Machine Learning",
+    "difficulty": "Intermediate",
+    "prerequisites": ["Python Basics", "Statistics"]
+  },
+  "Supervised Learning": {
+    "category": "Machine Learning",
+    "difficulty": "Intermediate",
+    "prerequisites": ["Machine Learning Basics"]
+  },
+  "Unsupervised Learning": {
+    "category": "Machine Learning",
+    "difficulty": "Intermediate",
+    "prerequisites": ["Machine Learning Basics"]
+  },
+  "Model Evaluation": {
+    "category": "Machine Learning",
+    "difficulty": "Intermediate",
+    "prerequisites": ["Machine Learning Basics"]
+  },
+  "Feature Engineering": {
+    "category": "Machine Learning",
+    "difficulty": "Advanced",
+    "prerequisites": ["Pandas", "Machine Learning Basics"]
+  },
+  "Neural Networks": {
+    "category": "AI",
+    "difficulty": "Advanced",
+    "prerequisites": ["Python Basics", "Statistics", "Machine Learning Basics"]
+  },
+  "Deep Learning": {
+    "category": "AI",
+    "difficulty": "Advanced",
+    "prerequisites": ["Neural Networks"]
+  },
+  "PyTorch": {
+    "category": "AI",
+    "difficulty": "Advanced",
+    "prerequisites": ["Python Basics", "Deep Learning"]
+  },
+  "TensorFlow": {
+    "category": "AI",
+    "difficulty": "Advanced",
+    "prerequisites": ["Python Basics", "Deep Learning"]
+  },
+  "Natural Language Processing": {
+    "category": "AI",
+    "difficulty": "Advanced",
+    "prerequisites": ["Python Basics", "Deep Learning"]
+  },
+  "Computer Vision": {
+    "category": "AI",
+    "difficulty": "Advanced",
+    "prerequisites": ["Python Basics", "Deep Learning"]
+  },
+  "Large Language Models": {
+    "category": "AI",
+    "difficulty": "Advanced",
+    "prerequisites": ["Natural Language Processing"]
+  },
+  "Retrieval Augmented Generation": {
+    "category": "AI",
+    "difficulty": "Advanced",
+    "prerequisites": ["Large Language Models", "REST APIs"]
+  },
+  "Prompt Engineering": {
+    "category": "AI",
+    "difficulty": "Beginner",
+    "prerequisites": []
+  },
+  "Linux Basics": {
+    "category": "Cloud Computing",
+    "difficulty": "Beginner",
+    "prerequisites": []
+  },
+  "AWS Basics": {
+    "category": "Cloud Computing",
+    "difficulty": "Intermediate",
+    "prerequisites": ["Linux Basics"]
+  },
+  "Docker": {
+    "category": "Cloud Computing",
+    "difficulty": "Intermediate",
+    "prerequisites": ["Linux Basics"]
+  },
+  "Kubernetes": {
+    "category": "Cloud Computing",
+    "difficulty": "Advanced",
+    "prerequisites": ["Docker"]
+  },
+  "CI/CD": {
+    "category": "Cloud Computing",
+    "difficulty": "Intermediate",
+    "prerequisites": ["Git"]
+  },
+  "Infrastructure as Code": {
+    "category": "Cloud Computing",
+    "difficulty": "Advanced",
+    "prerequisites": ["AWS Basics"]
+  },
+  "Network Security": {
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "prerequisites": ["Linux Basics"]
+  },
+  "Cryptography Basics": {
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "prerequisites": ["Statistics"]
+  },
+  "Ethical Hacking": {
+    "category": "Cybersecurity",
+    "difficulty": "Advanced",
+    "prerequisites": ["Network Security", "Linux Basics"]
+  },
+  "Identity and Access Management": {
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "prerequisites": []
+  },
+  "Vulnerability Assessment": {
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "prerequisites": ["Network Security"]
+  },
+  "Incident Response": {
+    "category": "Cybersecurity",
+    "difficulty": "Advanced",
+    "prerequisites": ["Network Security"]
+  },
+  "React Native": {
+    "category": "Mobile Development",
+    "difficulty": "Intermediate",
+    "prerequisites": ["React", "TypeScript"]
+  },
+  "Flutter": {
+    "category": "Mobile Development",
+    "difficulty": "Intermediate",
+    "prerequisites": ["JavaScript"]
+  },
+  "Mobile UI Design": {
+    "category": "Mobile Development",
+    "difficulty": "Beginner",
+    "prerequisites": []
+  },
+  "App Store Deployment": {
+    "category": "Mobile Development",
+    "difficulty": "Advanced",
+    "prerequisites": ["Mobile UI Design"]
+  },
+  "Security Basics": {
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "prerequisites": []
+  }
+}
