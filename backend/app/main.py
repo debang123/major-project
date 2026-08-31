@@ -8,7 +8,7 @@ from . import engine
 @asynccontextmanager
 async def lifespan(app): init_db(); yield
 app=FastAPI(title="HCL LearnPath AI",version="2.0",lifespan=lifespan)
-app.add_middleware(CORSMiddleware,allow_origins=["http://localhost:5173","http://127.0.0.1:5173","https://pathmind-ai-uye0.onrender.com"],allow_methods=["*"],allow_headers=["*"])
+app.add_middleware(CORSMiddleware,allow_origins=["http://localhost:5173","http://127.0.0.1:5173","https://pathmind-ai-8g9k.onrender.com"],allow_methods=["*"],allow_headers=["*"])
 class Onboard(BaseModel): message:str=Field(min_length=3)
 class Learner(BaseModel): name:str="Learner"; background:str=""; goal:str=Field(min_length=3); target_role:str|None=None; experience:str="Beginner"; interests:list[str]=[]; preferences:dict={}; weekly_hours:int=Field(default=8,ge=1,le=80); timeline:str="6 months"; proficiencies:dict[str,float]={}
 class Answers(BaseModel): answers:dict={}
