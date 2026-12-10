@@ -26,7 +26,7 @@ _load_env_file()
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-DB_PATH = ROOT / "learnpath.db"
+DB_PATH = Path("/tmp/learnpath.db") if os.getenv("VERCEL") else ROOT / "learnpath.db"
 
 
 def connection():

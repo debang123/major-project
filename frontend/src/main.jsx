@@ -27,7 +27,9 @@ import {
 import './style.css';
 import './polish.css';
 
-const API = `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/api`;
+const isLocalHost =
+  typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const API = `${import.meta.env.VITE_API_URL || (isLocalHost ? 'http://127.0.0.1:8000' : '')}/api`;
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
 
 const ALL_ROLES = [
