@@ -1,0 +1,191 @@
+[
+  {
+    "id": "kb-rag-01",
+    "skill": "Retrieval Augmented Generation",
+    "topic": "RAG Architecture & Chunking",
+    "doc_type": "concept",
+    "title": "How Hybrid RAG Pipelines Work",
+    "content": "Retrieval-Augmented Generation (RAG) grounds LLM responses in external, up-to-date documents rather than relying solely on parametric weights. A production RAG pipeline splits documents into overlapping chunks (typically 300-600 tokens with 10-20% overlap), indexes them with both sparse lexical signals (BM25) and dense vector embeddings, fuses rankings via Reciprocal Rank Fusion (RRF), optionally reranks top candidates with a cross-encoder, and injects citations into the generation prompt.",
+    "key_takeaways": ["Chunk overlap prevents cutting sentences in half", "Hybrid BM25 + vector search catches both exact IDs/terms and semantic paraphrases", "Always cite source chunk IDs to reduce hallucinations"]
+  },
+  {
+    "id": "kb-rag-02",
+    "skill": "Retrieval Augmented Generation",
+    "topic": "RRF & Reranking",
+    "doc_type": "concept",
+    "title": "Reciprocal Rank Fusion (RRF) in Search",
+    "content": "Reciprocal Rank Fusion combines multiple ranked lists without needing score calibration. Each document gets score sum(1 / (k + rank_i)) where k is commonly 60. Documents appearing near the top of both BM25 lexical search and dense cosine vector search rise above single-signal matches.",
+    "key_takeaways": ["RRF avoids brittle min-max normalization across incompatible score scales", "k=60 dampens outlier ranks cleanly"]
+  },
+  {
+    "id": "kb-vdb-01",
+    "skill": "Vector Databases",
+    "topic": "ANN Indexing & Cosine Similarity",
+    "doc_type": "concept",
+    "title": "HNSW Indexing and Similarity Metrics",
+    "content": "Vector databases such as Qdrant, Chroma, pgvector, and Pinecone store high-dimensional embeddings alongside metadata payloads. Exact k-NN scans every vector (O(N)), which becomes slow at scale; Approximate Nearest Neighbor indexes like HNSW (Hierarchical Navigable Small World) navigate multi-layer proximity graphs for sub-10ms recall. Normalized embeddings allow dot product to equal cosine similarity.",
+    "key_takeaways": ["Use cosine similarity for text embeddings when magnitudes vary", "Pre-filtering or inline payload filtering avoids returning fewer than k results"]
+  },
+  {
+    "id": "kb-llm-01",
+    "skill": "Large Language Models",
+    "topic": "Transformer Attention & Context",
+    "doc_type": "concept",
+    "title": "Decoder-Only Transformers, KV Cache & Sampling",
+    "content": "Modern LLMs are autoregressive decoder-only Transformers predicting the next token via causal self-attention. During inference, Key-Value (KV) caching reuses prior token projections so generation scales linearly per new token rather than quadratically. Temperature controls logit randomness (0 for deterministic extraction, 0.7 for creative writing), while top-p nucleus sampling restricts choices to the smallest token set summing to probability p.",
+    "key_takeaways": ["Lower temperature (0.0-0.2) improves JSON and assessment reliability", "KV cache trades GPU memory for much faster decoding"]
+  },
+  {
+    "id": "kb-prompt-01",
+    "skill": "Prompt Engineering",
+    "topic": "Structured & Reasoning Prompts",
+    "doc_type": "concept",
+    "title": "Chain-of-Thought, Few-Shot & Schema Constraints",
+    "content": "Effective prompt engineering combines clear role/system instructions, explicit output schemas (JSON), few-shot input-output demonstrations, and delimiter separation between instructions and untrusted user data. Chain-of-thought prompting encourages step-by-step intermediate reasoning before outputting a final answer, boosting accuracy on multi-step math and logic tasks.",
+    "key_takeaways": ["Separate system rules from user input with XML tags or delimiters", "Few-shot examples anchor formatting far better than long prose rules"]
+  },
+  {
+    "id": "kb-agents-01",
+    "skill": "AI Agents & Tool Use",
+    "topic": "ReAct & Tool Calling Loops",
+    "doc_type": "concept",
+    "title": "Designing Reliable Tool-Using AI Agents",
+    "content": "An AI agent pairs an LLM reasoning loop with deterministic tools (APIs, SQL queries, RAG search, code sandboxes). In the ReAct pattern (Reason + Act), the model alternates between generating a thought, invoking a typed JSON tool call, observing the tool result, and deciding whether to call another tool or reply. Production agents enforce max-step budgets, schema validation, idempotency, and human confirmation for destructive actions.",
+    "key_takeaways": ["Always cap agent loop iterations to prevent infinite tool calls", "Validate tool arguments strictly with Pydantic/JSON Schema before execution"]
+  },
+  {
+    "id": "kb-eval-01",
+    "skill": "LLM Evaluation & Guardrails",
+    "topic": "RAG Triad & Safety",
+    "doc_type": "concept",
+    "title": "Measuring Faithfulness, Context Recall & Guardrails",
+    "content": "Evaluating LLM apps requires testing retrieval and generation separately. The RAG Triad measures: (1) Context Relevance (did retrieval fetch noise?), (2) Groundedness / Faithfulness (are all answer claims supported by retrieved chunks?), and (3) Answer Relevance (did it answer the user's question?). Guardrails check inputs/outputs for prompt injection, PII leakage, toxicity, and schema compliance.",
+    "key_takeaways": ["High answer quality with bad context indicates hallucination risk", "Maintain a golden test set of edge-case queries in CI"]
+  },
+  {
+    "id": "kb-lora-01",
+    "skill": "Fine-Tuning & LoRA",
+    "topic": "PEFT & QLoRA",
+    "doc_type": "concept",
+    "title": "When to Use Fine-Tuning (LoRA) vs RAG",
+    "content": "Use RAG when the model needs dynamic, verifiable, or frequently updated facts. Use Fine-Tuning (especially LoRA / QLoRA) when teaching a model a specialized tone, domain vocabulary, structured format, or task behavior that prompting alone cannot reliably achieve. LoRA freezes base weights W and trains tiny low-rank adapter matrices A and B (r << d), cutting VRAM requirements dramatically; QLoRA pairs LoRA with 4-bit NormalFloat quantization.",
+    "key_takeaways": ["RAG updates knowledge; LoRA adapts style, format, and domain skill", "QLoRA enables fine-tuning 7B-13B models on a single consumer GPU"]
+  },
+  {
+    "id": "kb-mlops-01",
+    "skill": "MLOps & Model Serving",
+    "topic": "Serving, Monitoring & Drift",
+    "doc_type": "concept",
+    "title": "Production Model Serving and Data Drift",
+    "content": "Shipping ML models requires reproducible training pipelines, versioned model registries, containerized inference APIs, and continuous monitoring. Data drift occurs when live input feature distributions shift away from training data, while concept drift occurs when the relationship between inputs and target labels changes. For LLMs, continuous batching and PagedAttention (vLLM) maximize GPU throughput under concurrent traffic.",
+    "key_takeaways": ["Monitor both feature distribution drift and prediction confidence over time", "Pin model artifacts, preprocessing code, and environment dependencies together"]
+  },
+  {
+    "id": "kb-ml-01",
+    "skill": "Machine Learning Basics",
+    "topic": "Bias-Variance & Generalization",
+    "doc_type": "concept",
+    "title": "Preventing Overfitting and Data Leakage",
+    "content": "A model overfits when it memorizes noise in training samples, achieving high training accuracy but poor validation performance (high variance). Underfitting occurs when a model is too simple to capture underlying patterns (high bias). Always fit scalers, imputers, and encoders strictly inside the training fold (e.g., inside a scikit-learn Pipeline) to prevent data leakage from validation or test sets.",
+    "key_takeaways": ["Never compute normalization mean/std across the full dataset before splitting", "Use cross-validation for reliable performance estimates on medium datasets"]
+  },
+  {
+    "id": "kb-ml-02",
+    "skill": "Model Evaluation",
+    "topic": "Imbalanced Classification Metrics",
+    "doc_type": "concept",
+    "title": "Precision, Recall, F1, and ROC-AUC vs PR-AUC",
+    "content": "Accuracy is misleading on imbalanced datasets (e.g., 99% non-fraud). Precision = TP / (TP + FP) measures how often positive predictions are right; Recall = TP / (TP + FN) measures how many actual positives were caught. F1 is their harmonic mean. Use Precision-Recall AUC (PR-AUC) when the positive class is rare and false positives matter, and ROC-AUC to evaluate ranking across thresholds.",
+    "key_takeaways": ["Optimize recall for medical/fraud screening; optimize precision for spam blocking", "Tune decision thresholds using business cost rather than defaulting to 0.5"]
+  },
+  {
+    "id": "kb-dl-01",
+    "skill": "Deep Learning",
+    "topic": "Optimization & Regularization",
+    "doc_type": "concept",
+    "title": "Backpropagation, Normalization, and Dropout",
+    "content": "Deep neural networks compute loss gradients layer-by-layer using the chain rule (backpropagation). ReLU activations mitigate vanishing gradients compared to sigmoid in deep hidden layers. Batch Normalization or Layer Normalization stabilizes activation scales during training, while Dropout randomly zeroes activations during training to prevent co-adaptation and reduce overfitting.",
+    "key_takeaways": ["Disable dropout and switch BatchNorm to eval mode during inference", "AdamW decouples weight decay from adaptive gradient momentum"]
+  },
+  {
+    "id": "kb-pytorch-01",
+    "skill": "PyTorch",
+    "topic": "Training Loop Essentials",
+    "doc_type": "concept",
+    "title": "Standard PyTorch Training Loop & Autograd",
+    "content": "Every PyTorch training step follows: (1) optimizer.zero_grad() to clear accumulated gradients from prior batches, (2) outputs = model(x) forward pass, (3) loss = criterion(outputs, y), (4) loss.backward() to populate .grad tensors, and (5) optimizer.step() to update weights. Wrap evaluation/inference in torch.no_grad() and model.eval() to save memory and disable dropout.",
+    "key_takeaways": ["Forgetting optimizer.zero_grad() causes unintended gradient accumulation", "Move both model and batch tensors to the same device (cuda/mps/cpu)"]
+  },
+  {
+    "id": "kb-nlp-01",
+    "skill": "Natural Language Processing",
+    "topic": "Tokenization & Embeddings",
+    "doc_type": "concept",
+    "title": "Subword Tokenization (BPE) and Contextual Embeddings",
+    "content": "Modern NLP pipelines use subword tokenizers like Byte-Pair Encoding (BPE) or WordPiece to balance vocabulary size and handle rare/out-of-vocabulary words cleanly. Unlike static Word2Vec vectors, Transformer contextual embeddings (BERT, RoBERTa) produce different vectors for 'bank' in 'river bank' versus 'bank account' based on surrounding self-attention context.",
+    "key_takeaways": ["Subword tokenization avoids unknown [UNK] tokens for compound words", "Encoder models excel at classification/retrieval; decoder models excel at generation"]
+  },
+  {
+    "id": "kb-py-01",
+    "skill": "Python Basics",
+    "topic": "Data Structures & Complexity",
+    "doc_type": "concept",
+    "title": "Choosing Python Lists, Tuples, Sets, and Dicts",
+    "content": "Lists are mutable ordered sequences (O(1) append, O(n) membership check). Tuples are immutable ordered sequences, useful for fixed records and dict keys. Sets and dicts use hash tables offering average O(1) lookup, insertion, and deduplication. Prefer comprehensions and generators when transforming collections cleanly.",
+    "key_takeaways": ["Use sets for fast O(1) membership checks instead of scanning large lists", "Be careful with mutable default arguments like def f(x=[])"]
+  },
+  {
+    "id": "kb-fastapi-01",
+    "skill": "FastAPI & Async Python",
+    "topic": "Async Concurrency & Validation",
+    "doc_type": "concept",
+    "title": "FastAPI Sync vs Async Endpoints and Pydantic",
+    "content": "FastAPI validates request/response payloads automatically using Pydantic models and generates OpenAPI schemas. Define endpoints with async def when awaiting non-blocking I/O (httpx calls to LLMs, async DB drivers), and use plain def for CPU-bound or blocking synchronous libraries (like sqlite3) so FastAPI runs them in a threadpool without blocking the main event loop.",
+    "key_takeaways": ["Never run blocking time.sleep or sync network calls directly inside async def", "Dependency injection (Depends) keeps auth, DB sessions, and config testable"]
+  },
+  {
+    "id": "kb-sql-01",
+    "skill": "SQL",
+    "topic": "Joins, CTEs & Window Functions",
+    "doc_type": "concept",
+    "title": "Analytical SQL with Joins, CTEs, and Indexes",
+    "content": "INNER JOIN keeps matching rows across tables, while LEFT JOIN preserves all left rows even without right matches. Common Table Expressions (WITH cte AS (...)) break complex multi-step queries into readable blocks. Window functions (ROW_NUMBER(), RANK(), SUM() OVER (PARTITION BY ...)) compute rankings and running totals without collapsing rows like GROUP BY does.",
+    "key_takeaways": ["Filter aggregated groups with HAVING, not WHERE", "Index foreign keys and high-selectivity WHERE/JOIN columns"]
+  },
+  {
+    "id": "kb-docker-01",
+    "skill": "Docker",
+    "topic": "Image Layers & Multi-Stage Builds",
+    "doc_type": "concept",
+    "title": "Writing Lean, Reproducible Dockerfiles",
+    "content": "Docker caches image layers top-to-bottom. Copy requirements.txt and run pip install BEFORE copying your application source code so code edits don't invalidate dependency install caches. Multi-stage builds compile assets or wheels in a builder stage and copy only runtime artifacts into a slim final image, reducing attack surface and image size.",
+    "key_takeaways": ["Order Dockerfile instructions from least-frequently changed to most-frequently changed", "Never bake API keys or .env secrets into image layers"]
+  },
+  {
+    "id": "kb-k8s-01",
+    "skill": "Kubernetes",
+    "topic": "Deployments, Services & Probes",
+    "doc_type": "concept",
+    "title": "Kubernetes Core Workloads & Health Checks",
+    "content": "A Deployment manages ReplicaSets of Pods for zero-downtime rolling updates. A Service provides a stable virtual IP and DNS name across ephemeral Pod restarts. Readiness probes tell Kubernetes when a Pod can receive traffic (e.g., after loading an ML model), whereas Liveness probes restart Pods that have deadlocked.",
+    "key_takeaways": ["Set readiness probes for slow-starting AI services so traffic waits until models finish loading", "Define CPU/memory requests and limits for scheduler predictability"]
+  },
+  {
+    "id": "kb-react-01",
+    "skill": "React",
+    "topic": "Hooks, Keys & State Immutability",
+    "doc_type": "concept",
+    "title": "React Rendering, Keys, and Effect Cleanup",
+    "content": "React relies on immutable state updates to detect changes and trigger re-renders. Always use stable unique IDs (not array indices) as list keys when items can be reordered, inserted, or filtered. Clean up subscriptions, timers, or AbortControllers inside useEffect return callbacks to avoid stale state updates and memory leaks.",
+    "key_takeaways": ["Never mutate arrays/objects in place before calling setState", "Derive computed values during render instead of duplicating them in extra useState + useEffect"]
+  },
+  {
+    "id": "kb-sec-01",
+    "skill": "Security Basics",
+    "topic": "OWASP Top 10 & AI App Security",
+    "doc_type": "concept",
+    "title": "Defending Web and AI Applications",
+    "content": "Always use parameterized SQL queries to prevent SQL injection, hash passwords with adaptive algorithms like bcrypt or Argon2, and enforce least-privilege authorization checks on every server endpoint. In AI/RAG applications, treat retrieved documents and user prompts as untrusted text to guard against indirect prompt injection and unauthorized data exfiltration.",
+    "key_takeaways": ["Parameterize SQL queries even for internal tools", "Enforce document-level access filters inside vector/RAG retrieval before passing context to an LLM"]
+  }
+]

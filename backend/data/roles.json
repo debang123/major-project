@@ -1,32 +1,86 @@
 {
+  "AI Engineer": {
+    "track": "AI & GenAI",
+    "level": "Intermediate to Advanced",
+    "description": "End-to-end artificial intelligence engineering from Python and ML foundations to LLMs, RAG, vector search, and AI agents.",
+    "required_skills": ["Python Basics", "NumPy", "Statistics", "Machine Learning Basics", "Neural Networks", "Deep Learning", "Natural Language Processing", "Large Language Models", "Prompt Engineering", "Retrieval Augmented Generation", "Vector Databases", "AI Agents & Tool Use", "Linux Basics", "Docker", "CI/CD"]
+  },
+  "GenAI & RAG Engineer": {
+    "track": "AI & GenAI",
+    "level": "Intermediate to Advanced",
+    "description": "Specialize in Retrieval-Augmented Generation, embeddings, vector databases, prompt engineering, and production LLM APIs.",
+    "required_skills": ["Python Basics", "OOP", "FastAPI & Async Python", "SQL", "Databases", "Prompt Engineering", "Generative AI Foundations", "Natural Language Processing", "Large Language Models", "Retrieval Augmented Generation", "Vector Databases", "LLM Evaluation & Guardrails", "Docker"]
+  },
+  "LLM & Agentic AI Engineer": {
+    "track": "AI & GenAI",
+    "level": "Advanced",
+    "description": "Build autonomous tool-using AI agents, fine-tuned open-weights models with LoRA, and rigorous safety & evaluation pipelines.",
+    "required_skills": ["Python Basics", "OOP", "FastAPI & Async Python", "Machine Learning Basics", "Neural Networks", "Deep Learning", "PyTorch", "Natural Language Processing", "Large Language Models", "Prompt Engineering", "Fine-Tuning & LoRA", "Retrieval Augmented Generation", "AI Agents & Tool Use", "LLM Evaluation & Guardrails"]
+  },
+  "Machine Learning Engineer": {
+    "track": "AI & Data",
+    "level": "Intermediate to Advanced",
+    "description": "Design, train, evaluate, and ship classical ML and deep learning models with PyTorch and production containers.",
+    "required_skills": ["Python Basics", "Pandas", "NumPy", "Statistics", "Machine Learning Basics", "Supervised Learning", "Unsupervised Learning", "Feature Engineering", "Model Evaluation", "Neural Networks", "Deep Learning", "PyTorch", "Docker"]
+  },
+  "MLOps Engineer": {
+    "track": "AI & Cloud",
+    "level": "Intermediate to Advanced",
+    "description": "Productionize ML and LLM systems with reproducible pipelines, model registries, Kubernetes serving, and CI/CD automation.",
+    "required_skills": ["Python Basics", "Linux Basics", "Git", "Docker", "CI/CD", "AWS Basics", "Kubernetes", "Machine Learning Basics", "Model Evaluation", "PyTorch", "MLOps & Model Serving"]
+  },
+  "Data Scientist": {
+    "track": "AI & Data",
+    "level": "Beginner to Advanced",
+    "description": "Turn raw data into predictive models and business insights using SQL, Python, statistics, A/B testing, and machine learning.",
+    "required_skills": ["Python Basics", "SQL", "Pandas", "NumPy", "Data Cleaning", "Data Visualization", "Statistics", "A/B Testing", "Machine Learning Basics", "Supervised Learning", "Unsupervised Learning", "Model Evaluation"]
+  },
+  "Data Engineer": {
+    "track": "Data & Cloud",
+    "level": "Intermediate",
+    "description": "Build reliable ETL/ELT data pipelines, relational warehouses, containerized batch workflows, and cloud data infrastructure.",
+    "required_skills": ["Python Basics", "File Handling", "SQL", "Databases", "Pandas", "Data Cleaning", "Linux Basics", "Git", "Docker", "AWS Basics", "CI/CD"]
+  },
+  "Data Analyst": {
+    "track": "Data & Analytics",
+    "level": "Beginner to Intermediate",
+    "description": "Analyze business metrics, build executive dashboards in Tableau & Power BI, and run statistical experiments.",
+    "required_skills": ["Excel for Analytics", "SQL", "Tableau", "Power BI", "Statistics", "Data Visualization", "Pandas", "Data Cleaning"]
+  },
   "Frontend Developer": {
+    "track": "Software Engineering",
+    "level": "Beginner to Intermediate",
+    "description": "Craft accessible, responsive, tested web applications with modern JavaScript, TypeScript, React, and state management.",
     "required_skills": ["HTML", "CSS", "JavaScript", "TypeScript", "React", "State Management", "REST APIs", "Testing", "Deployment"]
   },
   "Backend Developer": {
-    "required_skills": ["Python Basics", "SQL", "Databases", "REST APIs", "Docker", "Git", "Security Basics", "Testing", "CI/CD"]
+    "track": "Software Engineering",
+    "level": "Beginner to Intermediate",
+    "description": "Architect resilient APIs, relational data models, authentication, automated tests, and containerized deployments.",
+    "required_skills": ["Python Basics", "OOP", "FastAPI & Async Python", "SQL", "Databases", "REST APIs", "Docker", "Git", "Security Basics", "Testing", "CI/CD"]
   },
   "Full Stack Developer": {
+    "track": "Software Engineering",
+    "level": "Intermediate",
+    "description": "Build complete web products spanning React interfaces, Python/FastAPI backends, SQL databases, and cloud deployment.",
     "required_skills": ["HTML", "CSS", "JavaScript", "React", "Python Basics", "SQL", "REST APIs", "Databases", "Deployment", "Git"]
   },
-  "Data Scientist": {
-    "required_skills": ["Python Basics", "SQL", "Pandas", "NumPy", "Data Visualization", "Statistics", "Machine Learning Basics", "Supervised Learning", "Unsupervised Learning"]
-  },
-  "Data Analyst": {
-    "required_skills": ["Excel for Analytics", "SQL", "Tableau", "Power BI", "Statistics", "Data Visualization", "Pandas", "Data Cleaning"]
-  },
-  "Machine Learning Engineer": {
-    "required_skills": ["Python Basics", "Pandas", "NumPy", "Statistics", "Machine Learning Basics", "Supervised Learning", "Unsupervised Learning", "Neural Networks", "Deep Learning", "PyTorch"]
-  },
-  "AI Engineer": {
-    "required_skills": ["Python Basics", "REST APIs", "Machine Learning Basics", "Neural Networks", "Deep Learning", "Natural Language Processing", "Large Language Models", "Retrieval Augmented Generation", "Prompt Engineering"]
-  },
   "Cloud Engineer": {
+    "track": "Cloud & DevOps",
+    "level": "Intermediate to Advanced",
+    "description": "Automate scalable cloud infrastructure using Linux, AWS, Terraform IaC, Docker, Kubernetes, and CI/CD pipelines.",
     "required_skills": ["Linux Basics", "AWS Basics", "Docker", "Kubernetes", "CI/CD", "Infrastructure as Code", "Network Security"]
   },
   "Cybersecurity Analyst": {
+    "track": "Security",
+    "level": "Intermediate to Advanced",
+    "description": "Defend systems and networks with threat analysis, IAM, vulnerability scanning, cryptography, and incident response.",
     "required_skills": ["Linux Basics", "Network Security", "Cryptography Basics", "Ethical Hacking", "Identity and Access Management", "Vulnerability Assessment", "Incident Response"]
   },
   "Mobile Developer": {
+    "track": "Software Engineering",
+    "level": "Intermediate",
+    "description": "Build cross-platform iOS and Android apps using React Native, Flutter, mobile UX patterns, and store release pipelines.",
     "required_skills": ["JavaScript", "TypeScript", "React Native", "Flutter", "Mobile UI Design", "REST APIs", "Git", "App Store Deployment"]
   }
 }

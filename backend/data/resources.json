@@ -5,14 +5,27 @@
       "type": "Documentation",
       "difficulty": "Beginner",
       "url": "https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML",
-      "estimated_hours": 5
+      "estimated_hours": 5,
+      "provider": "Mozilla MDN",
+      "summary": "Semantic HTML5 tags, document structure, forms, and accessibility fundamentals."
     },
     {
-      "title": "W3Schools HTML Tutorial",
-      "type": "Tutorial",
+      "title": "Responsive Web Design Certification",
+      "type": "Courses",
       "difficulty": "Beginner",
-      "url": "https://www.w3schools.com/html/",
-      "estimated_hours": 8
+      "url": "https://www.freecodecamp.org/learn/2022/responsive-web-design/",
+      "estimated_hours": 10,
+      "provider": "freeCodeCamp",
+      "summary": "Interactive HTML and accessibility lessons with hands-on page builds."
+    },
+    {
+      "title": "HTML & CSS Full Course (SuperSimpleDev)",
+      "type": "YouTube",
+      "difficulty": "Beginner",
+      "url": "https://www.youtube.com/watch?v=G3e-cpL7ofc",
+      "estimated_hours": 6,
+      "provider": "YouTube · SuperSimpleDev",
+      "summary": "Complete hands-on HTML & CSS YouTube course building responsive layouts from scratch."
     }
   ],
   "CSS": [
@@ -21,14 +34,18 @@
       "type": "Documentation",
       "difficulty": "Beginner",
       "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS",
-      "estimated_hours": 12
+      "estimated_hours": 12,
+      "provider": "Mozilla MDN",
+      "summary": "Box model, Flexbox, CSS Grid, responsive media queries, and modern styling."
     },
     {
-      "title": "CSS Diner - Interactive Selector game",
+      "title": "CSS Diner - Interactive Selector Game",
       "type": "Practice",
       "difficulty": "Beginner",
       "url": "https://flukeout.github.io/",
-      "estimated_hours": 2
+      "estimated_hours": 2,
+      "provider": "CSS Diner",
+      "summary": "Hands-on puzzle drills for CSS selectors, pseudo-classes, and combinators."
     }
   ],
   "JavaScript": [
@@ -37,14 +54,27 @@
       "type": "Documentation",
       "difficulty": "Beginner",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
-      "estimated_hours": 20
+      "estimated_hours": 20,
+      "provider": "Mozilla MDN",
+      "summary": "Core JS syntax, closures, promises, async/await, and DOM manipulation."
     },
     {
       "title": "JavaScript.info - The Modern JS Tutorial",
       "type": "Tutorial",
       "difficulty": "Intermediate",
       "url": "https://javascript.info/",
-      "estimated_hours": 25
+      "estimated_hours": 25,
+      "provider": "JavaScript.info",
+      "summary": "Deep dive into modern ES6+, event loop, prototypes, and browser APIs."
+    },
+    {
+      "title": "JavaScript Full Course for Beginners (freeCodeCamp)",
+      "type": "YouTube",
+      "difficulty": "Beginner",
+      "url": "https://www.youtube.com/watch?v=PkZNo7MFNFg",
+      "estimated_hours": 4,
+      "provider": "YouTube · freeCodeCamp",
+      "summary": "Structured YouTube video course covering JS fundamentals, arrays, objects, and ES6."
     }
   ],
   "TypeScript": [
@@ -53,7 +83,18 @@
       "type": "Documentation",
       "difficulty": "Intermediate",
       "url": "https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html",
-      "estimated_hours": 10
+      "estimated_hours": 10,
+      "provider": "TypeScript Docs",
+      "summary": "Static types, interfaces, union types, generics, and type narrowing."
+    },
+    {
+      "title": "Total TypeScript Beginners Tutorial",
+      "type": "Courses",
+      "difficulty": "Intermediate",
+      "url": "https://www.totaltypescript.com/tutorials/beginners-typescript",
+      "estimated_hours": 8,
+      "provider": "Total TypeScript",
+      "summary": "Interactive exercises for typing functions, async payloads, and React props."
     }
   ],
   "React": [
@@ -62,14 +103,27 @@
       "type": "Documentation",
       "difficulty": "Intermediate",
       "url": "https://react.dev/learn",
-      "estimated_hours": 8
+      "estimated_hours": 8,
+      "provider": "React Official",
+      "summary": "Thinking in React, hooks, component state, effects, and rendering patterns."
     },
     {
       "title": "Scrimba - Learn React for Free",
       "type": "Courses",
       "difficulty": "Intermediate",
       "url": "https://scrimba.com/learn/learnreact",
-      "estimated_hours": 15
+      "estimated_hours": 15,
+      "provider": "Scrimba",
+      "summary": "Project-driven React course covering props, state, hooks, and API fetching."
+    },
+    {
+      "title": "React Course - Beginner's Tutorial (freeCodeCamp)",
+      "type": "YouTube",
+      "difficulty": "Intermediate",
+      "url": "https://www.youtube.com/watch?v=bMknfKXIFA8",
+      "estimated_hours": 12,
+      "provider": "YouTube · freeCodeCamp",
+      "summary": "Full project-based YouTube React course building interactive apps with hooks."
     }
   ],
   "State Management": [
@@ -78,14 +132,18 @@
       "type": "Documentation",
       "difficulty": "Intermediate",
       "url": "https://redux-toolkit.js.org/introduction/getting-started",
-      "estimated_hours": 10
+      "estimated_hours": 10,
+      "provider": "Redux",
+      "summary": "Predictable global state slices, RTK Query caching, and immutable updates."
     },
     {
-      "title": "Zustand Github & Quickstart",
+      "title": "Zustand Quickstart & Patterns",
       "type": "Documentation",
       "difficulty": "Intermediate",
       "url": "https://github.com/pmndrs/zustand",
-      "estimated_hours": 4
+      "estimated_hours": 4,
+      "provider": "Poimandres",
+      "summary": "Lightweight hook-based store management without boilerplate."
     }
   ],
   "REST APIs": [
@@ -94,14 +152,18 @@
       "type": "Documentation",
       "difficulty": "Intermediate",
       "url": "https://developer.mozilla.org/en-US/docs/Glossary/REST",
-      "estimated_hours": 3
+      "estimated_hours": 3,
+      "provider": "Mozilla MDN",
+      "summary": "HTTP methods, status codes, JSON payloads, and stateless API contracts."
     },
     {
-      "title": "FreeCodeCamp - REST API Tutorial",
+      "title": "freeCodeCamp - REST API Design Best Practices",
       "type": "Tutorial",
       "difficulty": "Intermediate",
       "url": "https://www.freecodecamp.org/news/rest-api-design-best-practices-build-a-rest-api/",
-      "estimated_hours": 6
+      "estimated_hours": 6,
+      "provider": "freeCodeCamp",
+      "summary": "Versioning, pagination, authentication headers, and idempotent endpoints."
     }
   ],
   "Testing": [
@@ -110,62 +172,194 @@
       "type": "Documentation",
       "difficulty": "Intermediate",
       "url": "https://jestjs.io/docs/getting-started",
-      "estimated_hours": 6
+      "estimated_hours": 6,
+      "provider": "Jest",
+      "summary": "Unit testing, mocking, assertions, and code coverage reports."
     },
     {
-      "title": "Testing Library Core Concepts",
+      "title": "Pytest & Automated Testing Guide",
       "type": "Documentation",
       "difficulty": "Intermediate",
-      "url": "https://testing-library.com/docs/guiding-principles/",
-      "estimated_hours": 4
+      "url": "https://docs.pytest.org/en/stable/getting-started.html",
+      "estimated_hours": 5,
+      "provider": "Pytest",
+      "summary": "Fixtures, parametrized test cases, and API integration testing."
     }
   ],
-  "Deployment": {
-    "title": "Netlify/Vercel Deployment Guide",
-    "type": "Tutorial",
-    "difficulty": "Intermediate",
-    "url": "https://docs.netlify.com/cli/get-started/",
-    "estimated_hours": 3
-  },
+  "Deployment": [
+    {
+      "title": "Vercel & Netlify Deployment Guide",
+      "type": "Tutorial",
+      "difficulty": "Beginner",
+      "url": "https://docs.netlify.com/cli/get-started/",
+      "estimated_hours": 3,
+      "provider": "Netlify",
+      "summary": "Continuous preview deployments, environment variables, and edge builds."
+    },
+    {
+      "title": "Full Stack Cloud Hosting Playbook",
+      "type": "Courses",
+      "difficulty": "Intermediate",
+      "url": "https://render.com/docs/deploy-fastapi",
+      "estimated_hours": 4,
+      "provider": "Render",
+      "summary": "Deploying production Python APIs and static frontends with health checks."
+    }
+  ],
   "Git": [
     {
-      "title": "Git Handbook - Github Guide",
+      "title": "Git Handbook - GitHub Guide",
       "type": "Documentation",
       "difficulty": "Beginner",
       "url": "https://docs.github.com/en/get-started/using-git/about-git",
-      "estimated_hours": 4
+      "estimated_hours": 4,
+      "provider": "GitHub",
+      "summary": "Commits, branches, pull requests, and resolving merge conflicts."
     },
     {
-      "title": "Git Branching Game (Interactive)",
+      "title": "Learn Git Branching (Interactive)",
       "type": "Practice",
       "difficulty": "Beginner",
       "url": "https://learngitbranching.js.org/",
-      "estimated_hours": 4
+      "estimated_hours": 4,
+      "provider": "LearnGitBranching",
+      "summary": "Visual sandbox for branching, rebasing, cherry-picking, and resetting."
+    },
+    {
+      "title": "Git and GitHub for Beginners - Crash Course (freeCodeCamp)",
+      "type": "YouTube",
+      "difficulty": "Beginner",
+      "url": "https://www.youtube.com/watch?v=RGOj5yH7evk",
+      "estimated_hours": 2,
+      "provider": "YouTube · freeCodeCamp",
+      "summary": "Fast-paced YouTube walkthrough of branches, pull requests, merging, and rebasing."
     }
   ],
   "Python Basics": [
-    {
-      "title": "Python.org Tutorial",
-      "type": "Documentation",
-      "difficulty": "Beginner",
-      "url": "https://docs.python.org/3/tutorial/index.html",
-      "estimated_hours": 15
-    },
     {
       "title": "Kaggle Python Course",
       "type": "Courses",
       "difficulty": "Beginner",
       "url": "https://www.kaggle.com/learn/python",
-      "estimated_hours": 5
+      "estimated_hours": 5,
+      "provider": "Kaggle Learn",
+      "summary": "Interactive notebooks covering functions, lists, dicts, loops, and comprehensions."
+    },
+    {
+      "title": "CS50's Introduction to Programming with Python",
+      "type": "Courses",
+      "difficulty": "Beginner",
+      "url": "https://cs50.harvard.edu/python/",
+      "estimated_hours": 16,
+      "provider": "Harvard CS50",
+      "summary": "Structured course covering exceptions, unit tests, file I/O, and libraries."
+    },
+    {
+      "title": "Python.org Official Tutorial",
+      "type": "Documentation",
+      "difficulty": "Beginner",
+      "url": "https://docs.python.org/3/tutorial/index.html",
+      "estimated_hours": 12,
+      "provider": "Python Software Foundation",
+      "summary": "Authoritative reference on Python data structures, modules, and standard library."
+    },
+    {
+      "title": "Python for Beginners Full Course (freeCodeCamp)",
+      "type": "YouTube",
+      "difficulty": "Beginner",
+      "url": "https://www.youtube.com/watch?v=rfscVS0vtbw",
+      "estimated_hours": 5,
+      "provider": "YouTube · freeCodeCamp",
+      "summary": "Comprehensive YouTube Python walkthrough from variables and functions to OOP."
     }
   ],
   "OOP": [
     {
-      "title": "Real Python OOP guide",
+      "title": "Real Python OOP Guide",
       "type": "Tutorial",
       "difficulty": "Intermediate",
       "url": "https://realpython.com/python3-object-oriented-programming/",
-      "estimated_hours": 8
+      "estimated_hours": 8,
+      "provider": "Real Python",
+      "summary": "Classes, inheritance, composition, dataclasses, and dunder methods."
+    },
+    {
+      "title": "Python Design Patterns & SOLID",
+      "type": "Courses",
+      "difficulty": "Intermediate",
+      "url": "https://refactoring.guru/design-patterns/python",
+      "estimated_hours": 6,
+      "provider": "Refactoring Guru",
+      "summary": "Clean object-oriented patterns for modular Python services."
+    }
+  ],
+  "File Handling": [
+    {
+      "title": "Real Python - Reading and Writing Files",
+      "type": "Tutorial",
+      "difficulty": "Beginner",
+      "url": "https://realpython.com/read-write-files-python/",
+      "estimated_hours": 4,
+      "provider": "Real Python",
+      "summary": "Context managers, Pathlib, CSV/JSON serialization, and streaming large files."
+    },
+    {
+      "title": "Python Pathlib & JSON Practice",
+      "type": "Practice",
+      "difficulty": "Beginner",
+      "url": "https://docs.python.org/3/library/pathlib.html",
+      "estimated_hours": 3,
+      "provider": "Python Docs",
+      "summary": "Cross-platform filesystem traversal and structured file parsing."
+    }
+  ],
+  "Virtual Environments": [
+    {
+      "title": "Python Packaging & venv Guide",
+      "type": "Documentation",
+      "difficulty": "Beginner",
+      "url": "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/",
+      "estimated_hours": 3,
+      "provider": "PyPA",
+      "summary": "Isolating project dependencies with venv, pip, uv, and requirements.txt."
+    },
+    {
+      "title": "Modern Python Tooling with uv",
+      "type": "Tutorial",
+      "difficulty": "Beginner",
+      "url": "https://docs.astral.sh/uv/",
+      "estimated_hours": 2,
+      "provider": "Astral",
+      "summary": "Fast reproducible Python environments and lockfiles."
+    }
+  ],
+  "FastAPI & Async Python": [
+    {
+      "title": "FastAPI Official User Guide",
+      "type": "Courses",
+      "difficulty": "Intermediate",
+      "url": "https://fastapi.tiangolo.com/tutorial/",
+      "estimated_hours": 8,
+      "provider": "Tiangolo / FastAPI",
+      "summary": "Pydantic validation, async endpoints, dependency injection, and OpenAPI docs."
+    },
+    {
+      "title": "Real Python Async IO in Python",
+      "type": "Tutorial",
+      "difficulty": "Intermediate",
+      "url": "https://realpython.com/async-io-python/",
+      "estimated_hours": 5,
+      "provider": "Real Python",
+      "summary": "Event loops, asyncio.gather, and concurrent LLM/API calls."
+    },
+    {
+      "title": "FastAPI Complete Course (freeCodeCamp)",
+      "type": "YouTube",
+      "difficulty": "Intermediate",
+      "url": "https://www.youtube.com/watch?v=0sOvCWFmrtA",
+      "estimated_hours": 10,
+      "provider": "YouTube · freeCodeCamp",
+      "summary": "End-to-end FastAPI YouTube course covering Pydantic, databases, auth, and deployment."
     }
   ],
   "SQL": [
@@ -174,14 +368,56 @@
       "type": "Practice",
       "difficulty": "Beginner",
       "url": "https://selectstarsql.com/",
-      "estimated_hours": 6
+      "estimated_hours": 6,
+      "provider": "Select Star SQL",
+      "summary": "Interactive real-world dataset queries with aggregations, joins, and subqueries."
     },
     {
       "title": "SQLZoo Interactive Exercises",
       "type": "Practice",
       "difficulty": "Beginner",
       "url": "https://sqlzoo.net/wiki/SQL_Tutorial",
-      "estimated_hours": 8
+      "estimated_hours": 8,
+      "provider": "SQLZoo",
+      "summary": "Step-by-step SQL drills including window functions and self-joins."
+    },
+    {
+      "title": "Kaggle Intro to SQL & BigQuery",
+      "type": "Courses",
+      "difficulty": "Beginner",
+      "url": "https://www.kaggle.com/learn/intro-to-sql",
+      "estimated_hours": 4,
+      "provider": "Kaggle Learn",
+      "summary": "GROUP BY, CTEs, and analytical SQL workflows."
+    },
+    {
+      "title": "SQL Full Database Course for Beginners (freeCodeCamp)",
+      "type": "YouTube",
+      "difficulty": "Beginner",
+      "url": "https://www.youtube.com/watch?v=HXV3zeQKqGY",
+      "estimated_hours": 4,
+      "provider": "YouTube · freeCodeCamp",
+      "summary": "Hands-on YouTube SQL course covering schemas, joins, aggregations, and nested queries."
+    }
+  ],
+  "Databases": [
+    {
+      "title": "PostgreSQL Tutorial & Indexing",
+      "type": "Tutorial",
+      "difficulty": "Intermediate",
+      "url": "https://www.postgresqltutorial.com/",
+      "estimated_hours": 10,
+      "provider": "PostgreSQL Tutorial",
+      "summary": "Normalization, B-tree indexes, ACID transactions, and query optimization."
+    },
+    {
+      "title": "SQLite & Python Persistence Guide",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://docs.python.org/3/library/sqlite3.html",
+      "estimated_hours": 4,
+      "provider": "Python Docs",
+      "summary": "Relational schemas, foreign keys, and parameterized queries."
     }
   ],
   "Pandas": [
@@ -190,14 +426,27 @@
       "type": "Courses",
       "difficulty": "Intermediate",
       "url": "https://www.kaggle.com/learn/pandas",
-      "estimated_hours": 4
+      "estimated_hours": 4,
+      "provider": "Kaggle Learn",
+      "summary": "DataFrames, indexing, grouping, sorting, and missing-data handling."
     },
     {
       "title": "Pandas Getting Started Guide",
       "type": "Documentation",
       "difficulty": "Intermediate",
       "url": "https://pandas.pydata.org/docs/getting_started/index.html",
-      "estimated_hours": 6
+      "estimated_hours": 6,
+      "provider": "PyData Pandas",
+      "summary": "Vectorized operations, joins, pivot tables, and time-series analysis."
+    },
+    {
+      "title": "Complete Python Pandas Data Science Tutorial (Keith Galli)",
+      "type": "YouTube",
+      "difficulty": "Intermediate",
+      "url": "https://www.youtube.com/watch?v=vmEHCJofslg",
+      "estimated_hours": 2,
+      "provider": "YouTube · Keith Galli",
+      "summary": "Hands-on YouTube Pandas tutorial covering filtering, groupby, and messy CSVs."
     }
   ],
   "NumPy": [
@@ -206,48 +455,294 @@
       "type": "Documentation",
       "difficulty": "Intermediate",
       "url": "https://numpy.org/doc/stable/user/absolute_beginners.html",
-      "estimated_hours": 5
+      "estimated_hours": 5,
+      "provider": "NumPy",
+      "summary": "N-dimensional arrays, broadcasting, matrix multiplication, and vectorization."
+    },
+    {
+      "title": "Stanford CS231n Python & NumPy Primer",
+      "type": "Tutorial",
+      "difficulty": "Intermediate",
+      "url": "https://cs231n.github.io/python-numpy-tutorial/",
+      "estimated_hours": 4,
+      "provider": "Stanford CS231n",
+      "summary": "Linear algebra tensor operations tailored for machine learning."
+    },
+    {
+      "title": "Python NumPy Tutorial for Beginners (freeCodeCamp)",
+      "type": "YouTube",
+      "difficulty": "Beginner",
+      "url": "https://www.youtube.com/watch?v=QUT1VHiLmmI",
+      "estimated_hours": 2,
+      "provider": "YouTube · freeCodeCamp",
+      "summary": "Concise YouTube NumPy course on slicing, reshaping, broadcasting, and linear algebra."
+    }
+  ],
+  "Data Cleaning": [
+    {
+      "title": "Kaggle Data Cleaning Course",
+      "type": "Courses",
+      "difficulty": "Intermediate",
+      "url": "https://www.kaggle.com/learn/data-cleaning",
+      "estimated_hours": 4,
+      "provider": "Kaggle Learn",
+      "summary": "Handling missing values, scaling, date parsing, character encodings, and deduplication."
+    },
+    {
+      "title": "Tidy Data & Preprocessing Patterns",
+      "type": "Tutorial",
+      "difficulty": "Intermediate",
+      "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+      "estimated_hours": 5,
+      "provider": "PyData",
+      "summary": "Imputation strategies, outlier treatment, and schema validation."
     }
   ],
   "Data Visualization": [
-    {
-      "title": "Seaborn Tutorial",
-      "type": "Documentation",
-      "difficulty": "Intermediate",
-      "url": "https://seaborn.pydata.org/tutorial.html",
-      "estimated_hours": 6
-    },
     {
       "title": "Kaggle Data Visualization Course",
       "type": "Courses",
       "difficulty": "Intermediate",
       "url": "https://www.kaggle.com/learn/data-visualization",
-      "estimated_hours": 4
+      "estimated_hours": 4,
+      "provider": "Kaggle Learn",
+      "summary": "Line charts, bar plots, heatmaps, and distribution charts with Seaborn."
+    },
+    {
+      "title": "Seaborn Official Tutorial",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://seaborn.pydata.org/tutorial.html",
+      "estimated_hours": 6,
+      "provider": "Seaborn",
+      "summary": "Statistical plotting, multi-grid facets, and visual storytelling."
     }
   ],
   "Statistics": [
+    {
+      "title": "StatQuest Statistics Fundamentals",
+      "type": "Videos",
+      "difficulty": "Beginner",
+      "url": "https://www.youtube.com/playlist?list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9",
+      "estimated_hours": 10,
+      "provider": "StatQuest",
+      "summary": "Intuitive visual walkthroughs of probability, distributions, p-values, and variance."
+    },
     {
       "title": "OpenIntro Statistics Book",
       "type": "Documentation",
       "difficulty": "Beginner",
       "url": "https://www.openintro.org/book/os/",
-      "estimated_hours": 30
+      "estimated_hours": 24,
+      "provider": "OpenIntro",
+      "summary": "Hypothesis testing, confidence intervals, Bayes' rule, and regression inference."
+    }
+  ],
+  "Excel for Analytics": [
+    {
+      "title": "Excel Skills for Business Analytics",
+      "type": "Courses",
+      "difficulty": "Beginner",
+      "url": "https://support.microsoft.com/en-us/excel",
+      "estimated_hours": 8,
+      "provider": "Microsoft Learn",
+      "summary": "PivotTables, XLOOKUP, conditional formatting, and KPI modeling."
+    },
+    {
+      "title": "ExcelJet Formulas & Pivot Practice",
+      "type": "Practice",
+      "difficulty": "Beginner",
+      "url": "https://exceljet.net/formulas",
+      "estimated_hours": 5,
+      "provider": "ExcelJet",
+      "summary": "Practical spreadsheet formulas for cohort and financial summaries."
+    }
+  ],
+  "Tableau": [
+    {
+      "title": "Tableau Public Free Training Videos",
+      "type": "Videos",
+      "difficulty": "Intermediate",
+      "url": "https://www.tableau.com/learn/training",
+      "estimated_hours": 8,
+      "provider": "Salesforce Tableau",
+      "summary": "Calculated fields, LOD expressions, interactive filters, and executive dashboards."
+    },
+    {
+      "title": "Makeover Monday Dashboard Practice",
+      "type": "Practice",
+      "difficulty": "Intermediate",
+      "url": "https://www.makeovermonday.co.uk/",
+      "estimated_hours": 6,
+      "provider": "Makeover Monday",
+      "summary": "Weekly visual analytics challenges with public datasets."
+    }
+  ],
+  "Power BI": [
+    {
+      "title": "Microsoft Learn - Get Started with Power BI",
+      "type": "Courses",
+      "difficulty": "Intermediate",
+      "url": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi",
+      "estimated_hours": 10,
+      "provider": "Microsoft Learn",
+      "summary": "Power Query ETL, star-schema data modeling, DAX measures, and report publishing."
+    },
+    {
+      "title": "DAX Guide & Formula Reference",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://dax.guide/",
+      "estimated_hours": 5,
+      "provider": "SQLBI",
+      "summary": "Filter context, CALCULATE patterns, and time-intelligence formulas."
+    }
+  ],
+  "A/B Testing": [
+    {
+      "title": "Udacity A/B Testing by Google",
+      "type": "Courses",
+      "difficulty": "Advanced",
+      "url": "https://www.udacity.com/course/ab-testing--ud257",
+      "estimated_hours": 12,
+      "provider": "Udacity / Google",
+      "summary": "Experiment sizing, statistical power, novelty effects, and guardrail metrics."
+    },
+    {
+      "title": "Evan Miller's A/B Testing Tools & Guides",
+      "type": "Tutorial",
+      "difficulty": "Advanced",
+      "url": "https://www.evanmiller.org/ab-testing/",
+      "estimated_hours": 4,
+      "provider": "Evan Miller",
+      "summary": "Sample size calculators, sequential testing, and avoiding peeking bias."
     }
   ],
   "Machine Learning Basics": [
-    {
-      "title": "Scikit-Learn Getting Started",
-      "type": "Documentation",
-      "difficulty": "Intermediate",
-      "url": "https://scikit-learn.org/stable/getting_started.html",
-      "estimated_hours": 6
-    },
     {
       "title": "Kaggle Intro to Machine Learning",
       "type": "Courses",
       "difficulty": "Intermediate",
       "url": "https://www.kaggle.com/learn/intro-to-machine-learning",
-      "estimated_hours": 5
+      "estimated_hours": 5,
+      "provider": "Kaggle Learn",
+      "summary": "Train/validation splits, decision trees, random forests, and underfitting vs overfitting."
+    },
+    {
+      "title": "Machine Learning Specialization (Andrew Ng)",
+      "type": "Courses",
+      "difficulty": "Intermediate",
+      "url": "https://www.coursera.org/specializations/machine-learning-introduction",
+      "estimated_hours": 24,
+      "provider": "DeepLearning.AI",
+      "summary": "Linear & logistic regression, gradient descent, regularization, and ML diagnostics."
+    },
+    {
+      "title": "Scikit-Learn Getting Started",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://scikit-learn.org/stable/getting_started.html",
+      "estimated_hours": 6,
+      "provider": "Scikit-Learn",
+      "summary": "Estimators, transformers, pipelines, and cross-validation APIs."
+    },
+    {
+      "title": "Machine Learning for Everybody (freeCodeCamp)",
+      "type": "YouTube",
+      "difficulty": "Intermediate",
+      "url": "https://www.youtube.com/watch?v=i_LwzRVP7bg",
+      "estimated_hours": 4,
+      "provider": "YouTube · freeCodeCamp",
+      "summary": "Practical YouTube ML course with Python, scikit-learn, regression, and classification."
+    },
+    {
+      "title": "StatQuest Machine Learning Playlist",
+      "type": "YouTube",
+      "difficulty": "Intermediate",
+      "url": "https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF",
+      "estimated_hours": 8,
+      "provider": "YouTube · StatQuest",
+      "summary": "Clear step-by-step visual YouTube lectures on bias-variance, trees, boosting, and SVMs."
+    }
+  ],
+  "Supervised Learning": [
+    {
+      "title": "Kaggle Intermediate Machine Learning",
+      "type": "Courses",
+      "difficulty": "Intermediate",
+      "url": "https://www.kaggle.com/learn/intermediate-machine-learning",
+      "estimated_hours": 6,
+      "provider": "Kaggle Learn",
+      "summary": "XGBoost, categorical encoding, sklearn Pipelines, and data leakage prevention."
+    },
+    {
+      "title": "Scikit-Learn Supervised Learning Guide",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://scikit-learn.org/stable/supervised_learning.html",
+      "estimated_hours": 10,
+      "provider": "Scikit-Learn",
+      "summary": "SVMs, Ridge/Lasso, Random Forests, and Gradient Boosting classifiers/regressors."
+    }
+  ],
+  "Unsupervised Learning": [
+    {
+      "title": "Scikit-Learn Clustering & PCA Guide",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://scikit-learn.org/stable/unsupervised_learning.html",
+      "estimated_hours": 8,
+      "provider": "Scikit-Learn",
+      "summary": "K-Means, DBSCAN, hierarchical clustering, PCA dimensionality reduction, and t-SNE."
+    },
+    {
+      "title": "StatQuest PCA & Clustering Series",
+      "type": "Videos",
+      "difficulty": "Intermediate",
+      "url": "https://www.youtube.com/watch?v=FgakZw6K1QQ",
+      "estimated_hours": 3,
+      "provider": "StatQuest",
+      "summary": "Clear intuition behind eigenvectors, elbow method, and silhouette scores."
+    }
+  ],
+  "Model Evaluation": [
+    {
+      "title": "Scikit-Learn Model Evaluation & Metrics",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "estimated_hours": 6,
+      "provider": "Scikit-Learn",
+      "summary": "Precision, recall, F1, ROC-AUC, PR curves, RMSE, and stratified k-fold CV."
+    },
+    {
+      "title": "Google ML Crash Course - Classification & Metrics",
+      "type": "Courses",
+      "difficulty": "Intermediate",
+      "url": "https://developers.google.com/machine-learning/crash-course",
+      "estimated_hours": 8,
+      "provider": "Google Developers",
+      "summary": "Threshold tuning, class imbalance trade-offs, and fairness evaluation."
+    }
+  ],
+  "Feature Engineering": [
+    {
+      "title": "Kaggle Feature Engineering Course",
+      "type": "Courses",
+      "difficulty": "Advanced",
+      "url": "https://www.kaggle.com/learn/feature-engineering",
+      "estimated_hours": 5,
+      "provider": "Kaggle Learn",
+      "summary": "Mutual information, target encoding, feature crosses, and k-means clustering features."
+    },
+    {
+      "title": "Featuretools & Automated Feature Engineering",
+      "type": "Tutorial",
+      "difficulty": "Advanced",
+      "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+      "estimated_hours": 6,
+      "provider": "Scikit-Learn",
+      "summary": "Polynomial features, quantile transforms, and leak-free scaling pipelines."
     }
   ],
   "Neural Networks": [
@@ -256,7 +751,18 @@
       "type": "Videos",
       "difficulty": "Intermediate",
       "url": "https://www.youtube.com/watch?v=aircAruvnKk",
-      "estimated_hours": 2
+      "estimated_hours": 2,
+      "provider": "3Blue1Brown",
+      "summary": "Visual explanation of perceptrons, weights, activations, and backpropagation."
+    },
+    {
+      "title": "Andrej Karpathy - Building micrograd",
+      "type": "Courses",
+      "difficulty": "Advanced",
+      "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
+      "estimated_hours": 4,
+      "provider": "Andrej Karpathy",
+      "summary": "Code an autograd engine and multi-layer perceptron from scratch in Python."
     }
   ],
   "Deep Learning": [
@@ -265,16 +771,165 @@
       "type": "Courses",
       "difficulty": "Advanced",
       "url": "https://course.fast.ai/",
-      "estimated_hours": 40
+      "estimated_hours": 30,
+      "provider": "fast.ai",
+      "summary": "Top-down practical deep learning covering vision, tabular, NLP, and transfer learning."
+    },
+    {
+      "title": "Deep Learning Specialization (DeepLearning.AI)",
+      "type": "Courses",
+      "difficulty": "Advanced",
+      "url": "https://www.coursera.org/specializations/deep-learning",
+      "estimated_hours": 35,
+      "provider": "DeepLearning.AI",
+      "summary": "CNNs, RNNs, Adam optimization, batch normalization, and sequence models."
+    },
+    {
+      "title": "Neural Networks: Zero to Hero (Andrej Karpathy)",
+      "type": "YouTube",
+      "difficulty": "Advanced",
+      "url": "https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+      "estimated_hours": 14,
+      "provider": "YouTube · Andrej Karpathy",
+      "summary": "Iconic YouTube series building micrograd, makemore, and GPT from scratch."
     }
   ],
   "PyTorch": [
     {
-      "title": "PyTorch Tutorials",
+      "title": "PyTorch Official Tutorials",
       "type": "Documentation",
       "difficulty": "Advanced",
       "url": "https://pytorch.org/tutorials/",
-      "estimated_hours": 15
+      "estimated_hours": 15,
+      "provider": "PyTorch",
+      "summary": "Tensors, autograd, nn.Module, DataLoaders, and GPU training loops."
+    },
+    {
+      "title": "Zero to Mastery - Learn PyTorch in a Day",
+      "type": "Courses",
+      "difficulty": "Advanced",
+      "url": "https://www.learnpytorch.io/",
+      "estimated_hours": 18,
+      "provider": "LearnPyTorch.io",
+      "summary": "Hands-on PyTorch workflows from tensor fundamentals to custom vision models."
+    },
+    {
+      "title": "PyTorch for Deep Learning Full Course (freeCodeCamp)",
+      "type": "YouTube",
+      "difficulty": "Advanced",
+      "url": "https://www.youtube.com/watch?v=V_xro1bcAuA",
+      "estimated_hours": 25,
+      "provider": "YouTube · freeCodeCamp",
+      "summary": "25-hour YouTube PyTorch masterclass covering tensors, training loops, CNNs, and transfer learning."
+    }
+  ],
+  "TensorFlow": [
+    {
+      "title": "TensorFlow 2 & Keras Official Tutorials",
+      "type": "Documentation",
+      "difficulty": "Advanced",
+      "url": "https://www.tensorflow.org/tutorials",
+      "estimated_hours": 14,
+      "provider": "TensorFlow",
+      "summary": "Keras Sequential/Functional APIs, tf.data pipelines, and SavedModel export."
+    },
+    {
+      "title": "DeepLearning.AI TensorFlow Developer Course",
+      "type": "Courses",
+      "difficulty": "Advanced",
+      "url": "https://www.coursera.org/professional-certificates/tensorflow-in-practice",
+      "estimated_hours": 20,
+      "provider": "DeepLearning.AI",
+      "summary": "Building CNNs, NLP classifiers, and time-series models with TensorFlow."
+    }
+  ],
+  "Natural Language Processing": [
+    {
+      "title": "Hugging Face NLP Course",
+      "type": "Courses",
+      "difficulty": "Advanced",
+      "url": "https://huggingface.co/learn/nlp-course/chapter1/1",
+      "estimated_hours": 14,
+      "provider": "Hugging Face",
+      "summary": "Tokenizers, Transformer attention, BERT/GPT architectures, and fine-tuning."
+    },
+    {
+      "title": "Stanford CS224N - NLP with Deep Learning",
+      "type": "Videos",
+      "difficulty": "Advanced",
+      "url": "https://web.stanford.edu/class/cs224n/",
+      "estimated_hours": 24,
+      "provider": "Stanford University",
+      "summary": "Word embeddings, seq2seq attention, self-attention, and language modeling."
+    }
+  ],
+  "Computer Vision": [
+    {
+      "title": "Kaggle Computer Vision Course",
+      "type": "Courses",
+      "difficulty": "Advanced",
+      "url": "https://www.kaggle.com/learn/computer-vision",
+      "estimated_hours": 6,
+      "provider": "Kaggle Learn",
+      "summary": "Convolutional layers, pooling, data augmentation, and transfer learning."
+    },
+    {
+      "title": "Ultralytics YOLOv8 & Object Detection Guide",
+      "type": "Tutorial",
+      "difficulty": "Advanced",
+      "url": "https://docs.ultralytics.com/",
+      "estimated_hours": 8,
+      "provider": "Ultralytics",
+      "summary": "Real-time object detection, segmentation, and bounding-box evaluation."
+    }
+  ],
+  "Generative AI Foundations": [
+    {
+      "title": "Generative AI for Everyone (DeepLearning.AI)",
+      "type": "Courses",
+      "difficulty": "Beginner",
+      "url": "https://www.coursera.org/learn/generative-ai-for-everyone",
+      "estimated_hours": 6,
+      "provider": "DeepLearning.AI",
+      "summary": "How generative models work, practical GenAI workflows, and enterprise adoption."
+    },
+    {
+      "title": "Google Cloud Introduction to Generative AI",
+      "type": "Courses",
+      "difficulty": "Beginner",
+      "url": "https://www.cloudskillsboost.google/course_templates/536",
+      "estimated_hours": 3,
+      "provider": "Google Cloud Skills Boost",
+      "summary": "Foundation models, multimodal AI, and responsible AI principles."
+    }
+  ],
+  "Prompt Engineering": [
+    {
+      "title": "Prompt Engineering Guide (DAIR.AI)",
+      "type": "Documentation",
+      "difficulty": "Beginner",
+      "url": "https://www.promptingguide.ai/",
+      "estimated_hours": 5,
+      "provider": "DAIR.AI",
+      "summary": "Zero-shot, few-shot, chain-of-thought, ReAct, and structured JSON prompting."
+    },
+    {
+      "title": "ChatGPT Prompt Engineering for Developers",
+      "type": "Courses",
+      "difficulty": "Beginner",
+      "url": "https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/",
+      "estimated_hours": 2,
+      "provider": "DeepLearning.AI",
+      "summary": "Iterative prompt design, delimiter hygiene, and temperature tuning for apps."
+    },
+    {
+      "title": "Prompt Engineering Full Tutorial (freeCodeCamp)",
+      "type": "YouTube",
+      "difficulty": "Beginner",
+      "url": "https://www.youtube.com/watch?v=_ZvnD73m40o",
+      "estimated_hours": 2,
+      "provider": "YouTube · freeCodeCamp",
+      "summary": "YouTube course on zero-shot, few-shot, chain-of-thought, and prompt security."
     }
   ],
   "Large Language Models": [
@@ -283,52 +938,239 @@
       "type": "Videos",
       "difficulty": "Advanced",
       "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
-      "estimated_hours": 2
+      "estimated_hours": 2,
+      "provider": "Andrej Karpathy",
+      "summary": "Pretraining, RLHF alignment, scaling laws, context windows, and LLM security."
+    },
+    {
+      "title": "Build a Large Language Model (From Scratch) Guide",
+      "type": "Courses",
+      "difficulty": "Advanced",
+      "url": "https://github.com/rasbt/LLMs-from-scratch",
+      "estimated_hours": 20,
+      "provider": "Sebastian Raschka",
+      "summary": "Implement BPE tokenization, causal self-attention, GPT blocks, and instruction tuning."
+    },
+    {
+      "title": "Gemini API Developer Quickstart",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://ai.google.dev/gemini-api/docs",
+      "estimated_hours": 4,
+      "provider": "Google AI",
+      "summary": "Structured outputs, function calling, long-context caching, and multimodal generation."
+    },
+    {
+      "title": "Let's Build GPT from Scratch (Andrej Karpathy)",
+      "type": "YouTube",
+      "difficulty": "Advanced",
+      "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+      "estimated_hours": 3,
+      "provider": "YouTube · Andrej Karpathy",
+      "summary": "Deep-dive YouTube coding lecture implementing a Transformer decoder in PyTorch."
     }
   ],
   "Retrieval Augmented Generation": [
     {
-      "title": "LangChain RAG Quickstart",
-      "type": "Documentation",
+      "title": "LangChain RAG From Scratch",
+      "type": "Courses",
       "difficulty": "Advanced",
       "url": "https://python.langchain.com/v0.2/docs/tutorials/rag/",
-      "estimated_hours": 6
-    }
-  ],
-  "Prompt Engineering": [
+      "estimated_hours": 6,
+      "provider": "LangChain",
+      "summary": "Document chunking, hybrid BM25 + semantic retrieval, reranking, and grounded citations."
+    },
     {
-      "title": "Prompt Engineering Guide",
-      "type": "Documentation",
-      "difficulty": "Beginner",
-      "url": "https://www.promptingguide.ai/",
-      "estimated_hours": 5
-    }
-  ],
-  "Docker": [
-    {
-      "title": "Docker Getting Started Guide",
-      "type": "Documentation",
-      "difficulty": "Intermediate",
-      "url": "https://docs.docker.com/get-started/",
-      "estimated_hours": 6
-    }
-  ],
-  "Kubernetes": [
-    {
-      "title": "Kubernetes Basics Tutorial",
-      "type": "Tutorial",
+      "title": "Building & Evaluating Advanced RAG Applications",
+      "type": "Courses",
       "difficulty": "Advanced",
-      "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
-      "estimated_hours": 8
+      "url": "https://www.deeplearning.ai/short-courses/building-evaluating-advanced-rag/",
+      "estimated_hours": 4,
+      "provider": "DeepLearning.AI",
+      "summary": "Sentence-window retrieval, auto-merging chunks, and RAG triad evaluation."
+    },
+    {
+      "title": "LlamaIndex Production RAG Guide",
+      "type": "Documentation",
+      "difficulty": "Advanced",
+      "url": "https://docs.llamaindex.ai/en/stable/",
+      "estimated_hours": 8,
+      "provider": "LlamaIndex",
+      "summary": "Query routing, metadata filtering, reciprocal rank fusion, and citation synthesis."
+    },
+    {
+      "title": "RAG From Scratch Full Playlist (LangChain)",
+      "type": "YouTube",
+      "difficulty": "Advanced",
+      "url": "https://www.youtube.com/playlist?list=PLfaIDFEXuae2LXbO1_PKyVJiQ23ZztA0x",
+      "estimated_hours": 6,
+      "provider": "YouTube · LangChain",
+      "summary": "18-part YouTube series on indexing, routing, query translation, hybrid search, and reranking."
+    },
+    {
+      "title": "Learn RAG From Scratch - Python AI Tutorial (freeCodeCamp)",
+      "type": "YouTube",
+      "difficulty": "Intermediate",
+      "url": "https://www.youtube.com/watch?v=sVcwVQRHIc8",
+      "estimated_hours": 3,
+      "provider": "YouTube · freeCodeCamp",
+      "summary": "Hands-on YouTube RAG implementation covering embeddings, vector retrieval, and LLM grounding."
     }
   ],
-  "CI/CD": [
+  "Vector Databases": [
     {
-      "title": "GitHub Actions Quickstart",
+      "title": "Vector Databases: From Embeddings to Applications",
+      "type": "Courses",
+      "difficulty": "Advanced",
+      "url": "https://www.deeplearning.ai/short-courses/vector-databases-embeddings-applications/",
+      "estimated_hours": 4,
+      "provider": "DeepLearning.AI",
+      "summary": "Cosine similarity, HNSW indexing, quantization, and hybrid sparse-dense search."
+    },
+    {
+      "title": "Chroma & Qdrant Vector Search Docs",
       "type": "Documentation",
       "difficulty": "Intermediate",
-      "url": "https://docs.github.com/en/actions/writing-workflows/quickstart",
-      "estimated_hours": 4
+      "url": "https://qdrant.tech/documentation/",
+      "estimated_hours": 5,
+      "provider": "Qdrant",
+      "summary": "Payload filtering, collections, batch upserts, and ANN latency tuning."
+    },
+    {
+      "title": "Vector Embeddings & Vector Databases Explained",
+      "type": "YouTube",
+      "difficulty": "Intermediate",
+      "url": "https://www.youtube.com/watch?v=dN0lsF2cvm4",
+      "estimated_hours": 2,
+      "provider": "YouTube · freeCodeCamp",
+      "summary": "YouTube walkthrough of embeddings, cosine similarity, HNSW, and vector search apps."
+    }
+  ],
+  "AI Agents & Tool Use": [
+    {
+      "title": "Hugging Face AI Agents Course",
+      "type": "Courses",
+      "difficulty": "Advanced",
+      "url": "https://huggingface.co/learn/agents-course/unit0/introduction",
+      "estimated_hours": 12,
+      "provider": "Hugging Face",
+      "summary": "Tool calling, ReAct loops, memory architectures, and multi-agent orchestration."
+    },
+    {
+      "title": "AI Agentic Design Patterns with AutoGen & LangGraph",
+      "type": "Courses",
+      "difficulty": "Advanced",
+      "url": "https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/",
+      "estimated_hours": 5,
+      "provider": "DeepLearning.AI",
+      "summary": "Stateful agent graphs, human-in-the-loop checkpoints, and reflection loops."
+    },
+    {
+      "title": "Building AI Agents & Tool Calling Full Course",
+      "type": "YouTube",
+      "difficulty": "Advanced",
+      "url": "https://www.youtube.com/watch?v=sal78ACtGTc",
+      "estimated_hours": 4,
+      "provider": "YouTube · LangChain",
+      "summary": "YouTube tutorial building ReAct tool-using agents, memory, and multi-agent workflows."
+    }
+  ],
+  "LLM Evaluation & Guardrails": [
+    {
+      "title": "Evaluating & Debugging Generative AI",
+      "type": "Courses",
+      "difficulty": "Advanced",
+      "url": "https://www.deeplearning.ai/short-courses/evaluating-debugging-generative-ai/",
+      "estimated_hours": 4,
+      "provider": "DeepLearning.AI",
+      "summary": "LLM-as-a-judge, hallucination detection, faithfulness metrics, and prompt injection defenses."
+    },
+    {
+      "title": "RAGAS & Promptfoo Evaluation Guide",
+      "type": "Documentation",
+      "difficulty": "Advanced",
+      "url": "https://docs.ragas.io/",
+      "estimated_hours": 5,
+      "provider": "RAGAS",
+      "summary": "Context precision, context recall, answer relevancy, and automated CI regression suites."
+    }
+  ],
+  "Fine-Tuning & LoRA": [
+    {
+      "title": "Hugging Face PEFT & QLoRA Guide",
+      "type": "Documentation",
+      "difficulty": "Advanced",
+      "url": "https://huggingface.co/docs/peft/index",
+      "estimated_hours": 8,
+      "provider": "Hugging Face",
+      "summary": "Low-rank adaptation (LoRA), 4-bit quantization, SFT datasets, and adapter merging."
+    },
+    {
+      "title": "Fine-Tuning Large Language Models",
+      "type": "Courses",
+      "difficulty": "Advanced",
+      "url": "https://www.deeplearning.ai/short-courses/finetuning-large-language-models/",
+      "estimated_hours": 3,
+      "provider": "DeepLearning.AI",
+      "summary": "When to fine-tune vs use RAG, instruction formatting, and catastrophic forgetting."
+    },
+    {
+      "title": "LoRA & QLoRA Fine-Tuning LLMs Explained (YouTube)",
+      "type": "YouTube",
+      "difficulty": "Advanced",
+      "url": "https://www.youtube.com/watch?v=eC6Hd1hFvos",
+      "estimated_hours": 2,
+      "provider": "YouTube · Shaw Talebi",
+      "summary": "Practical YouTube walkthrough of LoRA rank, QLoRA 4-bit training, and Hugging Face PEFT."
+    }
+  ],
+  "MLOps & Model Serving": [
+    {
+      "title": "Made With ML - Production MLOps Course",
+      "type": "Courses",
+      "difficulty": "Advanced",
+      "url": "https://madewithml.com/",
+      "estimated_hours": 18,
+      "provider": "Made With ML",
+      "summary": "Experiment tracking, data drift monitoring, CI/CD for models, and scalable serving."
+    },
+    {
+      "title": "vLLM & BentoML High-Throughput Serving",
+      "type": "Documentation",
+      "difficulty": "Advanced",
+      "url": "https://docs.vllm.ai/en/latest/",
+      "estimated_hours": 6,
+      "provider": "vLLM",
+      "summary": "PagedAttention, continuous batching, quantization, and REST inference endpoints."
+    },
+    {
+      "title": "MLOps End-to-End Course for Beginners (freeCodeCamp)",
+      "type": "YouTube",
+      "difficulty": "Advanced",
+      "url": "https://www.youtube.com/watch?v=-dJPoL-6M6g",
+      "estimated_hours": 5,
+      "provider": "YouTube · freeCodeCamp",
+      "summary": "YouTube MLOps walkthrough covering MLflow, Dockerized serving, drift monitoring, and CI/CD."
+    }
+  ],
+  "Linux Basics": [
+    {
+      "title": "Linux Journey Interactive Guide",
+      "type": "Tutorial",
+      "difficulty": "Beginner",
+      "url": "https://linuxjourney.com/",
+      "estimated_hours": 8,
+      "provider": "Linux Journey",
+      "summary": "Shell navigation, permissions, processes, systemd services, and SSH."
+    },
+    {
+      "title": "The Missing Semester of Your CS Education (Shell)",
+      "type": "Courses",
+      "difficulty": "Beginner",
+      "url": "https://missing.csail.mit.edu/",
+      "estimated_hours": 6,
+      "provider": "MIT CSAIL",
+      "summary": "Command-line scripting, grep/sed/awk, pipes, and remote server tooling."
     }
   ],
   "AWS Basics": [
@@ -337,7 +1179,125 @@
       "type": "Courses",
       "difficulty": "Intermediate",
       "url": "https://aws.amazon.com/training/digital/aws-cloud-practitioner-essentials/",
-      "estimated_hours": 6
+      "estimated_hours": 6,
+      "provider": "AWS Training",
+      "summary": "EC2, S3, IAM roles, VPC networking, Lambda, and cloud cost governance."
+    },
+    {
+      "title": "AWS Hands-On Tutorials",
+      "type": "Practice",
+      "difficulty": "Intermediate",
+      "url": "https://aws.amazon.com/getting-started/hands-on/",
+      "estimated_hours": 5,
+      "provider": "AWS",
+      "summary": "Step-by-step cloud labs for storage, serverless APIs, and container hosting."
+    },
+    {
+      "title": "AWS Certified Cloud Practitioner Full Course (freeCodeCamp)",
+      "type": "YouTube",
+      "difficulty": "Intermediate",
+      "url": "https://www.youtube.com/watch?v=SOTamWNgDKc",
+      "estimated_hours": 14,
+      "provider": "YouTube · freeCodeCamp",
+      "summary": "Complete YouTube AWS course covering S3, EC2, IAM, VPC, Lambda, and cloud architecture."
+    }
+  ],
+  "Docker": [
+    {
+      "title": "Docker Getting Started Guide",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://docs.docker.com/get-started/",
+      "estimated_hours": 6,
+      "provider": "Docker",
+      "summary": "Multi-stage Dockerfiles, image layers, Docker Compose, and volume persistence."
+    },
+    {
+      "title": "Play with Docker Classroom",
+      "type": "Practice",
+      "difficulty": "Intermediate",
+      "url": "https://training.play-with-docker.com/",
+      "estimated_hours": 4,
+      "provider": "Docker",
+      "summary": "Browser-based container networking and compose orchestration labs."
+    },
+    {
+      "title": "Docker Tutorial for Beginners (TechWorld with Nana)",
+      "type": "YouTube",
+      "difficulty": "Intermediate",
+      "url": "https://www.youtube.com/watch?v=3c-iBn73dDE",
+      "estimated_hours": 3,
+      "provider": "YouTube · TechWorld with Nana",
+      "summary": "Clear YouTube crash course on images, Dockerfiles, Compose, volumes, and registries."
+    }
+  ],
+  "Kubernetes": [
+    {
+      "title": "Kubernetes Basics Interactive Tutorial",
+      "type": "Tutorial",
+      "difficulty": "Advanced",
+      "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+      "estimated_hours": 8,
+      "provider": "Kubernetes",
+      "summary": "Pods, Deployments, Services, ConfigMaps, rolling updates, and autoscaling."
+    },
+    {
+      "title": "Introduction to Kubernetes (Linux Foundation)",
+      "type": "Courses",
+      "difficulty": "Advanced",
+      "url": "https://training.linuxfoundation.org/training/introduction-to-kubernetes/",
+      "estimated_hours": 14,
+      "provider": "Linux Foundation",
+      "summary": "Cluster architecture, Ingress controllers, Helm charts, and observability."
+    },
+    {
+      "title": "Kubernetes Course for Beginners (TechWorld with Nana)",
+      "type": "YouTube",
+      "difficulty": "Advanced",
+      "url": "https://www.youtube.com/watch?v=X48VuDVv0do",
+      "estimated_hours": 4,
+      "provider": "YouTube · TechWorld with Nana",
+      "summary": "4-hour visual YouTube course on Pods, Deployments, Services, Ingress, and ConfigMaps."
+    }
+  ],
+  "CI/CD": [
+    {
+      "title": "GitHub Actions Quickstart",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://docs.github.com/en/actions/writing-workflows/quickstart",
+      "estimated_hours": 4,
+      "provider": "GitHub",
+      "summary": "Automated test matrices, container builds, secrets management, and deployments."
+    },
+    {
+      "title": "CI/CD Pipelines with GitHub Actions",
+      "type": "Courses",
+      "difficulty": "Intermediate",
+      "url": "https://skills.github.com/",
+      "estimated_hours": 5,
+      "provider": "GitHub Skills",
+      "summary": "Hands-on workflow repositories for continuous integration and delivery."
+    }
+  ],
+  "Infrastructure as Code": [
+    {
+      "title": "HashiCorp Terraform Tutorials",
+      "type": "Tutorial",
+      "difficulty": "Advanced",
+      "url": "https://developer.hashicorp.com/terraform/tutorials",
+      "estimated_hours": 10,
+      "provider": "HashiCorp",
+      "summary": "Declarative HCL modules, remote state, plan/apply lifecycle, and drift detection."
+    },
+    {
+      "title": "Terraform AWS Infrastructure Lab",
+      "type": "Practice",
+      "difficulty": "Advanced",
+      "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started",
+      "estimated_hours": 6,
+      "provider": "HashiCorp",
+      "summary": "Provisioning VPCs, compute instances, and IAM policies reproducibly."
     }
   ],
   "Network Security": [
@@ -346,7 +1306,118 @@
       "type": "Videos",
       "difficulty": "Intermediate",
       "url": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video-index/",
-      "estimated_hours": 20
+      "estimated_hours": 20,
+      "provider": "Professor Messer",
+      "summary": "Firewalls, TLS/HTTPS, VPNs, IDS/IPS, and zero-trust network segmentation."
+    },
+    {
+      "title": "Wireshark Packet Analysis Basics",
+      "type": "Practice",
+      "difficulty": "Intermediate",
+      "url": "https://www.wireshark.org/docs/wsug_html_chunked/",
+      "estimated_hours": 6,
+      "provider": "Wireshark",
+      "summary": "Inspecting TCP handshakes, DNS queries, and anomalous network traffic."
+    }
+  ],
+  "Cryptography Basics": [
+    {
+      "title": "Crypto 101 & Practical Cryptography",
+      "type": "Courses",
+      "difficulty": "Intermediate",
+      "url": "https://cryptohack.org/",
+      "estimated_hours": 10,
+      "provider": "CryptoHack",
+      "summary": "AES symmetric encryption, RSA public-key crypto, SHA hashing, and digital signatures."
+    },
+    {
+      "title": "Khan Academy Cryptography Journey",
+      "type": "Videos",
+      "difficulty": "Beginner",
+      "url": "https://www.khanacademy.org/computing/computer-science/cryptography",
+      "estimated_hours": 5,
+      "provider": "Khan Academy",
+      "summary": "Modular arithmetic, Diffie-Hellman key exchange, and cipher fundamentals."
+    }
+  ],
+  "Ethical Hacking": [
+    {
+      "title": "TryHackMe Complete Beginner & Web Path",
+      "type": "Practice",
+      "difficulty": "Advanced",
+      "url": "https://tryhackme.com/paths",
+      "estimated_hours": 18,
+      "provider": "TryHackMe",
+      "summary": "Guided penetration testing labs covering OWASP Top 10, enumeration, and privilege escalation."
+    },
+    {
+      "title": "PortSwigger Web Security Academy",
+      "type": "Courses",
+      "difficulty": "Advanced",
+      "url": "https://portswigger.net/web-security",
+      "estimated_hours": 15,
+      "provider": "PortSwigger",
+      "summary": "Interactive labs for SQL injection, XSS, CSRF, and SSRF mitigation."
+    }
+  ],
+  "Identity and Access Management": [
+    {
+      "title": "Auth0 & OAuth 2.0 / OIDC Guide",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://oauth.net/2/",
+      "estimated_hours": 5,
+      "provider": "OAuth.net",
+      "summary": "RBAC, least privilege, JWT tokens, MFA, and federated SSO authentication."
+    },
+    {
+      "title": "AWS IAM Best Practices",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "estimated_hours": 4,
+      "provider": "AWS",
+      "summary": "Policy evaluation logic, temporary STS credentials, and service roles."
+    }
+  ],
+  "Vulnerability Assessment": [
+    {
+      "title": "OWASP Testing & Vulnerability Guide",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://owasp.org/www-project-web-security-testing-guide/",
+      "estimated_hours": 10,
+      "provider": "OWASP",
+      "summary": "CVSS severity scoring, dependency auditing, Nmap scanning, and remediation prioritization."
+    },
+    {
+      "title": "Nmap & OpenVAS Scanning Labs",
+      "type": "Practice",
+      "difficulty": "Intermediate",
+      "url": "https://nmap.org/book/man.html",
+      "estimated_hours": 5,
+      "provider": "Nmap",
+      "summary": "Service discovery, CVE identification, and false-positive verification."
+    }
+  ],
+  "Incident Response": [
+    {
+      "title": "NIST Computer Security Incident Handling Guide",
+      "type": "Documentation",
+      "difficulty": "Advanced",
+      "url": "https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final",
+      "estimated_hours": 8,
+      "provider": "NIST",
+      "summary": "Preparation, detection, containment, eradication, recovery, and post-incident lessons."
+    },
+    {
+      "title": "Blue Team Labs Online SOC Challenges",
+      "type": "Practice",
+      "difficulty": "Advanced",
+      "url": "https://blueteamlabs.online/",
+      "estimated_hours": 10,
+      "provider": "BTLO",
+      "summary": "SIEM log triage, ransomware containment, and forensic timeline reconstruction."
     }
   ],
   "React Native": [
@@ -355,16 +1426,98 @@
       "type": "Tutorial",
       "difficulty": "Intermediate",
       "url": "https://www.reactnativeexpress.com/",
-      "estimated_hours": 10
+      "estimated_hours": 10,
+      "provider": "React Native Express",
+      "summary": "Core mobile components, Flex layouts, Expo workflow, and navigation."
+    },
+    {
+      "title": "Expo & React Native Official Docs",
+      "type": "Documentation",
+      "difficulty": "Intermediate",
+      "url": "https://docs.expo.dev/tutorial/introduction/",
+      "estimated_hours": 8,
+      "provider": "Expo",
+      "summary": "Universal native APIs, gestures, offline storage, and EAS builds."
     }
   ],
   "Flutter": [
     {
-      "title": "Flutter Codelabs",
+      "title": "Flutter Official Codelabs",
       "type": "Tutorial",
       "difficulty": "Intermediate",
       "url": "https://docs.flutter.dev/reference/tutorials",
-      "estimated_hours": 12
+      "estimated_hours": 12,
+      "provider": "Google Flutter",
+      "summary": "Dart widgets, state management, animations, and responsive mobile layouts."
+    },
+    {
+      "title": "Dart & Flutter Bootcamp Guide",
+      "type": "Courses",
+      "difficulty": "Intermediate",
+      "url": "https://dart.dev/guides",
+      "estimated_hours": 8,
+      "provider": "Dart.dev",
+      "summary": "Null safety, async streams, and platform channel integration."
+    }
+  ],
+  "Mobile UI Design": [
+    {
+      "title": "Material Design 3 Mobile Guidelines",
+      "type": "Documentation",
+      "difficulty": "Beginner",
+      "url": "https://m3.material.io/",
+      "estimated_hours": 5,
+      "provider": "Google Design",
+      "summary": "Touch targets, navigation bars, adaptive typography, and accessible contrast."
+    },
+    {
+      "title": "Apple Human Interface Guidelines",
+      "type": "Documentation",
+      "difficulty": "Beginner",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/",
+      "estimated_hours": 5,
+      "provider": "Apple",
+      "summary": "iOS navigation patterns, gestures, dark mode, and layout safe areas."
+    }
+  ],
+  "App Store Deployment": [
+    {
+      "title": "Expo EAS Build & Store Submission",
+      "type": "Tutorial",
+      "difficulty": "Advanced",
+      "url": "https://docs.expo.dev/submit/introduction/",
+      "estimated_hours": 5,
+      "provider": "Expo",
+      "summary": "App signing certificates, TestFlight beta testing, Play Console tracks, and review prep."
+    },
+    {
+      "title": "Google Play & App Store Release Checklist",
+      "type": "Documentation",
+      "difficulty": "Advanced",
+      "url": "https://developer.android.com/distribute/best-practices/launch/launch-checklist",
+      "estimated_hours": 4,
+      "provider": "Android Developers",
+      "summary": "Privacy manifests, crash monitoring, and staged rollouts."
+    }
+  ],
+  "Security Basics": [
+    {
+      "title": "OWASP Top 10 Web Application Risks",
+      "type": "Documentation",
+      "difficulty": "Beginner",
+      "url": "https://owasp.org/www-project-top-ten/",
+      "estimated_hours": 5,
+      "provider": "OWASP",
+      "summary": "Input sanitization, parameterized SQL, password hashing, and CORS safety."
+    },
+    {
+      "title": "MDN Web Security Fundamentals",
+      "type": "Tutorial",
+      "difficulty": "Beginner",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Security",
+      "estimated_hours": 4,
+      "provider": "Mozilla MDN",
+      "summary": "HTTPS, Content Security Policy, secure cookies, and secret hygiene."
     }
   ]
 }

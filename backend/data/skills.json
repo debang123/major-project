@@ -69,6 +69,11 @@
     "difficulty": "Beginner",
     "prerequisites": ["Python Basics"]
   },
+  "FastAPI & Async Python": {
+    "category": "Python",
+    "difficulty": "Intermediate",
+    "prerequisites": ["Python Basics", "OOP"]
+  },
   "Databases": {
     "category": "Python",
     "difficulty": "Intermediate",
@@ -179,6 +184,16 @@
     "difficulty": "Advanced",
     "prerequisites": ["Python Basics", "Deep Learning"]
   },
+  "Generative AI Foundations": {
+    "category": "AI",
+    "difficulty": "Beginner",
+    "prerequisites": ["Prompt Engineering"]
+  },
+  "Prompt Engineering": {
+    "category": "AI",
+    "difficulty": "Beginner",
+    "prerequisites": []
+  },
   "Large Language Models": {
     "category": "AI",
     "difficulty": "Advanced",
@@ -187,12 +202,32 @@
   "Retrieval Augmented Generation": {
     "category": "AI",
     "difficulty": "Advanced",
-    "prerequisites": ["Large Language Models", "REST APIs"]
+    "prerequisites": ["Large Language Models", "FastAPI & Async Python"]
   },
-  "Prompt Engineering": {
+  "Vector Databases": {
     "category": "AI",
-    "difficulty": "Beginner",
-    "prerequisites": []
+    "difficulty": "Advanced",
+    "prerequisites": ["Python Basics", "Databases", "Retrieval Augmented Generation"]
+  },
+  "AI Agents & Tool Use": {
+    "category": "AI",
+    "difficulty": "Advanced",
+    "prerequisites": ["Large Language Models", "Prompt Engineering"]
+  },
+  "LLM Evaluation & Guardrails": {
+    "category": "AI",
+    "difficulty": "Advanced",
+    "prerequisites": ["Large Language Models", "Model Evaluation"]
+  },
+  "Fine-Tuning & LoRA": {
+    "category": "AI",
+    "difficulty": "Advanced",
+    "prerequisites": ["PyTorch", "Large Language Models"]
+  },
+  "MLOps & Model Serving": {
+    "category": "AI",
+    "difficulty": "Advanced",
+    "prerequisites": ["Docker", "Model Evaluation"]
   },
   "Linux Basics": {
     "category": "Cloud Computing",

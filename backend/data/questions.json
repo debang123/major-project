@@ -1,0 +1,2965 @@
+{
+  "Python Basics": [
+    {
+      "id": "py-1",
+      "difficulty": "Beginner",
+      "topic": "Data Structures",
+      "question": "Which built-in Python collection is mutable and preserves insertion order?",
+      "options": ["tuple", "list", "string", "frozenset"],
+      "answer": "list",
+      "explanation": "Lists are mutable sequences that preserve insertion order, whereas tuples, strings, and frozensets are immutable."
+    },
+    {
+      "id": "py-2",
+      "difficulty": "Beginner",
+      "topic": "Functions & Built-ins",
+      "question": "What does the expression len([1, 2, 3]) evaluate to?",
+      "options": ["2", "3", "4", "TypeError"],
+      "answer": "3",
+      "explanation": "len() returns the number of elements in a container; the list [1, 2, 3] has 3 elements."
+    },
+    {
+      "id": "py-3",
+      "difficulty": "Intermediate",
+      "topic": "Dictionaries & Lookup",
+      "question": "What is the average time complexity of checking `key in my_dict` in Python?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+      "answer": "O(1)",
+      "explanation": "Python dictionaries and sets are backed by hash tables, giving average O(1) membership lookups."
+    },
+    {
+      "id": "py-4",
+      "difficulty": "Intermediate",
+      "topic": "Mutable Defaults",
+      "code": "def add_item(x, items=[]):\n    items.append(x)\n    return items\n\nadd_item(1)\nprint(add_item(2))",
+      "question": "What does the snippet above print?",
+      "options": ["[2]", "[1, 2]", "[1]", "Raises ValueError"],
+      "answer": "[1, 2]",
+      "explanation": "Default mutable arguments are evaluated once at function definition time, so subsequent calls mutate the same list."
+    },
+    {
+      "id": "py-5",
+      "difficulty": "Intermediate",
+      "topic": "Comprehensions",
+      "question": "Which comprehension creates a generator object rather than materializing a list in memory?",
+      "options": ["[x*2 for x in nums]", "{x*2 for x in nums}", "(x*2 for x in nums)", "{x: x*2 for x in nums}"],
+      "answer": "(x*2 for x in nums)",
+      "explanation": "Parentheses around a comprehension define a lazy generator expression that yields items on demand."
+    }
+  ],
+  "OOP": [
+    {
+      "id": "oop-1",
+      "difficulty": "Beginner",
+      "topic": "Classes & Instances",
+      "question": "What is the purpose of `__init__` in a Python class?",
+      "options": ["Destroys the object", "Initializes attributes of a newly created instance", "Declares a static method", "Imports parent modules"],
+      "answer": "Initializes attributes of a newly created instance",
+      "explanation": "`__init__` is called automatically right after `__new__` creates an instance to set up instance state."
+    },
+    {
+      "id": "oop-2",
+      "difficulty": "Intermediate",
+      "topic": "Inheritance",
+      "question": "How do you invoke a parent class's method cleanly in multiple inheritance?",
+      "options": ["parent.method()", "self.base()", "super().method()", "this.method()"],
+      "answer": "super().method()",
+      "explanation": "`super()` follows Python's Method Resolution Order (MRO) so cooperative multiple inheritance executes properly."
+    },
+    {
+      "id": "oop-3",
+      "difficulty": "Intermediate",
+      "topic": "Design Principles",
+      "question": "Why is composition often preferred over deep inheritance hierarchies?",
+      "options": ["Composition avoids tight coupling and makes swapping behaviors easier", "Python does not support inheritance", "Composition eliminates all methods", "Inheritance cannot access attributes"],
+      "answer": "Composition avoids tight coupling and makes swapping behaviors easier",
+      "explanation": "Favoring 'has-a' composition lets components vary independently without brittle base-class overrides."
+    },
+    {
+      "id": "oop-4",
+      "difficulty": "Intermediate",
+      "topic": "Dataclasses",
+      "question": "Which decorator automatically generates `__init__`, `__repr__`, and `__eq__` from type annotations?",
+      "options": ["@staticmethod", "@property", "@dataclass", "@classmethod"],
+      "answer": "@dataclass",
+      "explanation": "`@dataclasses.dataclass` inspects class field annotations to generate standard boilerplate methods."
+    },
+    {
+      "id": "oop-5",
+      "difficulty": "Advanced",
+      "topic": "Polymorphism",
+      "question": "What does Python's duck typing mean for polymorphic functions?",
+      "options": ["Objects must share an explicit interface keyword", "An object is valid if it implements the expected methods/behavior", "Only subclasses of dict can be passed", "All types are checked at compile time"],
+      "answer": "An object is valid if it implements the expected methods/behavior",
+      "explanation": "Duck typing focuses on runtime capabilities ('if it walks like a duck...') rather than strict inheritance lineage."
+    }
+  ],
+  "FastAPI & Async Python": [
+    {
+      "id": "fapi-1",
+      "difficulty": "Beginner",
+      "topic": "Validation",
+      "question": "What library does FastAPI use under the hood to validate request bodies and serialize responses?",
+      "options": ["Marshmallow", "Pydantic", "Cerberus", "SQLAlchemy"],
+      "answer": "Pydantic",
+      "explanation": "FastAPI leverages Pydantic type annotations for automatic validation, coercion, and OpenAPI schema generation."
+    },
+    {
+      "id": "fapi-2",
+      "difficulty": "Intermediate",
+      "topic": "Async Event Loop",
+      "question": "What happens if you call `time.sleep(5)` inside an `async def` FastAPI route?",
+      "options": ["FastAPI runs it in a worker thread automatically", "It blocks the entire asyncio event loop for all concurrent requests", "It raises a SyntaxError", "It cancels background tasks"],
+      "answer": "It blocks the entire asyncio event loop for all concurrent requests",
+      "explanation": "Synchronous blocking calls inside `async def` stall the single-threaded event loop; use `await asyncio.sleep(5)` or a plain `def` route."
+    },
+    {
+      "id": "fapi-3",
+      "difficulty": "Intermediate",
+      "topic": "Dependency Injection",
+      "question": "How do you inject a shared database session or auth check into a FastAPI route?",
+      "options": ["Using `Depends(...)`", "Using `@autowire`", "Using `global conn`", "Using `middleware.inject()`"],
+      "answer": "Using `Depends(...)`",
+      "explanation": "FastAPI's `Depends()` resolves dependencies per request and supports generator cleanup via `yield`."
+    },
+    {
+      "id": "fapi-4",
+      "difficulty": "Intermediate",
+      "topic": "Concurrency",
+      "question": "Which asyncio helper runs multiple async LLM API coroutines concurrently and collects all results?",
+      "options": ["asyncio.chain()", "asyncio.gather()", "asyncio.freeze()", "asyncio.serialize()"],
+      "answer": "asyncio.gather()",
+      "explanation": "`asyncio.gather()` schedules multiple awaitables concurrently on the event loop."
+    },
+    {
+      "id": "fapi-5",
+      "difficulty": "Advanced",
+      "topic": "Error Handling",
+      "question": "Which exception should a FastAPI endpoint raise to return a structured 404 response?",
+      "options": ["KeyError(404)", "HTTPException(status_code=404, detail='...')", "SystemExit(404)", "ValueError(404)"],
+      "answer": "HTTPException(status_code=404, detail='...')",
+      "explanation": "FastAPI catches `HTTPException` and converts it directly into an HTTP JSON response with the specified status code."
+    }
+  ],
+  "NumPy": [
+    {
+      "id": "np-1",
+      "difficulty": "Beginner",
+      "topic": "Array Shapes",
+      "question": "What is the shape of `np.zeros((3, 4))`?",
+      "options": ["(4, 3)", "(3, 4)", "(12,)", "(3,)"],
+      "answer": "(3, 4)",
+      "explanation": "`np.zeros((3, 4))` creates a 2D array with 3 rows and 4 columns."
+    },
+    {
+      "id": "np-2",
+      "difficulty": "Intermediate",
+      "topic": "Broadcasting",
+      "question": "If `A` has shape `(5, 3)` and `b` has shape `(3,)`, what happens when computing `A + b`?",
+      "options": ["Shape mismatch ValueError", "b is broadcast across all 5 rows to yield shape (5, 3)", "Output shape becomes (5, 1)", "Only the first row is added"],
+      "answer": "b is broadcast across all 5 rows to yield shape (5, 3)",
+      "explanation": "NumPy aligns trailing dimensions (3 == 3) and stretches the missing leading dimension to match 5."
+    },
+    {
+      "id": "np-3",
+      "difficulty": "Intermediate",
+      "topic": "Vectorization",
+      "question": "Which operation computes matrix multiplication between 2D arrays `X` and `W`?",
+      "options": ["X * W", "X @ W", "X + W", "np.concatenate([X, W])"],
+      "answer": "X @ W",
+      "explanation": "`*` performs element-wise multiplication, while `@` (or `np.matmul`) performs matrix multiplication."
+    },
+    {
+      "id": "np-4",
+      "difficulty": "Intermediate",
+      "topic": "Views vs Copies",
+      "question": "Modifying a basic slice `sub = arr[1:4]; sub[0] = 99` affects `arr` because:",
+      "options": ["Basic slices return a view sharing the underlying memory buffer", "NumPy arrays are immutable", "arr is automatically re-allocated", "99 is a global constant"],
+      "answer": "Basic slices return a view sharing the underlying memory buffer",
+      "explanation": "Basic slicing returns a zero-copy view; call `.copy()` if independent mutation is required."
+    },
+    {
+      "id": "np-5",
+      "difficulty": "Advanced",
+      "topic": "Linear Algebra",
+      "question": "To compute cosine similarity across rows of embedding matrix `E` with query `q`, why divide by `np.linalg.norm`?",
+      "options": ["To convert vectors to unit length so dot product equals cosine of the angle", "To make all values positive", "To sort dimensions alphabetically", "To reduce dimensionality to 2"],
+      "answer": "To convert vectors to unit length so dot product equals cosine of the angle",
+      "explanation": "Cosine similarity is `(u · v) / (||u|| ||v||)`, equivalent to the dot product of L2-normalized vectors."
+    }
+  ],
+  "Pandas": [
+    {
+      "id": "pd-1",
+      "difficulty": "Beginner",
+      "topic": "Indexing",
+      "question": "What is the key difference between `df.loc` and `df.iloc`?",
+      "options": ["loc uses label-based indexing; iloc uses integer position-based indexing", "loc only selects columns; iloc only selects rows", "iloc modifies data in place", "They are identical aliases"],
+      "answer": "loc uses label-based indexing; iloc uses integer position-based indexing",
+      "explanation": "`loc` matches index/column labels (and includes end slices), whereas `iloc` uses 0-based integer positions."
+    },
+    {
+      "id": "pd-2",
+      "difficulty": "Intermediate",
+      "topic": "Grouping",
+      "question": "Which method computes mean sales per region in DataFrame `df`?",
+      "options": ["df.groupby('region')['sales'].mean()", "df.sort_values('region').sum()", "df.pivot('sales')", "df.filter('region').avg()"],
+      "answer": "df.groupby('region')['sales'].mean()",
+      "explanation": "`groupby('region')` partitions rows by region before aggregating the `sales` column with `.mean()`."
+    },
+    {
+      "id": "pd-3",
+      "difficulty": "Intermediate",
+      "topic": "Missing Data",
+      "question": "How do you drop only rows where the `email` column is missing (NaN)?",
+      "options": ["df.dropna(subset=['email'])", "df.dropna()", "df.fillna('email')", "df.isnull().drop()"],
+      "answer": "df.dropna(subset=['email'])",
+      "explanation": "Specifying `subset=['email']` restricts NaN checks to the target column rather than all columns."
+    },
+    {
+      "id": "pd-4",
+      "difficulty": "Intermediate",
+      "topic": "Merging",
+      "question": "Which `pd.merge` parameter ensures all rows from the left DataFrame are retained even without a match?",
+      "options": ["how='inner'", "how='left'", "how='cross'", "validate='one_to_one'"],
+      "answer": "how='left'",
+      "explanation": "A left join keeps every record from the left DataFrame and fills unmatched right columns with NaN."
+    },
+    {
+      "id": "pd-5",
+      "difficulty": "Advanced",
+      "topic": "Performance",
+      "question": "Why should you prefer vectorized Pandas/NumPy operations over `df.iterrows()`?",
+      "options": ["Vectorized ops run in compiled C loops and are orders of magnitude faster", "iterrows() deletes columns", "iterrows() cannot read floats", "Vectorized ops use no RAM"],
+      "answer": "Vectorized ops run in compiled C loops and are orders of magnitude faster",
+      "explanation": "`iterrows()` creates a new Series per row in Python; vectorized column math avoids per-row Python overhead."
+    }
+  ],
+  "Statistics": [
+    {
+      "id": "stat-1",
+      "difficulty": "Beginner",
+      "topic": "Central Tendency",
+      "question": "When a salary dataset has extreme billionaire outliers, which measure best represents a typical earner?",
+      "options": ["Mean", "Median", "Range", "Variance"],
+      "answer": "Median",
+      "explanation": "The median is robust to extreme skew and outliers, whereas the mean is pulled strongly toward the tail."
+    },
+    {
+      "id": "stat-2",
+      "difficulty": "Intermediate",
+      "topic": "Hypothesis Testing",
+      "question": "What does a p-value of 0.02 indicate under a significance threshold alpha = 0.05?",
+      "options": ["There is a 98% chance the alternative hypothesis is true", "If the null hypothesis were true, observing data this extreme has 2% probability; reject null", "The effect size is 2%", "The experiment failed"],
+      "answer": "If the null hypothesis were true, observing data this extreme has 2% probability; reject null",
+      "explanation": "A p-value is P(data >= observed | H0). Since 0.02 < 0.05, we reject the null hypothesis."
+    },
+    {
+      "id": "stat-3",
+      "difficulty": "Intermediate",
+      "topic": "Probability",
+      "question": "Bayes' Theorem updates a prior belief P(H) into a posterior P(H|E) using:",
+      "options": ["Likelihood P(E|H) divided by marginal evidence P(E)", "Sample median minus mode", "Standard deviation squared", "Covariance of independent events"],
+      "answer": "Likelihood P(E|H) divided by marginal evidence P(E)",
+      "explanation": "Bayes' rule states P(H|E) = P(E|H) * P(H) / P(E)."
+    },
+    {
+      "id": "stat-4",
+      "difficulty": "Intermediate",
+      "topic": "Distributions",
+      "question": "Why is the Central Limit Theorem vital for A/B testing?",
+      "options": ["Sample means approach a normal distribution for large n even if raw data is skewed", "It guarantees zero outliers", "It forces variance to equal zero", "It makes correlation equal causation"],
+      "answer": "Sample means approach a normal distribution for large n even if raw data is skewed",
+      "explanation": "CLT justifies normal confidence intervals and z/t-tests on sample averages for sufficiently large samples."
+    },
+    {
+      "id": "stat-5",
+      "difficulty": "Advanced",
+      "topic": "Errors",
+      "question": "Increasing statistical power (1 - beta) reduces the risk of:",
+      "options": ["Type I error (false positive)", "Type II error (false negative)", "Over-indexing a database", "Multicollinearity"],
+      "answer": "Type II error (false negative)",
+      "explanation": "Power is 1 - beta, the probability of detecting a true effect and avoiding a Type II false negative."
+    }
+  ],
+  "SQL": [
+    {
+      "id": "sql-1",
+      "difficulty": "Beginner",
+      "topic": "Aggregation Filtering",
+      "question": "Which clause filters grouped rows AFTER `GROUP BY` has computed aggregates?",
+      "options": ["WHERE", "HAVING", "ORDER BY", "DISTINCT"],
+      "answer": "HAVING",
+      "explanation": "`WHERE` filters individual rows before grouping; `HAVING` filters groups after aggregation."
+    },
+    {
+      "id": "sql-2",
+      "difficulty": "Intermediate",
+      "topic": "Joins",
+      "question": "Which join returns all rows from `users` plus matching rows from `orders` (or NULL if none)?",
+      "options": ["INNER JOIN", "LEFT JOIN", "CROSS JOIN", "SELF JOIN"],
+      "answer": "LEFT JOIN",
+      "explanation": "`LEFT JOIN` preserves every row from the left table (`users`) even when no matching order exists."
+    },
+    {
+      "id": "sql-3",
+      "difficulty": "Intermediate",
+      "topic": "Window Functions",
+      "question": "How do window functions like `ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC)` differ from `GROUP BY`?",
+      "options": ["Window functions preserve every individual row while adding ranked/aggregated columns", "Window functions delete duplicate rows", "GROUP BY cannot sort results", "Window functions only work on integers"],
+      "answer": "Window functions preserve every individual row while adding ranked/aggregated columns",
+      "explanation": "Unlike `GROUP BY`, which collapses rows per group, window functions compute across a frame while keeping row granularity."
+    },
+    {
+      "id": "sql-4",
+      "difficulty": "Intermediate",
+      "topic": "Indexing",
+      "question": "When can adding too many indexes to a write-heavy table hurt performance?",
+      "options": ["Every INSERT/UPDATE/DELETE must also update each index structure", "Indexes prevent SELECT queries from running", "Indexes delete foreign keys", "SQLite forbids more than 1 index"],
+      "answer": "Every INSERT/UPDATE/DELETE must also update each index structure",
+      "explanation": "Indexes speed up reads/joins at the cost of extra disk space and write amplification on mutations."
+    },
+    {
+      "id": "sql-5",
+      "difficulty": "Advanced",
+      "topic": "Query Safety",
+      "question": "What is the primary defense against SQL injection in application queries?",
+      "options": ["Parameterized queries / prepared statements", "Escaping quotes with string replace", "Using uppercase SQL keywords", "Hiding table names in comments"],
+      "answer": "Parameterized queries / prepared statements",
+      "explanation": "Bound parameters keep SQL code and user-supplied values strictly separated at the driver/engine boundary."
+    }
+  ],
+  "Machine Learning Basics": [
+    {
+      "id": "ml-1",
+      "difficulty": "Beginner",
+      "topic": "Validation",
+      "question": "Why do we split data into separate training and test sets?",
+      "options": ["To evaluate generalization on unseen data", "To remove target labels", "To avoid feature selection", "To make the dataset larger"],
+      "answer": "To evaluate generalization on unseen data",
+      "explanation": "Testing on held-out samples reveals whether the model learned generalizable patterns rather than memorizing noise."
+    },
+    {
+      "id": "ml-2",
+      "difficulty": "Beginner",
+      "topic": "Bias-Variance",
+      "question": "Overfitting means a model:",
+      "options": ["memorizes training data noise and performs poorly on unseen data", "has zero trainable parameters", "cannot converge during training", "is too simple to capture linear trends"],
+      "answer": "memorizes training data noise and performs poorly on unseen data",
+      "explanation": "High variance causes low training error alongside high test/validation error."
+    },
+    {
+      "id": "ml-3",
+      "difficulty": "Intermediate",
+      "topic": "Data Leakage",
+      "question": "Why is fitting `StandardScaler` on the full dataset BEFORE `train_test_split` a bug?",
+      "options": ["Test set mean and variance leak into training preprocessing", "StandardScaler only works on strings", "It raises a division by zero error", "It deletes the test labels"],
+      "answer": "Test set mean and variance leak into training preprocessing",
+      "explanation": "Fitting scalers/imputers before splitting leaks test distribution statistics, producing overly optimistic metrics."
+    },
+    {
+      "id": "ml-4",
+      "difficulty": "Intermediate",
+      "topic": "Regularization",
+      "question": "What effect does increasing L2 (Ridge) regularization strength typically have?",
+      "options": ["Shrinks large weights to reduce variance and combat overfitting", "Forces all features to be nonlinear", "Doubles the training dataset", "Eliminates the need for labels"],
+      "answer": "Shrinks large weights to reduce variance and combat overfitting",
+      "explanation": "L2 penalty adds lambda * ||w||^2 to the loss, discouraging extreme coefficient magnitudes."
+    },
+    {
+      "id": "ml-5",
+      "difficulty": "Advanced",
+      "topic": "Cross-Validation",
+      "question": "When predicting imbalanced churn (3% positive rate), which cross-validation splitter preserves class proportions in each fold?",
+      "options": ["KFold", "StratifiedKFold", "ShuffleSplit", "LeaveOneOut"],
+      "answer": "StratifiedKFold",
+      "explanation": "`StratifiedKFold` maintains the same positive-to-negative ratio across every fold."
+    }
+  ],
+  "Supervised Learning": [
+    {
+      "id": "sup-1",
+      "difficulty": "Beginner",
+      "topic": "Task Types",
+      "question": "Predicting continuous house sale prices is an example of:",
+      "options": ["Regression", "Binary classification", "Clustering", "Association mining"],
+      "answer": "Regression",
+      "explanation": "Regression predicts continuous numerical targets; classification predicts discrete categories."
+    },
+    {
+      "id": "sup-2",
+      "difficulty": "Intermediate",
+      "topic": "Ensembles",
+      "question": "How does Gradient Boosting (e.g., XGBoost) differ from Random Forests?",
+      "options": ["Boosting trains trees sequentially to correct prior residuals; Random Forest averages independent parallel trees", "Random Forest only works on text", "Boosting requires no loss function", "They train identically"],
+      "answer": "Boosting trains trees sequentially to correct prior residuals; Random Forest averages independent parallel trees",
+      "explanation": "Bagging (Random Forest) reduces variance via parallel bootstrapped trees; boosting reduces bias sequentially."
+    },
+    {
+      "id": "sup-3",
+      "difficulty": "Intermediate",
+      "topic": "Encoding",
+      "question": "Why avoid integer LabelEncoding (0, 1, 2) for nominal features like `city` in linear models?",
+      "options": ["It implies a false numerical ordering (e.g., Paris > London > Tokyo)", "Linear models cannot read integers", "It increases RAM by 100x", "It removes missing values"],
+      "answer": "It implies a false numerical ordering (e.g., Paris > London > Tokyo)",
+      "explanation": "Use OneHotEncoder for nominal categories in linear/distance-based models so no artificial rank is assumed."
+    },
+    {
+      "id": "sup-4",
+      "difficulty": "Intermediate",
+      "topic": "Hyperparameters",
+      "question": "In a Decision Tree, setting `max_depth` very large without pruning usually causes:",
+      "options": ["Underfitting", "Overfitting", "Faster inference", "Lower variance"],
+      "answer": "Overfitting",
+      "explanation": "Deep unpruned trees carve tiny leaves around individual noisy training examples."
+    },
+    {
+      "id": "sup-5",
+      "difficulty": "Advanced",
+      "topic": "Pipelines",
+      "question": "What is the main advantage of wrapping preprocessing + estimator inside `sklearn.pipeline.Pipeline` during GridSearchCV?",
+      "options": ["Preprocessing is fit cleanly inside each CV training fold without data leakage", "It skips cross-validation", "It converts trees into neural networks", "It trains on GPUs automatically"],
+      "answer": "Preprocessing is fit cleanly inside each CV training fold without data leakage",
+      "explanation": "Pipelines guarantee transformers only see the training fold during each CV split."
+    }
+  ],
+  "Unsupervised Learning": [
+    {
+      "id": "unsup-1",
+      "difficulty": "Beginner",
+      "topic": "Clustering",
+      "question": "What does K-Means require you to specify before fitting?",
+      "options": ["The number of clusters K", "Ground-truth class labels", "A learning rate schedule", "A tree depth"],
+      "answer": "The number of clusters K",
+      "explanation": "K-Means partitions points around K centroids, where K is chosen via domain knowledge, elbow, or silhouette analysis."
+    },
+    {
+      "id": "unsup-2",
+      "difficulty": "Intermediate",
+      "topic": "Scaling",
+      "question": "Why is feature scaling critical before K-Means or PCA?",
+      "options": ["Features with larger numeric scales dominate Euclidean distance and variance", "K-Means cannot handle floats", "PCA deletes features below 1.0", "Scaling creates labels"],
+      "answer": "Features with larger numeric scales dominate Euclidean distance and variance",
+      "explanation": "Income in dollars (0-200k) would dwarf age (18-80) unless standardized first."
+    },
+    {
+      "id": "unsup-3",
+      "difficulty": "Intermediate",
+      "topic": "Density Clustering",
+      "question": "Which algorithm can discover arbitrarily shaped clusters and explicitly label outliers as noise (-1)?",
+      "options": ["DBSCAN", "Linear Regression", "K-Means", "Ridge"],
+      "answer": "DBSCAN",
+      "explanation": "DBSCAN groups dense neighborhoods (`eps`, `min_samples`) and leaves sparse points as noise."
+    },
+    {
+      "id": "unsup-4",
+      "difficulty": "Intermediate",
+      "topic": "Dimensionality Reduction",
+      "question": "What does Principal Component Analysis (PCA) maximize on the first principal component?",
+      "options": ["The variance of projected data along an orthogonal axis", "The number of clusters", "Classification accuracy", "L1 sparsity"],
+      "answer": "The variance of projected data along an orthogonal axis",
+      "explanation": "PCA finds orthogonal eigenvectors of the covariance matrix ordered by explained variance."
+    },
+    {
+      "id": "unsup-5",
+      "difficulty": "Advanced",
+      "topic": "Evaluation",
+      "question": "A Silhouette Score close to +1 indicates:",
+      "options": ["Samples are well matched to their own cluster and far from neighboring clusters", "The model overfit target labels", "All clusters overlap completely", "Too many dimensions remain"],
+      "answer": "Samples are well matched to their own cluster and far from neighboring clusters",
+      "explanation": "Silhouette ranges from -1 to +1, comparing intra-cluster cohesion against nearest-cluster separation."
+    }
+  ],
+  "Model Evaluation": [
+    {
+      "id": "eval-1",
+      "difficulty": "Beginner",
+      "topic": "Imbalanced Data",
+      "question": "If 99% of transactions are legitimate, a model predicting 'legitimate' every time achieves:",
+      "options": ["99% accuracy but 0% fraud recall", "99% F1 score", "100% precision and recall", "0.99 ROC-AUC"],
+      "answer": "99% accuracy but 0% fraud recall",
+      "explanation": "Accuracy hides minority-class failure on imbalanced datasets; evaluate recall, precision, and PR-AUC."
+    },
+    {
+      "id": "eval-2",
+      "difficulty": "Intermediate",
+      "topic": "Precision vs Recall",
+      "question": "In cancer screening where missing a positive case is very costly, which metric should you prioritize?",
+      "options": ["Recall (Sensitivity)", "Specificity only", "R-squared", "MSE"],
+      "answer": "Recall (Sensitivity)",
+      "explanation": "High recall minimizes false negatives (missed positive cases)."
+    },
+    {
+      "id": "eval-3",
+      "difficulty": "Intermediate",
+      "topic": "Ranking Metrics",
+      "question": "What does ROC-AUC = 0.5 represent for a binary classifier?",
+      "options": ["Random guessing performance", "Perfect separation", "Zero false positives", "100% precision"],
+      "answer": "Random guessing performance",
+      "explanation": "An AUC of 0.5 matches the diagonal random baseline."
+    },
+    {
+      "id": "eval-4",
+      "difficulty": "Intermediate",
+      "topic": "Regression Metrics",
+      "question": "Compared to MAE, why is RMSE more sensitive to occasional huge prediction errors?",
+      "options": ["Errors are squared before averaging, heavily penalizing large residuals", "RMSE ignores negative errors", "MAE squares errors twice", "RMSE uses log loss"],
+      "answer": "Errors are squared before averaging, heavily penalizing large residuals",
+      "explanation": "Squaring residuals amplifies large outliers relative to linear absolute error."
+    },
+    {
+      "id": "eval-5",
+      "difficulty": "Advanced",
+      "topic": "Calibration",
+      "question": "What does it mean for a classifier's predicted probabilities to be well-calibrated?",
+      "options": ["Among predictions with 0.80 confidence, roughly 80% are actually positive", "All probabilities are either 0 or 1", "ROC-AUC equals 1.0", "Training loss is zero"],
+      "answer": "Among predictions with 0.80 confidence, roughly 80% are actually positive",
+      "explanation": "Calibration ensures predicted probabilities reflect true empirical frequencies."
+    }
+  ],
+  "Neural Networks": [
+    {
+      "id": "nn-1",
+      "difficulty": "Beginner",
+      "topic": "Activations",
+      "question": "Why do neural networks need nonlinear activation functions like ReLU or GELU between linear layers?",
+      "options": ["Without nonlinearities, stacked linear layers collapse into a single linear transformation", "Linear layers cannot multiply matrices", "ReLU removes all weights", "Activations replace the loss function"],
+      "answer": "Without nonlinearities, stacked linear layers collapse into a single linear transformation",
+      "explanation": "Composing linear maps yields another linear map; nonlinearities unlock universal function approximation."
+    },
+    {
+      "id": "nn-2",
+      "difficulty": "Intermediate",
+      "topic": "Backpropagation",
+      "question": "Which calculus rule enables backpropagation to compute gradients from output loss back to early layers?",
+      "options": ["The Chain Rule", "L'Hopital's Rule", "Bayes' Rule", "Simpson's Rule"],
+      "answer": "The Chain Rule",
+      "explanation": "Backpropagation recursively multiplies local Jacobians using the multivariable chain rule."
+    },
+    {
+      "id": "nn-3",
+      "difficulty": "Intermediate",
+      "topic": "Loss Functions",
+      "question": "Which loss function pairs naturally with multi-class Softmax output probabilities?",
+      "options": ["Cross-Entropy Loss", "Hinge Loss", "Huber Loss", "Silhouette Loss"],
+      "answer": "Cross-Entropy Loss",
+      "explanation": "Categorical cross-entropy penalizes low predicted probability on the true class logarithmically."
+    },
+    {
+      "id": "nn-4",
+      "difficulty": "Intermediate",
+      "topic": "Gradient Issues",
+      "question": "Why did deep networks historically struggle when using Sigmoid in every hidden layer?",
+      "options": ["Saturated sigmoids have near-zero derivatives, causing vanishing gradients", "Sigmoid outputs are unbounded", "Sigmoid requires integer inputs", "Sigmoid cannot be differentiated"],
+      "answer": "Saturated sigmoids have near-zero derivatives, causing vanishing gradients",
+      "explanation": "Sigmoid's maximum derivative is 0.25 and approaches 0 at extremes, shrinking gradients exponentially with depth."
+    },
+    {
+      "id": "nn-5",
+      "difficulty": "Advanced",
+      "topic": "Initialization",
+      "question": "Why are neural network weights initialized randomly rather than all to zero?",
+      "options": ["Zero initialization causes symmetry where all neurons in a layer compute identical gradients", "Zeros cause integer overflow", "Random weights skip backpropagation", "Zeros disable ReLU permanently"],
+      "answer": "Zero initialization causes symmetry where all neurons in a layer compute identical gradients",
+      "explanation": "Symmetry breaking ensures hidden units specialize and learn distinct features."
+    }
+  ],
+  "Deep Learning": [
+    {
+      "id": "dl-1",
+      "difficulty": "Intermediate",
+      "topic": "Regularization",
+      "question": "What does Dropout do differently during inference (`model.eval()`) compared to training?",
+      "options": ["Dropout is disabled during inference so all units contribute deterministically", "Dropout drops 90% of neurons at inference", "Dropout increases learning rate", "Dropout freezes only the output layer"],
+      "answer": "Dropout is disabled during inference so all units contribute deterministically",
+      "explanation": "Inverted dropout scales activations during training and turns off random masking at evaluation time."
+    },
+    {
+      "id": "dl-2",
+      "difficulty": "Intermediate",
+      "topic": "Residual Connections",
+      "question": "How do ResNet skip connections (`y = F(x) + x`) help train very deep networks?",
+      "options": ["They provide direct gradient highways that alleviate vanishing gradients and degradation", "They remove all convolutions", "They halve parameter count automatically", "They convert classification to clustering"],
+      "answer": "They provide direct gradient highways that alleviate vanishing gradients and degradation",
+      "explanation": "Identity shortcuts let gradients flow unimpeded across many layers."
+    },
+    {
+      "id": "dl-3",
+      "difficulty": "Intermediate",
+      "topic": "Optimization",
+      "question": "What does `AdamW` fix compared to naive `Adam` with L2 regularization?",
+      "options": ["It decouples weight decay from adaptive gradient scaling", "It eliminates momentum", "It works without a learning rate", "It replaces backpropagation"],
+      "answer": "It decouples weight decay from adaptive gradient scaling",
+      "explanation": "Decoupled weight decay applies shrinkage uniformly rather than scaling it inversely by gradient variance."
+    },
+    {
+      "id": "dl-4",
+      "difficulty": "Intermediate",
+      "topic": "Transfer Learning",
+      "question": "Why is fine-tuning a pretrained backbone effective on a small labeled image dataset?",
+      "options": ["Early layers already encode reusable edge, texture, and shape representations", "Pretrained models require no loss function", "It ignores target labels", "It removes the need for validation"],
+      "answer": "Early layers already encode reusable edge, texture, and shape representations",
+      "explanation": "Transfer learning reuses general visual features learned on large corpora like ImageNet."
+    },
+    {
+      "id": "dl-5",
+      "difficulty": "Advanced",
+      "topic": "Normalization",
+      "question": "Why do Transformers prefer LayerNorm over BatchNorm?",
+      "options": ["LayerNorm normalizes per-token across features, independent of batch size and variable sequence lengths", "BatchNorm cannot differentiate", "LayerNorm requires huge batch sizes", "BatchNorm only works on 1D audio"],
+      "answer": "LayerNorm normalizes per-token across features, independent of batch size and variable sequence lengths",
+      "explanation": "Sequence models often use small batches or padded lengths where batch statistics are noisy."
+    }
+  ],
+  "PyTorch": [
+    {
+      "id": "pt-1",
+      "difficulty": "Beginner",
+      "topic": "Training Loop",
+      "question": "Why must you call `optimizer.zero_grad()` before `loss.backward()` in each training step?",
+      "options": ["PyTorch accumulates `.grad` buffers by default across backward passes", "It resets model weights to random values", "It moves tensors to GPU", "It disables autograd"],
+      "answer": "PyTorch accumulates `.grad` buffers by default across backward passes",
+      "explanation": "Clearing `.grad` prevents gradients from earlier batches from adding onto the current batch's gradients."
+    },
+    {
+      "id": "pt-2",
+      "difficulty": "Intermediate",
+      "topic": "Inference",
+      "question": "Which pair should wrap PyTorch validation/inference code?",
+      "options": ["`model.eval()` and `with torch.no_grad():`", "`model.train()` and `loss.backward()`", "`optimizer.step()` and `zero_grad()`", "`torch.enable_grad()`"],
+      "answer": "`model.eval()` and `with torch.no_grad():`",
+      "explanation": "`model.eval()` sets Dropout/BatchNorm to eval mode; `torch.no_grad()` skips building the autograd graph."
+    },
+    {
+      "id": "pt-3",
+      "difficulty": "Intermediate",
+      "topic": "Data Pipeline",
+      "question": "What are the two mandatory methods when subclassing `torch.utils.data.Dataset`?",
+      "options": ["`__len__` and `__getitem__`", "`forward` and `backward`", "`fit` and `predict`", "`open` and `close`"],
+      "answer": "`__len__` and `__getitem__`",
+      "explanation": "DataLoader relies on `__len__` for dataset size and `__getitem__(idx)` to fetch individual samples."
+    },
+    {
+      "id": "pt-4",
+      "difficulty": "Intermediate",
+      "topic": "Autograd",
+      "code": "x = torch.tensor([2.0], requires_grad=True)\ny = x ** 3\ny.backward()",
+      "question": "After `y.backward()`, what is `x.grad`?",
+      "options": ["tensor([12.])", "tensor([6.])", "tensor([8.])", "None"],
+      "answer": "tensor([12.])",
+      "explanation": "dy/dx = 3 * x^2; at x = 2.0, 3 * (2^2) = 12.0."
+    },
+    {
+      "id": "pt-5",
+      "difficulty": "Advanced",
+      "topic": "Loss Stability",
+      "question": "Why does `nn.CrossEntropyLoss` expect raw logits instead of Softmax probabilities?",
+      "options": ["It fuses LogSoftmax + NLLLoss internally using log-sum-exp for numerical stability", "Softmax cannot run on GPUs", "Logits are always integers", "CrossEntropyLoss only accepts binary labels"],
+      "answer": "It fuses LogSoftmax + NLLLoss internally using log-sum-exp for numerical stability",
+      "explanation": "Applying Softmax manually before `CrossEntropyLoss` applies it twice and risks underflow/overflow."
+    }
+  ],
+  "Natural Language Processing": [
+    {
+      "id": "nlp-1",
+      "difficulty": "Beginner",
+      "topic": "Tokenization",
+      "question": "Why do modern LLMs use subword tokenization (e.g., BPE) instead of whole-word vocabularies?",
+      "options": ["It keeps vocabulary bounded while representing rare or unseen words from subword pieces", "Subwords require no embeddings", "Whole words cannot encode spaces", "BPE eliminates attention layers"],
+      "answer": "It keeps vocabulary bounded while representing rare or unseen words from subword pieces",
+      "explanation": "Subword units gracefully handle morphology, typos, and domain jargon without exploding vocabulary size."
+    },
+    {
+      "id": "nlp-2",
+      "difficulty": "Intermediate",
+      "topic": "Self-Attention",
+      "question": "In Scaled Dot-Product Attention `softmax(QK^T / sqrt(d_k)) V`, why divide by `sqrt(d_k)`?",
+      "options": ["To prevent large dot products from pushing softmax into tiny-gradient saturation", "To make Q and K square matrices", "To convert tokens to lowercase", "To remove positional embeddings"],
+      "answer": "To prevent large dot products from pushing softmax into tiny-gradient saturation",
+      "explanation": "As `d_k` grows, dot-product variance grows proportionally; scaling by `sqrt(d_k)` stabilizes gradients."
+    },
+    {
+      "id": "nlp-3",
+      "difficulty": "Intermediate",
+      "topic": "Positional Encoding",
+      "question": "Why do Transformers require positional encodings (e.g., RoPE or sinusoidal)?",
+      "options": ["Self-attention alone is permutation-equivariant and has no inherent sense of token order", "Tokenizers shuffle words randomly", "Without them, Softmax returns NaN", "They compress model weights by 4x"],
+      "answer": "Self-attention alone is permutation-equivariant and has no inherent sense of token order",
+      "explanation": "Unlike RNNs, attention processes all tokens in parallel and needs positional signals to distinguish word order."
+    },
+    {
+      "id": "nlp-4",
+      "difficulty": "Intermediate",
+      "topic": "Architectures",
+      "question": "Which Transformer architecture family is best suited for text embeddings and semantic classification?",
+      "options": ["Bidirectional Encoder (e.g., BERT / RoBERTa)", "Causal Decoder-only without pooling", "K-Means", "Convolutional autoencoders only"],
+      "answer": "Bidirectional Encoder (e.g., BERT / RoBERTa)",
+      "explanation": "Bidirectional self-attention lets each token attend to both left and right context."
+    },
+    {
+      "id": "nlp-5",
+      "difficulty": "Advanced",
+      "topic": "Sequence Complexity",
+      "question": "What is the time and memory complexity of standard full self-attention with respect to sequence length N?",
+      "options": ["O(N^2)", "O(N)", "O(log N)", "O(1)"],
+      "answer": "O(N^2)",
+      "explanation": "Every token attends to every other token, forming an N x N attention matrix."
+    }
+  ],
+  "Prompt Engineering": [
+    {
+      "id": "pe-1",
+      "difficulty": "Beginner",
+      "topic": "Prompt Patterns",
+      "question": "What is 'few-shot prompting'?",
+      "options": ["Providing a handful of input-output examples inside the prompt to guide style and format", "Fine-tuning weights on 5 GPUs", "Lowering temperature to 0", "Truncating responses to 5 tokens"],
+      "answer": "Providing a handful of input-output examples inside the prompt to guide style and format",
+      "explanation": "In-context examples demonstrate exact structure and edge-case conventions without weight updates."
+    },
+    {
+      "id": "pe-2",
+      "difficulty": "Beginner",
+      "topic": "Reasoning",
+      "question": "When does Chain-of-Thought (CoT) prompting help most?",
+      "options": ["Multi-step arithmetic, logic, and complex diagnostic reasoning", "Generating a single static URL", "Reducing output token latency", "Encrypting API keys"],
+      "answer": "Multi-step arithmetic, logic, and complex diagnostic reasoning",
+      "explanation": "Intermediate reasoning tokens give the autoregressive model workspace to compute step-by-step."
+    },
+    {
+      "id": "pe-3",
+      "difficulty": "Intermediate",
+      "topic": "Prompt Injection Defense",
+      "question": "How should you wrap untrusted user text or retrieved documents inside an LLM prompt?",
+      "options": ["Use explicit delimiters/XML tags and instruct the model to treat them strictly as data", "Concatenate them into the system role prompt", "Encode them in ROT13", "Set temperature to 2.0"],
+      "answer": "Use explicit delimiters/XML tags and instruct the model to treat them strictly as data",
+      "explanation": "Clear structural separation reduces the chance of untrusted text hijacking system instructions."
+    },
+    {
+      "id": "pe-4",
+      "difficulty": "Intermediate",
+      "topic": "Sampling Controls",
+      "question": "For deterministic JSON extraction from invoices, what temperature should you pick?",
+      "options": ["0.0 to 0.1", "0.9", "1.5", "2.0"],
+      "answer": "0.0 to 0.1",
+      "explanation": "Near-zero temperature concentrates sampling on the highest-probability tokens for repeatable structured output."
+    },
+    {
+      "id": "pe-5",
+      "difficulty": "Intermediate",
+      "topic": "Reliability",
+      "question": "What is the most reliable way to enforce valid JSON responses from modern LLM APIs?",
+      "options": ["Use native Structured Outputs / JSON Schema response constraints", "Ask politely in all caps", "Retry randomly with higher temperature", "Remove punctuation from the prompt"],
+      "answer": "Use native Structured Outputs / JSON Schema response constraints",
+      "explanation": "Constrained decoding / JSON schema mode guarantees syntactic conformance to your schema."
+    }
+  ],
+  "Large Language Models": [
+    {
+      "id": "llm-1",
+      "difficulty": "Beginner",
+      "topic": "Training Stages",
+      "question": "What is the primary goal of Supervised Fine-Tuning (SFT) & RLHF/DPO after LLM pretraining?",
+      "options": ["Align the base next-token predictor to follow user instructions helpfully and safely", "Teach the model basic English grammar from scratch", "Compress weights to 1 bit", "Replace the tokenizer"],
+      "answer": "Align the base next-token predictor to follow user instructions helpfully and safely",
+      "explanation": "Pretraining learns world knowledge and language; post-training aligns assistant behavior and preferences."
+    },
+    {
+      "id": "llm-2",
+      "difficulty": "Intermediate",
+      "topic": "Inference Optimization",
+      "question": "What does Key-Value (KV) caching save during autoregressive token generation?",
+      "options": ["Recomputing K and V projections for all previous tokens at every decoding step", "Storing the training dataset in RAM", "Skipping the output vocabulary softmax", "Eliminating positional encodings"],
+      "answer": "Recomputing K and V projections for all previous tokens at every decoding step",
+      "explanation": "Caching past attention keys and values makes each new token step O(N) instead of O(N^2)."
+    },
+    {
+      "id": "llm-3",
+      "difficulty": "Intermediate",
+      "topic": "Context Limits",
+      "question": "What phenomenon describes LLMs missing relevant facts placed in the middle of very long prompts?",
+      "options": ["Lost in the middle", "Gradient explosion", "Mode collapse", "Vanishing batch norm"],
+      "answer": "Lost in the middle",
+      "explanation": "Empirical studies show models recall information at the beginning and end of long contexts better than the middle."
+    },
+    {
+      "id": "llm-4",
+      "difficulty": "Advanced",
+      "topic": "Hallucination Control",
+      "question": "Why can't larger pretraining alone guarantee zero hallucinations on proprietary company policies?",
+      "options": ["Internal or newly changed facts aren't in pretraining weights; grounding via RAG or tools is required", "Larger models have smaller vocabularies", "Transformers cannot output numbers", "Temperature=0 always crashes on private text"],
+      "answer": "Internal or newly changed facts aren't in pretraining weights; grounding via RAG or tools is required",
+      "explanation": "Parametric knowledge is static and incomplete for private or real-time information."
+    },
+    {
+      "id": "llm-5",
+      "difficulty": "Advanced",
+      "topic": "Decoding",
+      "question": "How does Top-p (nucleus) sampling work?",
+      "options": ["Selects from the smallest set of top tokens whose cumulative probability exceeds p", "Always picks the p-th token in alphabetical order", "Samples uniformly across the entire vocabulary", "Repeats the prompt p times"],
+      "answer": "Selects from the smallest set of top tokens whose cumulative probability exceeds p",
+      "explanation": "Nucleus sampling adapts candidate pool size dynamically based on the sharpness of the probability distribution."
+    }
+  ],
+  "Retrieval Augmented Generation": [
+    {
+      "id": "rag-1",
+      "difficulty": "Beginner",
+      "topic": "RAG Purpose",
+      "question": "What primary problem does Retrieval-Augmented Generation (RAG) solve?",
+      "options": ["Grounds LLM answers in external, up-to-date, verifiable knowledge without retraining", "Eliminates the need for an LLM", "Replaces SQL databases with CSVs", "Forces models to memorize all documents in weights"],
+      "answer": "Grounds LLM answers in external, up-to-date, verifiable knowledge without retraining",
+      "explanation": "RAG retrieves relevant context at query time so answers are current, private-data aware, and citable."
+    },
+    {
+      "id": "rag-2",
+      "difficulty": "Intermediate",
+      "topic": "Chunking",
+      "question": "Why do RAG pipelines include overlap (e.g., 10-20%) between consecutive document chunks?",
+      "options": ["To preserve semantic continuity when sentences or ideas span chunk boundaries", "To double vector database storage fees", "To make BM25 ignore stopwords", "To encrypt embeddings"],
+      "answer": "To preserve semantic continuity when sentences or ideas span chunk boundaries",
+      "explanation": "Overlap ensures context right before/after a split isn't severed across separate chunks."
+    },
+    {
+      "id": "rag-3",
+      "difficulty": "Intermediate",
+      "topic": "Hybrid Search",
+      "question": "Why combine BM25 sparse search with dense vector embeddings in RAG?",
+      "options": ["BM25 catches exact product IDs/acronyms while dense vectors capture semantic paraphrases", "Dense vectors cannot index English words", "BM25 is a neural network", "Combining them removes chunking"],
+      "answer": "BM25 catches exact product IDs/acronyms while dense vectors capture semantic paraphrases",
+      "explanation": "Hybrid retrieval gets the best of exact lexical precision and conceptual semantic recall."
+    },
+    {
+      "id": "rag-4",
+      "difficulty": "Advanced",
+      "topic": "Rank Fusion",
+      "question": "In Reciprocal Rank Fusion `sum(1 / (k + rank))`, why fuse by rank rather than raw BM25 and cosine scores?",
+      "options": ["BM25 and cosine scores live on incompatible, uncalibrated scales", "Cosine similarity is always negative", "Ranks do not require sorting", "BM25 scores are strings"],
+      "answer": "BM25 and cosine scores live on incompatible, uncalibrated scales",
+      "explanation": "BM25 is unbounded positive while cosine sits in [-1, 1]; rank-based fusion avoids brittle score normalization."
+    },
+    {
+      "id": "rag-5",
+      "difficulty": "Advanced",
+      "topic": "Reranking",
+      "question": "Why use a bi-encoder for initial top-100 retrieval and a cross-encoder only to rerank top-10/20?",
+      "options": ["Cross-encoders attend jointly across query+doc for high accuracy but are too slow to scan millions of docs", "Bi-encoders cannot compute cosine similarity", "Cross-encoders require no GPU", "Bi-encoders only handle 10 documents"],
+      "answer": "Cross-encoders attend jointly across query+doc for high accuracy but are too slow to scan millions of docs",
+      "explanation": "Two-stage retrieval balances sub-10ms bi-encoder candidate recall with high-precision cross-encoder reranking."
+    }
+  ],
+  "Vector Databases": [
+    {
+      "id": "vdb-1",
+      "difficulty": "Beginner",
+      "topic": "Embeddings",
+      "question": "What does a text embedding vector represent?",
+      "options": ["A dense numerical array capturing semantic meaning in vector space", "A compressed ZIP archive of the PDF", "An encrypted password hash", "A SQL primary key"],
+      "answer": "A dense numerical array capturing semantic meaning in vector space",
+      "explanation": "Semantically similar passages map to nearby coordinates in embedding space."
+    },
+    {
+      "id": "vdb-2",
+      "difficulty": "Intermediate",
+      "topic": "ANN Indexing",
+      "question": "Why do vector databases use HNSW or IVF instead of brute-force flat scan on 10M vectors?",
+      "options": ["Approximate Nearest Neighbor indexes achieve sub-linear query latency with high recall", "Flat scan has 0% accuracy", "HNSW requires zero memory", "Brute-force cannot compute dot products"],
+      "answer": "Approximate Nearest Neighbor indexes achieve sub-linear query latency with high recall",
+      "explanation": "HNSW navigates hierarchical proximity graphs to find near-exact top-k neighbors without scanning all 10M vectors."
+    },
+    {
+      "id": "vdb-3",
+      "difficulty": "Intermediate",
+      "topic": "Metadata Filtering",
+      "question": "What risk arises with naive post-filtering (fetch top-5 ANN, then filter `tenant_id == 'A'`)?",
+      "options": ["You may end up with fewer than 5—or zero—results if most global top hits belong to other tenants", "It leaks vectors across GPUs", "It deletes the collection", "Post-filtering increases recall to 100%"],
+      "answer": "You may end up with fewer than 5—or zero—results if most global top hits belong to other tenants",
+      "explanation": "Filtered HNSW / inline pre-filtering ensures top-k candidates satisfy metadata constraints during traversal."
+    },
+    {
+      "id": "vdb-4",
+      "difficulty": "Intermediate",
+      "topic": "Distance Metrics",
+      "question": "For L2-normalized embedding vectors, which two similarity metrics produce identical rankings?",
+      "options": ["Cosine similarity and Dot product", "Euclidean distance and Hamming distance", "BM25 and Jaccard", "Manhattan distance and Edit distance"],
+      "answer": "Cosine similarity and Dot product",
+      "explanation": "When ||u|| = ||v|| = 1, cosine(u, v) = u · v."
+    },
+    {
+      "id": "vdb-5",
+      "difficulty": "Advanced",
+      "topic": "Quantization",
+      "question": "What is the primary trade-off of Product Quantization (PQ) or scalar int8 quantization in vector DBs?",
+      "options": ["Dramatically lower RAM usage and faster distance ops in exchange for slight recall loss", "10x larger index size", "Loss of metadata filtering", "Inability to store float embeddings initially"],
+      "answer": "Dramatically lower RAM usage and faster distance ops in exchange for slight recall loss",
+      "explanation": "Quantization compresses float32 dimensions into compact codes, often paired with full-precision rescoring."
+    }
+  ],
+  "AI Agents & Tool Use": [
+    {
+      "id": "ag-1",
+      "difficulty": "Beginner",
+      "topic": "Tool Calling",
+      "question": "In LLM tool/function calling, who actually executes the database or API function?",
+      "options": ["Your application runtime executes the function after parsing the LLM's structured tool-call request", "The LLM weights execute HTTP requests inside the GPU", "The browser automatically runs Python", "The tokenizer executes SQL"],
+      "answer": "Your application runtime executes the function after parsing the LLM's structured tool-call request",
+      "explanation": "The model emits a JSON tool name + arguments; your orchestrator validates and runs it, then feeds the output back."
+    },
+    {
+      "id": "ag-2",
+      "difficulty": "Intermediate",
+      "topic": "ReAct Pattern",
+      "question": "What are the repeating phases of a ReAct agent loop?",
+      "options": ["Thought (Reason) -> Action (Tool Call) -> Observation (Tool Result)", "Pretrain -> Quantize -> Compile", "Tokenize -> Hash -> Drop", "Chunk -> Embed -> Delete"],
+      "answer": "Thought (Reason) -> Action (Tool Call) -> Observation (Tool Result)",
+      "explanation": "ReAct interleaves reasoning traces with grounded tool observations until the goal is reached."
+    },
+    {
+      "id": "ag-3",
+      "difficulty": "Intermediate",
+      "topic": "Reliability",
+      "question": "Why must production agents enforce a `max_iterations` / step budget?",
+      "options": ["To prevent infinite retry loops, runaway token costs, and latency spikes on failing tools", "To double model parameters", "To bypass JSON validation", "To disable tool observations"],
+      "answer": "To prevent infinite retry loops, runaway token costs, and latency spikes on failing tools",
+      "explanation": "Explicit step caps and timeouts keep autonomous loops bounded and predictable."
+    },
+    {
+      "id": "ag-4",
+      "difficulty": "Advanced",
+      "topic": "Safety",
+      "question": "What is the safest design for an agent tool that transfers money or deletes production records?",
+      "options": ["Require a human-in-the-loop approval gate and strict schema/permission checks", "Let the model run raw shell commands unsupervised", "Put admin passwords in the system prompt", "Set temperature to 1.2"],
+      "answer": "Require a human-in-the-loop approval gate and strict schema/permission checks",
+      "explanation": "Irreversible or high-impact actions should pause for explicit confirmation and scoped authorization."
+    },
+    {
+      "id": "ag-5",
+      "difficulty": "Advanced",
+      "topic": "State & Memory",
+      "question": "Why use a stateful graph (e.g., LangGraph) instead of a single giant prompt for multi-step workflows?",
+      "options": ["Explicit state persistence, conditional routing, retries, and checkpoint resume across steps", "Graphs eliminate the need for prompts", "Graphs compress images into text", "Single prompts cannot return text"],
+      "answer": "Explicit state persistence, conditional routing, retries, and checkpoint resume across steps",
+      "explanation": "Structured state graphs make complex workflows inspectable, resumable, and testable."
+    }
+  ],
+  "LLM Evaluation & Guardrails": [
+    {
+      "id": "leval-1",
+      "difficulty": "Beginner",
+      "topic": "RAG Triad",
+      "question": "What does 'Faithfulness' (Groundedness) measure in a RAG evaluation suite?",
+      "options": ["Whether every claim in the generated answer is supported by the retrieved context chunks", "Whether the answer uses fancy vocabulary", "How fast the database responded", "Whether the prompt was shorter than 10 words"],
+      "answer": "Whether every claim in the generated answer is supported by the retrieved context chunks",
+      "explanation": "Faithfulness catches hallucinations where the model invents facts absent from retrieved evidence."
+    },
+    {
+      "id": "leval-2",
+      "difficulty": "Intermediate",
+      "topic": "Diagnostics",
+      "question": "If Context Recall is 0.25 and Faithfulness is 0.95, where is the bottleneck?",
+      "options": ["The retriever is missing relevant documents even though the generator stays faithful to what it sees", "The generator is hallucinating wildly", "JSON parsing failed", "The GPU is out of VRAM"],
+      "answer": "The retriever is missing relevant documents even though the generator stays faithful to what it sees",
+      "explanation": "Low context recall points directly to chunking, embedding, or search ranking rather than generation."
+    },
+    {
+      "id": "leval-3",
+      "difficulty": "Intermediate",
+      "topic": "LLM-as-a-Judge",
+      "question": "How do you reduce bias when using an LLM-as-a-Judge to compare two model outputs?",
+      "options": ["Use an explicit rubric, swap A/B order to mitigate position bias, and calibrate against human labels", "Always pick the longest response", "Use temperature 1.8", "Hide the question from the judge"],
+      "answer": "Use an explicit rubric, swap A/B order to mitigate position bias, and calibrate against human labels",
+      "explanation": "Judges exhibit position and verbosity biases unless controlled via rubrics and order randomization."
+    },
+    {
+      "id": "leval-4",
+      "difficulty": "Advanced",
+      "topic": "Guardrails",
+      "question": "Why run fast deterministic/classifier guardrails alongside LLM prompts?",
+      "options": ["Low-latency checks catch PII leakage, schema errors, and known injection patterns before or after generation", "Regex replaces the LLM completely", "Guardrails double model creativity", "Deterministic checks require no rules"],
+      "answer": "Low-latency checks catch PII leakage, schema errors, and known injection patterns before or after generation",
+      "explanation": "Defense-in-depth combines fast programmatic validators with semantic safety checks."
+    },
+    {
+      "id": "leval-5",
+      "difficulty": "Advanced",
+      "topic": "Regression Testing",
+      "question": "Why maintain a versioned golden evaluation dataset before changing prompts or chunk sizes?",
+      "options": ["To detect regressions quantitatively rather than relying on 'vibes' on 2 examples", "To train the base LLM from scratch", "To delete user logs", "To bypass unit tests"],
+      "answer": "To detect regressions quantitatively rather than relying on 'vibes' on 2 examples",
+      "explanation": "Prompt tweaks often fix one case while breaking another; golden eval suites surface trade-offs."
+    }
+  ],
+  "Fine-Tuning & LoRA": [
+    {
+      "id": "lora-1",
+      "difficulty": "Beginner",
+      "topic": "RAG vs Fine-Tuning",
+      "question": "When should you prefer RAG over Fine-Tuning?",
+      "options": ["When knowledge changes frequently and answers require verifiable source citations", "When you only want to change output formatting style", "When you have zero external documents", "When you want higher latency"],
+      "answer": "When knowledge changes frequently and answers require verifiable source citations",
+      "explanation": "RAG excels at dynamic factual grounding; fine-tuning excels at style, format, and specialized behavior."
+    },
+    {
+      "id": "lora-2",
+      "difficulty": "Intermediate",
+      "topic": "LoRA Mechanics",
+      "question": "How does LoRA (Low-Rank Adaptation) reduce trainable parameters during fine-tuning?",
+      "options": ["Freezes pretrained weight W and trains small low-rank matrices A and B such that delta_W = B*A", "Deletes 90% of transformer layers", "Trains only the tokenizer", "Converts transformers to decision trees"],
+      "answer": "Freezes pretrained weight W and trains small low-rank matrices A and B such that delta_W = B*A",
+      "explanation": "Because rank r << d, updating A and B requires a tiny fraction of optimizer memory."
+    },
+    {
+      "id": "lora-3",
+      "difficulty": "Intermediate",
+      "topic": "QLoRA",
+      "question": "What does QLoRA add on top of standard LoRA?",
+      "options": ["Quantizes the frozen base model to 4-bit NormalFloat while training 16-bit LoRA adapters", "Removes backpropagation", "Doubles batch size to 4096", "Requires 8x H100 GPUs minimum"],
+      "answer": "Quantizes the frozen base model to 4-bit NormalFloat while training 16-bit LoRA adapters",
+      "explanation": "4-bit base quantization slashes VRAM footprint so 7B-13B models fine-tune on single GPUs."
+    },
+    {
+      "id": "lora-4",
+      "difficulty": "Advanced",
+      "topic": "Training Risks",
+      "question": "What is 'catastrophic forgetting' in fine-tuning?",
+      "options": ["Over-specializing on a narrow dataset degrades general capabilities learned during pretraining", "Running out of disk space", "Forgetting to save tokenizer.json", "Zeroing learning rate"],
+      "answer": "Over-specializing on a narrow dataset degrades general capabilities learned during pretraining",
+      "explanation": "Mixing general instruction data, low learning rates, and LoRA regularization helps preserve general ability."
+    },
+    {
+      "id": "lora-5",
+      "difficulty": "Advanced",
+      "topic": "Deployment",
+      "question": "Why can merged LoRA weights (`W + BA`) add ZERO extra inference latency?",
+      "options": ["The low-rank product BA has the exact same shape as W and can be added into W before serving", "LoRA removes attention layers", "Merged weights skip matrix multiplication", "Adapters run on CPU only"],
+      "answer": "The low-rank product BA has the exact same shape as W and can be added into W before serving",
+      "explanation": "Linear addition `W_merged = W + (alpha/r) * B @ A` eliminates adapter branching overhead at inference."
+    }
+  ],
+  "MLOps & Model Serving": [
+    {
+      "id": "mlops-1",
+      "difficulty": "Beginner",
+      "topic": "Reproducibility",
+      "question": "What causes 'training-serving skew' in production ML systems?",
+      "options": ["Feature transformations computed differently during offline training vs live inference", "Using Docker containers", "Logging prediction latency", "Running unit tests in CI"],
+      "answer": "Feature transformations computed differently during offline training vs live inference",
+      "explanation": "Sharing versioned preprocessing pipelines/feature stores prevents subtle discrepancies in production."
+    },
+    {
+      "id": "mlops-2",
+      "difficulty": "Intermediate",
+      "topic": "Monitoring",
+      "question": "What is the difference between Data Drift and Concept Drift?",
+      "options": ["Data drift shifts input P(X); concept drift shifts input-output relationship P(Y|X)", "They are identical", "Concept drift only affects SQL", "Data drift means server downtime"],
+      "answer": "Data drift shifts input P(X); concept drift shifts input-output relationship P(Y|X)",
+      "explanation": "Both degrade model accuracy over time and require distinct monitoring signals."
+    },
+    {
+      "id": "mlops-3",
+      "difficulty": "Intermediate",
+      "topic": "LLM Serving",
+      "question": "How does continuous batching in engines like vLLM improve GPU throughput?",
+      "options": ["New requests join in-flight batches immediately as earlier sequences finish, avoiding idle padding wait", "It forces all users to wait for the slowest prompt", "It disables KV caching", "It trains the model on user prompts"],
+      "answer": "New requests join in-flight batches immediately as earlier sequences finish, avoiding idle padding wait",
+      "explanation": "Iteration-level scheduling eliminates wasted GPU cycles caused by variable generation lengths."
+    },
+    {
+      "id": "mlops-4",
+      "difficulty": "Advanced",
+      "topic": "Rollout Safety",
+      "question": "How does a Shadow Deployment validate a new model safely before affecting users?",
+      "options": ["Routes a copy of live traffic to the new model for logging/comparison while returning the old model's response", "Deletes the old model immediately", "Tests only on synthetic zeros", "Skips health probes"],
+      "answer": "Routes a copy of live traffic to the new model for logging/comparison while returning the old model's response",
+      "explanation": "Shadow mode verifies latency, errors, and prediction distributions on real traffic with zero user risk."
+    },
+    {
+      "id": "mlops-5",
+      "difficulty": "Advanced",
+      "topic": "Experiment Tracking",
+      "question": "Which artifacts should a Model Registry record for full lineage and rollback?",
+      "options": ["Model weights, training code commit SHA, dataset/schema version, hyperparameters, and eval metrics", "Only the final accuracy float", "Only the developer's email", "Raw GPU temperature logs only"],
+      "answer": "Model weights, training code commit SHA, dataset/schema version, hyperparameters, and eval metrics",
+      "explanation": "Complete lineage lets teams reproduce, audit, and roll back any deployed model version."
+    }
+  ],
+  "Docker": [
+    {
+      "id": "doc-1",
+      "difficulty": "Beginner",
+      "topic": "Containers vs VMs",
+      "question": "How do Docker containers differ from traditional virtual machines?",
+      "options": ["Containers share the host OS kernel with isolated namespaces, making them lighter and faster to start", "Containers emulate full hardware BIOS per app", "VMs cannot run Linux", "Containers have no filesystem isolation"],
+      "answer": "Containers share the host OS kernel with isolated namespaces, making them lighter and faster to start",
+      "explanation": "Sharing the host kernel avoids booting a separate guest OS for every service."
+    },
+    {
+      "id": "doc-2",
+      "difficulty": "Intermediate",
+      "topic": "Layer Caching",
+      "question": "Why copy `requirements.txt` and run `pip install` BEFORE `COPY . .` in a Dockerfile?",
+      "options": ["Source code edits won't invalidate the cached dependency installation layer", "pip install fails if Python files exist", "Docker only reads two COPY lines", "It shrinks the Python version"],
+      "answer": "Source code edits won't invalidate the cached dependency installation layer",
+      "explanation": "Ordering stable layers first keeps rebuilds fast during active development."
+    },
+    {
+      "id": "doc-3",
+      "difficulty": "Intermediate",
+      "topic": "Multi-Stage Builds",
+      "question": "What is the main benefit of a multi-stage Dockerfile?",
+      "options": ["Leave build tools/compilers behind and ship only minimal runtime artifacts in the final image", "Run two databases inside one PID", "Skip base images", "Store secrets inside layer 1"],
+      "answer": "Leave build tools/compilers behind and ship only minimal runtime artifacts in the final image",
+      "explanation": "Smaller runtime images pull faster and have a reduced vulnerability surface."
+    },
+    {
+      "id": "doc-4",
+      "difficulty": "Intermediate",
+      "topic": "Persistence",
+      "question": "How do you persist database files across `docker compose down` and container recreations?",
+      "options": ["Mount a named Docker volume or bind mount", "Save files inside `/tmp` in the container", "Commit the image every 5 seconds", "Use `EXPOSE 5432`"],
+      "answer": "Mount a named Docker volume or bind mount",
+      "explanation": "Container writable layers are ephemeral; volumes decouple persistent data lifecycle."
+    },
+    {
+      "id": "doc-5",
+      "difficulty": "Advanced",
+      "topic": "Security",
+      "question": "Why avoid `ENV API_KEY=secret` or baking `.env` directly into a Dockerfile?",
+      "options": ["Secrets remain baked into image layers and visible via `docker history` / image inspection", "Docker deletes ENV variables at build time", "Container networking stops working", "Only JSON files can store strings"],
+      "answer": "Secrets remain baked into image layers and visible via `docker history` / image inspection",
+      "explanation": "Inject secrets at runtime via environment/secret mounts or BuildKit secret mounts."
+    }
+  ],
+  "CI/CD": [
+    {
+      "id": "cicd-1",
+      "difficulty": "Beginner",
+      "topic": "Continuous Integration",
+      "question": "What is the core goal of Continuous Integration (CI)?",
+      "options": ["Automatically build, lint, and test every code change before merging to main", "Manually FTP files on Fridays", "Skip code reviews", "Disable unit tests in production"],
+      "answer": "Automatically build, lint, and test every code change before merging to main",
+      "explanation": "Automated checks catch regressions early when changes are small."
+    },
+    {
+      "id": "cicd-2",
+      "difficulty": "Intermediate",
+      "topic": "Workflows",
+      "question": "In GitHub Actions, which keyword restricts a job to run only after `test` passes?",
+      "options": ["needs: test", "after: test", "depends_on: test", "wait: test"],
+      "answer": "needs: test",
+      "explanation": "`needs` defines directed dependencies between workflow jobs."
+    },
+    {
+      "id": "cicd-3",
+      "difficulty": "Intermediate",
+      "topic": "Caching",
+      "question": "How do you speed up CI pipelines that install npm or pip dependencies repeatedly?",
+      "options": ["Cache dependency directories keyed by lockfile hash (`package-lock.json` / `requirements.txt`)", "Delete tests from the repo", "Hardcode node_modules into git", "Run CI once per month"],
+      "answer": "Cache dependency directories keyed by lockfile hash (`package-lock.json` / `requirements.txt`)",
+      "explanation": "Lockfile-keyed caches avoid redundant network downloads when dependencies haven't changed."
+    },
+    {
+      "id": "cicd-4",
+      "difficulty": "Intermediate",
+      "topic": "Secrets",
+      "question": "Where should deployment tokens live in a CI/CD pipeline?",
+      "options": ["Encrypted repository/environment secrets injected via `${{ secrets.TOKEN }}`", "Committed in `.github/workflows/deploy.yml`", "Inside `README.md`", "In client-side React code"],
+      "answer": "Encrypted repository/environment secrets injected via `${{ secrets.TOKEN }}`",
+      "explanation": "Encrypted CI secrets are masked in logs and never exposed in source control."
+    },
+    {
+      "id": "cicd-5",
+      "difficulty": "Advanced",
+      "topic": "Pull Request Safety",
+      "question": "Why avoid passing repository secrets into `pull_request_target` workflows checking out untrusted fork code?",
+      "options": ["Untrusted PR code could execute and exfiltrate secrets", "GitHub forbids YAML files on forks", "It slows down git clone", "Forks cannot edit tests"],
+      "answer": "Untrusted PR code could execute and exfiltrate secrets",
+      "explanation": "Standard `pull_request` isolates fork runs without write tokens or secrets."
+    }
+  ],
+  "React": [
+    {
+      "id": "react-1",
+      "difficulty": "Beginner",
+      "topic": "List Rendering",
+      "question": "Why should list items use stable unique IDs as `key` instead of array indices when items can reorder or delete?",
+      "options": ["Index keys cause React to mis-match component state across reordered/deleted items", "Array indices throw a syntax error", "Keys only work with numbers", "React forbids mapping arrays"],
+      "answer": "Index keys cause React to mis-match component state across reordered/deleted items",
+      "explanation": "Stable keys let React reconcile identity accurately across insertions, deletions, and sorting."
+    },
+    {
+      "id": "react-2",
+      "difficulty": "Intermediate",
+      "topic": "State Immutability",
+      "question": "Why does `items.push(x); setItems(items)` often fail to trigger a React re-render?",
+      "options": ["Object.is comparison sees the same array reference, so React bails out", "push() only works on strings", "setItems is synchronous", "Arrays cannot be stored in useState"],
+      "answer": "Object.is comparison sees the same array reference, so React bails out",
+      "explanation": "Always return a new array/object reference like `setItems([...items, x])`."
+    },
+    {
+      "id": "react-3",
+      "difficulty": "Intermediate",
+      "topic": "Effects",
+      "question": "What happens if `useEffect` omits its dependency array completely (`useEffect(fn)`)?",
+      "options": ["The effect runs after EVERY render", "The effect never runs", "The effect runs once on mount only", "React throws a compile error"],
+      "answer": "The effect runs after EVERY render",
+      "explanation": "Passing `[]` runs once on mount; omitting the array runs after every render."
+    },
+    {
+      "id": "react-4",
+      "difficulty": "Intermediate",
+      "topic": "Race Conditions",
+      "question": "How do you prevent an older slow fetch from overwriting newer search results in `useEffect`?",
+      "options": ["Use an `AbortController` or ignore flag inside the effect cleanup function", "Use `var` instead of `const`", "Disable StrictMode", "Call `setState` twice"],
+      "answer": "Use an `AbortController` or ignore flag inside the effect cleanup function",
+      "explanation": "Cleanup cancels or ignores stale async responses when dependencies change."
+    },
+    {
+      "id": "react-5",
+      "difficulty": "Advanced",
+      "topic": "State Design",
+      "question": "When you already store `items` in state, should `completedCount` be another `useState` synced via `useEffect`?",
+      "options": ["No—compute `completedCount` directly during render to avoid redundant renders and stale sync bugs", "Yes, always duplicate derived values in useState", "Only if items length > 10", "Put it in localStorage"],
+      "answer": "No—compute `completedCount` directly during render to avoid redundant renders and stale sync bugs",
+      "explanation": "Derived state should be computed directly during render (or `useMemo` if expensive)."
+    }
+  ],
+  "Generative AI Foundations": [
+    {
+      "id": "gai-1",
+      "difficulty": "Beginner",
+      "topic": "Model Capabilities",
+      "question": "What distinguishes Generative AI models from traditional discriminative classifiers?",
+      "options": ["Generative models synthesize new content (text, code, images) rather than only predicting class labels", "Generative models cannot process text", "Discriminative models always use transformers", "Generative models never need training data"],
+      "answer": "Generative models synthesize new content (text, code, images) rather than only predicting class labels",
+      "explanation": "Generative models model data distributions to produce novel outputs; discriminative models learn decision boundaries."
+    },
+    {
+      "id": "gai-2",
+      "difficulty": "Beginner",
+      "topic": "Architecture Choice",
+      "question": "A customer support bot needs up-to-date answers from 500 internal PDFs with citations. Which approach fits best?",
+      "options": ["Retrieval-Augmented Generation (RAG)", "Training a 70B foundation model from scratch weekly", "Prompting with zero context", "K-Means clustering"],
+      "answer": "Retrieval-Augmented Generation (RAG)",
+      "explanation": "RAG injects current retrieved passages at inference time with low cost and verifiable citations."
+    },
+    {
+      "id": "gai-3",
+      "difficulty": "Intermediate",
+      "topic": "Tokens & Cost",
+      "question": "What primarily determines API cost and latency in hosted LLM applications?",
+      "options": ["Input + output token counts and model parameter size", "Number of CSS classes in the UI", "Alphabetical length of the API key", "Local CPU clock speed"],
+      "answer": "Input + output token counts and model parameter size",
+      "explanation": "Output tokens are typically billed higher and generated sequentially one token at a time."
+    },
+    {
+      "id": "gai-4",
+      "difficulty": "Intermediate",
+      "topic": "Responsible AI",
+      "question": "Why should enterprise GenAI workflows keep humans in the loop for high-stakes decisions?",
+      "options": ["LLMs are probabilistic and can still hallucinate plausible-sounding but incorrect claims", "LLMs cannot generate English sentences", "Humans are needed to manually tokenize strings", "APIs expire after 24 tokens"],
+      "answer": "LLMs are probabilistic and can still hallucinate plausible-sounding but incorrect claims",
+      "explanation": "Verification, citations, and human review mitigate probabilistic failure modes."
+    },
+    {
+      "id": "gai-5",
+      "difficulty": "Intermediate",
+      "topic": "Multimodality",
+      "question": "What can a multimodal foundation model process natively?",
+      "options": ["Combinations of text, images, audio, and code within a unified context", "Only CSV spreadsheets", "Only SQL schemas", "Only binary executables"],
+      "answer": "Combinations of text, images, audio, and code within a unified context",
+      "explanation": "Multimodal architectures align representations across modalities in a single model."
+    }
+  ],
+  "Linux Basics": [
+    {
+      "id": "lin-1",
+      "difficulty": "Beginner",
+      "topic": "Permissions",
+      "question": "What does `chmod +x deploy.sh` do?",
+      "options": ["Grants execute permission on deploy.sh", "Deletes deploy.sh", "Compresses deploy.sh", "Moves deploy.sh to root"],
+      "answer": "Grants execute permission on deploy.sh",
+      "explanation": "`chmod +x` sets the executable bit so the script can be invoked directly."
+    },
+    {
+      "id": "lin-2",
+      "difficulty": "Beginner",
+      "topic": "Pipes & Text",
+      "question": "Which command searches recursively for `ERROR` inside `/var/log/app`?",
+      "options": ["grep -rn 'ERROR' /var/log/app", "ls -la ERROR", "mkdir -p ERROR", "pwd ERROR"],
+      "answer": "grep -rn 'ERROR' /var/log/app",
+      "explanation": "`-r` searches recursively and `-n` prints matching line numbers."
+    },
+    {
+      "id": "lin-3",
+      "difficulty": "Intermediate",
+      "topic": "Processes",
+      "question": "Which command helps find which process is listening on TCP port 8000?",
+      "options": ["lsof -i :8000 (or ss -tulpn | grep 8000)", "cat /etc/port8000", "chmod 8000", "cd :8000"],
+      "answer": "lsof -i :8000 (or ss -tulpn | grep 8000)",
+      "explanation": "`lsof -i` and `ss` inspect open network sockets and owning PIDs."
+    },
+    {
+      "id": "lin-4",
+      "difficulty": "Intermediate",
+      "topic": "Streams",
+      "question": "In bash, what does `python train.py > run.log 2>&1` do?",
+      "options": ["Redirects both stdout and stderr into run.log", "Runs train.py twice", "Deletes run.log before running", "Sends output only to terminal"],
+      "answer": "Redirects both stdout and stderr into run.log",
+      "explanation": "`>` redirects fd 1 (stdout) and `2>&1` redirects fd 2 (stderr) to the same destination."
+    },
+    {
+      "id": "lin-5",
+      "difficulty": "Intermediate",
+      "topic": "Networking",
+      "question": "Which tool securely copies files to a remote Linux server over SSH?",
+      "options": ["scp or rsync -avz -e ssh", "telnet", "ping", "chmod"],
+      "answer": "scp or rsync -avz -e ssh",
+      "explanation": "`scp` and `rsync` over SSH encrypt file transfers and preserve integrity."
+    }
+  ],
+  "Kubernetes": [
+    {
+      "id": "k8s-1",
+      "difficulty": "Beginner",
+      "topic": "Workloads",
+      "question": "What is the smallest deployable compute unit in Kubernetes?",
+      "options": ["Pod", "Cluster", "Ingress", "ConfigMap"],
+      "answer": "Pod",
+      "explanation": "A Pod wraps one or more tightly coupled containers sharing network namespace and storage volumes."
+    },
+    {
+      "id": "k8s-2",
+      "difficulty": "Intermediate",
+      "topic": "Health Probes",
+      "question": "If an ML inference container takes 30s to load weights into RAM before serving, which probe prevents premature traffic?",
+      "options": ["Readiness probe (or Startup probe)", "Liveness probe set to 1s", "ServiceAccount", "NetworkPolicy"],
+      "answer": "Readiness probe (or Startup probe)",
+      "explanation": "Readiness probes keep a Pod out of Service endpoints until it signals ready, without killing it prematurely."
+    },
+    {
+      "id": "k8s-3",
+      "difficulty": "Intermediate",
+      "topic": "Networking",
+      "question": "Why expose Pods behind a Kubernetes `Service` instead of hardcoding Pod IPs?",
+      "options": ["Pods are ephemeral and get new IPs on restarts; a Service offers stable DNS and load balancing", "Pod IPs are public internet domains", "Services compile Dockerfiles", "Pods have no IP addresses"],
+      "answer": "Pods are ephemeral and get new IPs on restarts; a Service offers stable DNS and load balancing",
+      "explanation": "Services match Pods dynamically via label selectors."
+    },
+    {
+      "id": "k8s-4",
+      "difficulty": "Advanced",
+      "topic": "Configuration",
+      "question": "How do you inject non-sensitive config vs sensitive API keys cleanly into Pods?",
+      "options": ["ConfigMaps for non-sensitive config and Secrets (or external secret stores) for credentials", "Hardcode both in Dockerfile", "Store keys in Pod labels", "Use Ingress annotations"],
+      "answer": "ConfigMaps for non-sensitive config and Secrets (or external secret stores) for credentials",
+      "explanation": "Decoupling config and secrets keeps container images portable across environments."
+    },
+    {
+      "id": "k8s-5",
+      "difficulty": "Advanced",
+      "topic": "Scaling",
+      "question": "Which resource automatically scales Pod replicas based on CPU/memory or custom queue metrics?",
+      "options": ["HorizontalPodAutoscaler (HPA)", "PersistentVolumeClaim", "DaemonSet", "CronJob"],
+      "answer": "HorizontalPodAutoscaler (HPA)",
+      "explanation": "HPA adjusts Deployment replica counts dynamically to match workload demand."
+    }
+  ],
+  "AWS Basics": [
+    {
+      "id": "aws-1",
+      "difficulty": "Beginner",
+      "topic": "Storage",
+      "question": "Which AWS service provides durable object storage for datasets, model checkpoints, and static assets?",
+      "options": ["Amazon S3", "Amazon EC2", "AWS IAM", "Amazon Route 53"],
+      "answer": "Amazon S3",
+      "explanation": "S3 stores objects in buckets with 11 nines of durability and lifecycle tiering."
+    },
+    {
+      "id": "aws-2",
+      "difficulty": "Intermediate",
+      "topic": "IAM",
+      "question": "What is the 'principle of least privilege' in AWS IAM?",
+      "options": ["Grant an identity only the minimal permissions required to perform its specific task", "Attach AdministratorAccess to every EC2 instance", "Share the root account password", "Disable MFA on consoles"],
+      "answer": "Grant an identity only the minimal permissions required to perform its specific task",
+      "explanation": "Least privilege minimizes blast radius if credentials or workloads are compromised."
+    },
+    {
+      "id": "aws-3",
+      "difficulty": "Intermediate",
+      "topic": "Credentials",
+      "question": "How should an EC2 or ECS workload access an S3 bucket securely?",
+      "options": ["Attach an IAM Role (temporary STS credentials) rather than storing static access keys on disk", "Commit AWS_SECRET_ACCESS_KEY to git", "Make the S3 bucket public", "Email keys in plaintext"],
+      "answer": "Attach an IAM Role (temporary STS credentials) rather than storing static access keys on disk",
+      "explanation": "IAM roles rotate temporary credentials automatically via the instance metadata/task role."
+    },
+    {
+      "id": "aws-4",
+      "difficulty": "Intermediate",
+      "topic": "Networking",
+      "question": "What is the difference between a Security Group and a NACL in an AWS VPC?",
+      "options": ["Security Groups are stateful instance-level firewalls; NACLs are stateless subnet-level rules", "Security Groups block all outbound traffic by default", "NACLs only inspect HTTP headers", "They are identical"],
+      "answer": "Security Groups are stateful instance-level firewalls; NACLs are stateless subnet-level rules",
+      "explanation": "Stateful Security Groups automatically allow return traffic for permitted inbound/outbound flows."
+    },
+    {
+      "id": "aws-5",
+      "difficulty": "Intermediate",
+      "topic": "Compute",
+      "question": "When does AWS Lambda shine compared to always-on EC2 instances?",
+      "options": ["Event-driven, bursty workloads with short execution times and zero idle server cost", "Training multi-day GPU foundation models", "Running stateful monolithic databases", "Hosting 1TB local NVMe scratch disks"],
+      "answer": "Event-driven, bursty workloads with short execution times and zero idle server cost",
+      "explanation": "Serverless Lambda scales per invocation and bills only for compute duration."
+    }
+  ],
+  "Security Basics": [
+    {
+      "id": "sec-1",
+      "difficulty": "Beginner",
+      "topic": "Injection",
+      "question": "How do you eliminate SQL injection vulnerabilities in backend database calls?",
+      "options": ["Use parameterized queries / prepared statements", "Filter out the word SELECT with regex", "Hide database errors in CSS", "Store passwords in plaintext"],
+      "answer": "Use parameterized queries / prepared statements",
+      "explanation": "Parameterized queries keep user input strictly as data rather than executable SQL."
+    },
+    {
+      "id": "sec-2",
+      "difficulty": "Intermediate",
+      "topic": "Password Storage",
+      "question": "Why should user passwords be hashed with bcrypt or Argon2 instead of raw SHA-256?",
+      "options": ["Adaptive work factors and per-user salts resist GPU brute-force and rainbow table attacks", "SHA-256 is reversible", "Argon2 stores passwords in plaintext", "bcrypt skips salting"],
+      "answer": "Adaptive work factors and per-user salts resist GPU brute-force and rainbow table attacks",
+      "explanation": "Fast hashes like SHA-256 can be brute-forced at billions of guesses/sec on GPUs."
+    },
+    {
+      "id": "sec-3",
+      "difficulty": "Intermediate",
+      "topic": "Authorization",
+      "question": "What is Broken Object Level Authorization (IDOR)?",
+      "options": ["An API trusts a user-supplied record ID without verifying the caller owns or is permitted to access it", "Using HTTPS on localhost", "Expiring JWT tokens after 15 minutes", "Validating email syntax"],
+      "answer": "An API trusts a user-supplied record ID without verifying the caller owns or is permitted to access it",
+      "explanation": "Always enforce ownership/RBAC checks server-side on every object fetch or mutation."
+    },
+    {
+      "id": "sec-4",
+      "difficulty": "Intermediate",
+      "topic": "XSS",
+      "question": "What prevents Cross-Site Scripting (XSS) in web UIs?",
+      "options": ["Contextual output escaping (like React's JSX auto-escaping) and avoiding raw unsanitized HTML injection", "Using GET instead of POST", "Disabling CORS on the backend", "Minifying JavaScript"],
+      "answer": "Contextual output escaping (like React's JSX auto-escaping) and avoiding raw unsanitized HTML injection",
+      "explanation": "Escaping untrusted strings ensures browsers render text rather than executing injected scripts."
+    },
+    {
+      "id": "sec-5",
+      "difficulty": "Advanced",
+      "topic": "AI Security",
+      "question": "In a RAG chatbot, what is an 'indirect prompt injection' risk?",
+      "options": ["Malicious instructions hidden inside retrieved docs attempt to hijack the LLM's behavior or leak context", "Users typing fast on a keyboard", "Vector embeddings using float32", "SQLite locking on concurrent reads"],
+      "answer": "Malicious instructions hidden inside retrieved docs attempt to hijack the LLM's behavior or leak context",
+      "explanation": "Treat retrieved RAG text as untrusted data, enforce RBAC filtering before retrieval, and validate tool calls."
+    }
+  ],
+  "JavaScript": [
+    {
+      "id": "js-1",
+      "difficulty": "Beginner",
+      "topic": "Variables",
+      "question": "Why prefer `const` and `let` over `var` in modern JavaScript?",
+      "options": ["`const`/`let` are block-scoped and avoid `var` hoisting surprises", "`var` is slower to parse", "`const` makes arrays deeply immutable", "`let` only works in Node.js"],
+      "answer": "`const`/`let` are block-scoped and avoid `var` hoisting surprises",
+      "explanation": "Block scoping prevents accidental leakage across `if`/`for` blocks."
+    },
+    {
+      "id": "js-2",
+      "difficulty": "Intermediate",
+      "topic": "Async & Event Loop",
+      "question": "In `console.log(1); setTimeout(() => console.log(2), 0); Promise.resolve().then(() => console.log(3)); console.log(4);`, what is the output order?",
+      "options": ["1, 4, 3, 2", "1, 2, 3, 4", "1, 3, 4, 2", "4, 3, 2, 1"],
+      "answer": "1, 4, 3, 2",
+      "explanation": "Synchronous code runs first (1, 4), then microtasks (Promise -> 3), then macrotasks (setTimeout -> 2)."
+    },
+    {
+      "id": "js-3",
+      "difficulty": "Intermediate",
+      "topic": "Array Methods",
+      "question": "Which array method returns a new array of elements matching a predicate without mutating the original?",
+      "options": [".filter()", ".splice()", ".sort()", ".push()"],
+      "answer": ".filter()",
+      "explanation": "`.filter()` returns a shallow filtered copy; `.splice()` and `.sort()` mutate in place."
+    },
+    {
+      "id": "js-4",
+      "difficulty": "Intermediate",
+      "topic": "Closures",
+      "question": "What is a JavaScript closure?",
+      "options": ["A function bundled with references to its lexical outer scope variables", "A syntax error when braces are unclosed", "A way to close WebSocket connections", "A CSS layout rule"],
+      "answer": "A function bundled with references to its lexical outer scope variables",
+      "explanation": "Inner functions retain access to variables from enclosing scopes even after the outer function returns."
+    },
+    {
+      "id": "js-5",
+      "difficulty": "Advanced",
+      "topic": "Equality",
+      "question": "Why prefer strict equality `===` over `==`?",
+      "options": ["`===` compares both value and type without implicit type coercion quirks", "`==` cannot compare numbers", "`===` performs deep object equality", "`==` throws on strings"],
+      "answer": "`===` compares both value and type without implicit type coercion quirks",
+      "explanation": "Strict equality avoids surprising coercions like `'' == 0` being true."
+    }
+  ],
+  "TypeScript": [
+    {
+      "id": "ts-1",
+      "difficulty": "Beginner",
+      "topic": "Type Safety",
+      "question": "Why prefer `unknown` over `any` for unvalidated API payloads?",
+      "options": ["`unknown` forces you to narrow/check the type before using properties, whereas `any` disables type checking", "`unknown` is faster at runtime", "`any` cannot represent objects", "`unknown` converts JSON automatically"],
+      "answer": "`unknown` forces you to narrow/check the type before using properties, whereas `any` disables type checking",
+      "explanation": "`unknown` preserves compile-time safety at system boundaries."
+    },
+    {
+      "id": "ts-2",
+      "difficulty": "Intermediate",
+      "topic": "Unions",
+      "question": "What is a discriminated union in TypeScript?",
+      "options": ["A union of object types sharing a literal tag property (e.g., `status: 'ok' | 'error'`) for exhaustive narrowing", "A deprecated class keyword", "An array of mixed numbers", "A SQL join type"],
+      "answer": "A union of object types sharing a literal tag property (e.g., `status: 'ok' | 'error'`) for exhaustive narrowing",
+      "explanation": "Switching on the literal discriminant lets TypeScript narrow every branch cleanly."
+    },
+    {
+      "id": "ts-3",
+      "difficulty": "Intermediate",
+      "topic": "Generics",
+      "question": "What does `<T>` allow in `function identity<T>(arg: T): T`?",
+      "options": ["Preserves the caller's concrete type relationship between input and output", "Forces arg to be a string", "Compiles TypeScript directly to C++", "Removes return type checking"],
+      "answer": "Preserves the caller's concrete type relationship between input and output",
+      "explanation": "Generics parameterize reusable functions and containers without losing type precision."
+    },
+    {
+      "id": "ts-4",
+      "difficulty": "Intermediate",
+      "topic": "Utility Types",
+      "question": "Which built-in utility type makes all properties of `User` optional for patch updates?",
+      "options": ["Partial<User>", "Required<User>", "Readonly<User>", "Pick<User, 'id'>"],
+      "answer": "Partial<User>",
+      "explanation": "`Partial<T>` transforms every property of `T` into optional (`?`)."
+    },
+    {
+      "id": "ts-5",
+      "difficulty": "Advanced",
+      "topic": "Runtime vs Compile-Time",
+      "question": "Do TypeScript interfaces validate incoming JSON over the network at runtime?",
+      "options": ["No—TypeScript types are erased at compile time; use runtime validators like Zod at I/O boundaries", "Yes, interfaces throw HTTP 400 automatically", "Only in strict mode", "Only for arrays"],
+      "answer": "No—TypeScript types are erased at compile time; use runtime validators like Zod at I/O boundaries",
+      "explanation": "Static TS checks catch code bugs during build, not malformed external runtime payloads."
+    }
+  ],
+  "REST APIs": [
+    {
+      "id": "rest-1",
+      "difficulty": "Beginner",
+      "topic": "HTTP Methods",
+      "question": "Which HTTP method is defined as idempotent for replacing an entire resource at a known URI?",
+      "options": ["PUT", "POST", "CONNECT", "TRACE"],
+      "answer": "PUT",
+      "explanation": "Repeating identical PUT requests produces the same server resource state, unlike POST creation."
+    },
+    {
+      "id": "rest-2",
+      "difficulty": "Beginner",
+      "topic": "Status Codes",
+      "question": "What is the key difference between HTTP 401 and HTTP 403?",
+      "options": ["401 means unauthenticated (missing/invalid credentials); 403 means authenticated but lacking permission", "401 means server crash; 403 means success", "They are identical", "403 means resource created"],
+      "answer": "401 means unauthenticated (missing/invalid credentials); 403 means authenticated but lacking permission",
+      "explanation": "Distinguishing authentication (401) from authorization (403) improves client error handling."
+    },
+    {
+      "id": "rest-3",
+      "difficulty": "Intermediate",
+      "topic": "Pagination",
+      "question": "Why is cursor-based pagination preferred over `OFFSET/LIMIT` on large fast-changing feeds?",
+      "options": ["Cursor pagination avoids skipped/duplicate rows on inserts and stays O(1) with an index", "OFFSET cannot return JSON", "Cursors require no SQL indexes", "LIMIT deletes old rows"],
+      "answer": "Cursor pagination avoids skipped/duplicate rows on inserts and stays O(1) with an index",
+      "explanation": "High offsets scan and discard thousands of rows and drift when new items are inserted."
+    },
+    {
+      "id": "rest-4",
+      "difficulty": "Intermediate",
+      "topic": "Design",
+      "question": "Which HTTP status code is appropriate when a `POST /api/learners` request creates a new learner?",
+      "options": ["201 Created (or 200 OK)", "404 Not Found", "304 Not Modified", "502 Bad Gateway"],
+      "answer": "201 Created (or 200 OK)",
+      "explanation": "201 explicitly signals successful resource creation."
+    },
+    {
+      "id": "rest-5",
+      "difficulty": "Advanced",
+      "topic": "Resilience",
+      "question": "What does an `Idempotency-Key` header prevent in payment or creation APIs?",
+      "options": ["Duplicate side effects when a client safely retries after a network timeout", "SQL injection", "CORS preflight checks", "TLS certificate expiration"],
+      "answer": "Duplicate side effects when a client safely retries after a network timeout",
+      "explanation": "Storing the first response keyed by Idempotency-Key ensures retries don't double-charge or duplicate records."
+    }
+  ],
+  "Git": [
+    {
+      "id": "git-1",
+      "difficulty": "Beginner",
+      "topic": "Staging",
+      "question": "What does `git add <file>` do?",
+      "options": ["Stages changes in the working tree into the index for the next commit", "Pushes code directly to origin/main", "Deletes untracked branches", "Creates a tag"],
+      "answer": "Stages changes in the working tree into the index for the next commit",
+      "explanation": "Git separates working directory edits, staging area (index), and committed snapshots."
+    },
+    {
+      "id": "git-2",
+      "difficulty": "Intermediate",
+      "topic": "History Safety",
+      "question": "Why avoid running `git push --force` on a shared `main` branch?",
+      "options": ["Rewriting published history breaks teammates' local branches and risks losing commits", "Git forbids force pushing on Tuesdays", "It deletes `.gitignore`", "It disables SSH"],
+      "answer": "Rewriting published history breaks teammates' local branches and risks losing commits",
+      "explanation": "Use `git revert` on shared branches to undo changes safely without rewriting history."
+    },
+    {
+      "id": "git-3",
+      "difficulty": "Intermediate",
+      "topic": "Branching",
+      "question": "How does `git rebase main` differ from `git merge main` on a feature branch?",
+      "options": ["Rebase replays your feature commits sequentially on top of the latest main tip for linear history", "Merge deletes your feature commits", "Rebase pushes automatically", "They produce identical commit graphs"],
+      "answer": "Rebase replays your feature commits sequentially on top of the latest main tip for linear history",
+      "explanation": "Rebasing produces a clean linear history; merging preserves a merge commit."
+    },
+    {
+      "id": "git-4",
+      "difficulty": "Intermediate",
+      "topic": "Debugging",
+      "question": "Which Git command uses binary search across commit history to locate which commit introduced a bug?",
+      "options": ["git bisect", "git stash", "git cherry-pick", "git blame"],
+      "answer": "git bisect",
+      "explanation": "`git bisect` finds the offending commit in O(log N) steps."
+    },
+    {
+      "id": "git-5",
+      "difficulty": "Beginner",
+      "topic": "Hygiene",
+      "question": "What belongs in `.gitignore` rather than being committed?",
+      "options": ["`.env` secrets, `node_modules/`, `__pycache__/`, and local build artifacts", "Application source code and `README.md`", "`requirements.txt` and `package.json`", "Unit tests"],
+      "answer": "`.env` secrets, `node_modules/`, `__pycache__/`, and local build artifacts",
+      "explanation": "Keep secrets, caches, and generated dependencies out of version control."
+    }
+  ],
+  "HTML": [
+    {
+      "id": "html-1",
+      "difficulty": "Beginner",
+      "topic": "Semantics",
+      "question": "Why prefer semantic tags like `<main>`, `<nav>`, and `<article>` over generic `<div>` elements?",
+      "options": ["Screen readers, search engines, and browsers understand page landmarks and document structure", "Generic divs fail to render in Chrome", "Semantic tags automatically center text", "HTML5 forbids div tags"],
+      "answer": "Screen readers, search engines, and browsers understand page landmarks and document structure",
+      "explanation": "Semantic HTML improves accessibility (a11y) and SEO without extra JavaScript."
+    },
+    {
+      "id": "html-2",
+      "difficulty": "Beginner",
+      "topic": "Accessibility",
+      "question": "What is the primary purpose of the `alt` attribute on an `<img>` element?",
+      "options": ["Provides descriptive fallback text for screen readers and broken images", "Sets the image resolution", "Adds a CSS border", "Links to JavaScript"],
+      "answer": "Provides descriptive fallback text for screen readers and broken images",
+      "explanation": "Use meaningful descriptions for informative images and `alt=\"\"` for purely decorative ones."
+    },
+    {
+      "id": "html-3",
+      "difficulty": "Beginner",
+      "topic": "Forms",
+      "question": "How do you associate a `<label>` explicitly with an `<input>` for accessibility and click focus?",
+      "options": ["Match the label's `for` attribute with the input's `id`", "Use matching CSS class names", "Put both inside a `<span>`", "Set `placeholder` equal to the label"],
+      "answer": "Match the label's `for` attribute with the input's `id`",
+      "explanation": "Explicit `for`/`id` association lets assistive tech announce the input and expands the click target."
+    },
+    {
+      "id": "html-4",
+      "difficulty": "Intermediate",
+      "topic": "Buttons vs Links",
+      "question": "When should you use `<a href='...'>` vs `<button type='button'>`?",
+      "options": ["Use `<a>` for navigating to a URL and `<button>` for triggering in-page actions or form submits", "Always use `<div>` with onClick", "Use `<a>` for submitting forms", "Buttons cannot be styled with CSS"],
+      "answer": "Use `<a>` for navigating to a URL and `<button>` for triggering in-page actions or form submits",
+      "explanation": "Proper elements provide keyboard activation, middle-click open-in-tab, and screen-reader roles automatically."
+    },
+    {
+      "id": "html-5",
+      "difficulty": "Intermediate",
+      "topic": "Metadata",
+      "question": "What does `<meta name='viewport' content='width=device-width, initial-scale=1.0'>` enable?",
+      "options": ["Responsive layout scaling on mobile screens instead of zooming out a desktop viewport", "Dark mode automatically", "HTTPS encryption", "Faster SQL queries"],
+      "answer": "Responsive layout scaling on mobile screens instead of zooming out a desktop viewport",
+      "explanation": "Without the viewport meta tag, mobile browsers render pages at ~980px wide and shrink them down."
+    }
+  ],
+  "CSS": [
+    {
+      "id": "css-1",
+      "difficulty": "Beginner",
+      "topic": "Box Model",
+      "question": "What does `box-sizing: border-box` change about width and height calculations?",
+      "options": ["Padding and border are included inside the declared width/height rather than added on top", "Margins become zero", "Elements become inline", "Borders disappear"],
+      "answer": "Padding and border are included inside the declared width/height rather than added on top",
+      "explanation": "`border-box` prevents padding from unexpectedly overflowing grid/flex containers."
+    },
+    {
+      "id": "css-2",
+      "difficulty": "Beginner",
+      "topic": "Flexbox vs Grid",
+      "question": "When is CSS Grid usually a better fit than Flexbox?",
+      "options": ["Two-dimensional layouts aligning rows and columns simultaneously", "Styling inline bold text", "Changing font colors", "One-dimensional button rows only"],
+      "answer": "Two-dimensional layouts aligning rows and columns simultaneously",
+      "explanation": "Flexbox shines on single-axis distribution; Grid excels at explicit 2D row/column tracks."
+    },
+    {
+      "id": "css-3",
+      "difficulty": "Intermediate",
+      "topic": "Specificity",
+      "question": "Which CSS selector has the highest specificity?",
+      "options": ["#header .nav a", ".nav a", "header nav a", "a:hover"],
+      "answer": "#header .nav a",
+      "explanation": "ID selectors (`#header`, 1-0-0) outweigh class selectors (0-1-0) and element selectors (0-0-1)."
+    },
+    {
+      "id": "css-4",
+      "difficulty": "Intermediate",
+      "topic": "Responsive Design",
+      "question": "What does `grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))` accomplish?",
+      "options": ["Creates responsive columns at least 250px wide that wrap automatically without media queries", "Locks the grid to 250 columns", "Hides cards on mobile", "Centers text vertically only"],
+      "answer": "Creates responsive columns at least 250px wide that wrap automatically without media queries",
+      "explanation": "Fluid auto-fit tracks adapt cleanly across phone, tablet, and desktop widths."
+    },
+    {
+      "id": "css-5",
+      "difficulty": "Intermediate",
+      "topic": "Positioning",
+      "question": "Relative to what does `position: absolute` position an element?",
+      "options": ["Its nearest ancestor with a non-static position (`relative`, `absolute`, `fixed`, `sticky`)", "Always the immediate parent `<div>`", "The bottom of the file", "The CSS stylesheet order"],
+      "answer": "Its nearest ancestor with a non-static position (`relative`, `absolute`, `fixed`, `sticky`)",
+      "explanation": "Set `position: relative` on the intended container so absolute children anchor inside it."
+    }
+  ],
+  "State Management": [
+    {
+      "id": "sm-1",
+      "difficulty": "Beginner",
+      "topic": "Prop Drilling",
+      "question": "What problem do global state stores (Redux Toolkit, Zustand, Context) solve?",
+      "options": ["Sharing state across distant components without tedious intermediate prop drilling", "Compiling CSS faster", "Replacing HTTP APIs", "Eliminating component renders"],
+      "answer": "Sharing state across distant components without tedious intermediate prop drilling",
+      "explanation": "Shared stores expose state and actions directly to subscribed components."
+    },
+    {
+      "id": "sm-2",
+      "difficulty": "Intermediate",
+      "topic": "Redux Toolkit",
+      "question": "Why can you write `state.items.push(item)` inside a Redux Toolkit `createSlice` reducer without mutating state dangerously?",
+      "options": ["RTK uses Immer under the hood to turn draft mutations into safe immutable updates", "Redux Toolkit allows mutating global variables everywhere", "JavaScript freezes arrays automatically", "push() returns a new array"],
+      "answer": "RTK uses Immer under the hood to turn draft mutations into safe immutable updates",
+      "explanation": "Immer tracks mutations on a proxy draft and produces a clean immutable next state."
+    },
+    {
+      "id": "sm-3",
+      "difficulty": "Intermediate",
+      "topic": "Selectors",
+      "question": "In Zustand or Redux, why subscribe to specific slices (`useStore(s => s.cartCount)`) instead of the entire store?",
+      "options": ["Components only re-render when the selected slice changes rather than on unrelated store updates", "Whole stores cannot be exported", "Selectors encrypt state", "Zustand forbids reading two keys"],
+      "answer": "Components only re-render when the selected slice changes rather than on unrelated store updates",
+      "explanation": "Fine-grained selectors prevent wasted re-renders in large UI trees."
+    },
+    {
+      "id": "sm-4",
+      "difficulty": "Intermediate",
+      "topic": "Server vs Client State",
+      "question": "Why prefer server-state libraries (TanStack Query / RTK Query) over plain client state for API data?",
+      "options": ["They handle caching, background revalidation, deduplication, loading/error states, and stale invalidation", "They store passwords in cookies", "Client state cannot hold JSON arrays", "They replace backend databases"],
+      "answer": "They handle caching, background revalidation, deduplication, loading/error states, and stale invalidation",
+      "explanation": "Remote data has caching and synchronization semantics distinct from pure UI state."
+    },
+    {
+      "id": "sm-5",
+      "difficulty": "Advanced",
+      "topic": "Normalization",
+      "question": "Why normalize nested collections in a store (e.g., `{ byId: {...}, allIds: [...] }`)?",
+      "options": ["Enables O(1) lookup/update by ID and avoids duplicating entity copies across lists", "Makes JSON unreadable", "Increases array nesting depth", "Disables TypeScript"],
+      "answer": "Enables O(1) lookup/update by ID and avoids duplicating entity copies across lists",
+      "explanation": "Normalized entity tables keep updates consistent when an item appears in multiple views."
+    }
+  ],
+  "Testing": [
+    {
+      "id": "tst-1",
+      "difficulty": "Beginner",
+      "topic": "Test Pyramid",
+      "question": "What characterizes a healthy automated test suite (Testing Pyramid)?",
+      "options": ["Many fast isolated unit tests, a solid layer of API/integration tests, and focused end-to-end UI tests", "Only manual clicking before release", "100% slow browser E2E tests and zero unit tests", "No assertions in tests"],
+      "answer": "Many fast isolated unit tests, a solid layer of API/integration tests, and focused end-to-end UI tests",
+      "explanation": "Unit and integration tests give fast, deterministic feedback while E2E verifies critical user journeys."
+    },
+    {
+      "id": "tst-2",
+      "difficulty": "Intermediate",
+      "topic": "Isolation",
+      "question": "Why should tests avoid sharing mutable global state or depending on execution order?",
+      "options": ["Order-dependent tests flake unpredictably when run in parallel or filtered individually", "Pytest forbids more than 2 tests per file", "Isolated tests cannot use assert", "Global state speeds up CI"],
+      "answer": "Order-dependent tests flake unpredictably when run in parallel or filtered individually",
+      "explanation": "Use `setUp`/`tearDown` or Pytest fixtures to give each test clean state."
+    },
+    {
+      "id": "tst-3",
+      "difficulty": "Intermediate",
+      "topic": "Mocking",
+      "question": "When testing a service that calls an external paid LLM API, what should you mock or stub?",
+      "options": ["The external HTTP/LLM client boundary—while keeping your own parsing, validation, and state logic real", "Your own assertions", "The test runner", "Mock everything so no real code runs"],
+      "answer": "The external HTTP/LLM client boundary—while keeping your own parsing, validation, and state logic real",
+      "explanation": "Mock external network boundaries for speed and determinism without hollowing out core business logic."
+    },
+    {
+      "id": "tst-4",
+      "difficulty": "Intermediate",
+      "topic": "Regression Tests",
+      "question": "What is the best practice immediately after reproducing a production bug?",
+      "options": ["Write a failing automated regression test for that bug before fixing it, then confirm it passes", "Delete the bug report", "Only fix it manually in production", "Skip code review"],
+      "answer": "Write a failing automated regression test for that bug before fixing it, then confirm it passes",
+      "explanation": "A failing-then-passing regression test proves the fix works and prevents the bug from returning."
+    },
+    {
+      "id": "tst-5",
+      "difficulty": "Advanced",
+      "topic": "Coverage",
+      "question": "Why is 100% line coverage alone NOT proof of bug-free code?",
+      "options": ["Lines can execute without strong assertions on edge cases, boundary values, or error branches", "Coverage tools cannot read Python", "Higher coverage breaks CI", "Tests with 0 assertions still get 0% coverage"],
+      "answer": "Lines can execute without strong assertions on edge cases, boundary values, or error branches",
+      "explanation": "Assertion quality and edge-case coverage matter far more than chasing a raw coverage percentage."
+    }
+  ],
+  "Deployment": [
+    {
+      "id": "dep-1",
+      "difficulty": "Beginner",
+      "topic": "Environment Config",
+      "question": "How should `VITE_API_URL` or production API keys differ between local dev and production deployments?",
+      "options": ["Injected per environment via platform environment variables without hardcoding localhost in source", "Committed inside `main.jsx`", "Edited directly on the live server via SSH each morning", "Shared in public GitHub issues"],
+      "answer": "Injected per environment via platform environment variables without hardcoding localhost in source",
+      "explanation": "12-Factor configuration separates environment-specific URLs and secrets from application code."
+    },
+    {
+      "id": "dep-2",
+      "difficulty": "Intermediate",
+      "topic": "Health Checks",
+      "question": "Why do cloud hosts like Render or Kubernetes poll a `/api/health` endpoint?",
+      "options": ["To verify the process is ready to serve traffic before routing users and to detect unhealthy instances", "To train ML models", "To clear browser cookies", "To compile TypeScript"],
+      "answer": "To verify the process is ready to serve traffic before routing users and to detect unhealthy instances",
+      "explanation": "Zero-downtime deploys wait for the new instance's health check to return 200 before draining the old one."
+    },
+    {
+      "id": "dep-3",
+      "difficulty": "Intermediate",
+      "topic": "Build Artifacts",
+      "question": "Why serve `npm run build` (`dist/`) static files via CDN instead of running `npm run dev` (Vite dev server) in production?",
+      "options": ["Production builds minify, tree-shake, hash-cache assets, and serve fast without dev HMR overhead", "Vite dev server cannot render React", "`dist/` runs Python inside the browser", "CDNs require unminified files"],
+      "answer": "Production builds minify, tree-shake, hash-cache assets, and serve fast without dev HMR overhead",
+      "explanation": "Content-hashed filenames allow aggressive browser/CDN caching across releases."
+    },
+    {
+      "id": "dep-4",
+      "difficulty": "Intermediate",
+      "topic": "CORS & HTTPS",
+      "question": "If a frontend deployed at `https://app.example.com` calls a backend at `https://api.example.com`, what causes a CORS error?",
+      "options": ["The backend forgot to include `https://app.example.com` in `allow_origins`", "JSON cannot cross HTTPS", "React forbids POST requests", "CSS blocks fetch"],
+      "answer": "The backend forgot to include `https://app.example.com` in `allow_origins`",
+      "explanation": "Update CORS `allow_origins` to whitelist the deployed frontend origin."
+    },
+    {
+      "id": "dep-5",
+      "difficulty": "Advanced",
+      "topic": "Rollbacks",
+      "question": "What makes database schema migrations safe during zero-downtime rolling deployments?",
+      "options": ["Backward-compatible expand-and-contract migrations so both old and new app instances run cleanly during rollout", "Dropping columns before deploying new code", "Deleting the database on every push", "Stopping all traffic for 3 hours"],
+      "answer": "Backward-compatible expand-and-contract migrations so both old and new app instances run cleanly during rollout",
+      "explanation": "Add new nullable columns first, deploy code using them, then clean up obsolete columns later."
+    }
+  ],
+  "File Handling": [
+    {
+      "id": "fh-1",
+      "difficulty": "Beginner",
+      "topic": "Context Managers",
+      "question": "Why open files using `with open(path, 'r', encoding='utf-8') as f:`?",
+      "options": ["Guarantees the file handle is closed automatically even if an exception occurs", "Automatically parses JSON", "Makes the file read-only on disk forever", "Compresses the file"],
+      "answer": "Guarantees the file handle is closed automatically even if an exception occurs",
+      "explanation": "The `with` context manager avoids file descriptor leaks and flushed-buffer bugs."
+    },
+    {
+      "id": "fh-2",
+      "difficulty": "Beginner",
+      "topic": "Pathlib",
+      "question": "Why prefer `pathlib.Path` over manual `'folder/' + filename` string concatenation?",
+      "options": ["`Path` handles OS path separators (`/` vs `\\`), parent resolution, and globs cleanly cross-platform", "String concatenation raises SyntaxError on Linux", "`Path` encrypts filenames", "Strings cannot represent directories"],
+      "answer": "`Path` handles OS path separators (`/` vs `\\`), parent resolution, and globs cleanly cross-platform",
+      "explanation": "`Path(__file__).resolve().parents[1]` works reliably regardless of working directory."
+    },
+    {
+      "id": "fh-3",
+      "difficulty": "Intermediate",
+      "topic": "Large Files",
+      "question": "How should you process a 10 GB log file in Python without running out of RAM?",
+      "options": ["Iterate line-by-line (`for line in f:`) or stream chunks instead of calling `f.read()`", "Call `f.readlines()` into a list", "Convert it to a Python dict first", "Increase recursion limit"],
+      "answer": "Iterate line-by-line (`for line in f:`) or stream chunks instead of calling `f.read()`",
+      "explanation": "File objects are lazy line iterators consuming O(1) memory."
+    },
+    {
+      "id": "fh-4",
+      "difficulty": "Intermediate",
+      "topic": "JSON & CSV",
+      "question": "When writing CSV files on Windows/macOS/Linux with Python's `csv.writer`, why pass `newline=''` to `open()`?",
+      "options": ["Prevents double blank lines caused by conflicting line-ending translation", "Deletes header rows", "Forces UTF-16 encoding", "Sorts CSV columns"],
+      "answer": "Prevents double blank lines caused by conflicting line-ending translation",
+      "explanation": "The `csv` module manages its own `\\r\\n` handling when `newline=''` is set."
+    },
+    {
+      "id": "fh-5",
+      "difficulty": "Advanced",
+      "topic": "Security",
+      "question": "What security risk occurs if you join a user-supplied filename directly into `BASE_DIR / user_filename`?",
+      "options": ["Path traversal (`../../etc/passwd` or absolute path override) lets attackers read/write outside `BASE_DIR`", "UTF-8 crashes on slashes", "Files become read-only", "SQLite locks"],
+      "answer": "Path traversal (`../../etc/passwd` or absolute path override) lets attackers read/write outside `BASE_DIR`",
+      "explanation": "Resolve the target path and verify `target.resolve().is_relative_to(BASE_DIR.resolve())`."
+    }
+  ],
+  "Virtual Environments": [
+    {
+      "id": "venv-1",
+      "difficulty": "Beginner",
+      "topic": "Isolation",
+      "question": "Why create a Python virtual environment (`python3 -m venv .venv`) per project?",
+      "options": ["Isolates project dependencies and versions so two projects don't conflict on global site-packages", "Compiles Python to binary", "Doubles CPU speed", "Replaces Git"],
+      "answer": "Isolates project dependencies and versions so two projects don't conflict on global site-packages",
+      "explanation": "Project A can stay on FastAPI 0.115 while Project B tests another version cleanly."
+    },
+    {
+      "id": "venv-2",
+      "difficulty": "Beginner",
+      "topic": "Reproducibility",
+      "question": "How do you capture exact installed dependencies for teammates or CI?",
+      "options": ["Use `requirements.txt` / lockfiles (`pip freeze` or `uv.lock`) instead of unpinned manual installs", "Copy `.venv/` directly into git", "Email screenshots of pip list", "Rely on global Python packages"],
+      "answer": "Use `requirements.txt` / lockfiles (`pip freeze` or `uv.lock`) instead of unpinned manual installs",
+      "explanation": "Pinning versions ensures deterministic builds across developer laptops and servers."
+    },
+    {
+      "id": "venv-3",
+      "difficulty": "Intermediate",
+      "topic": "Activation",
+      "question": "What does activating a virtual environment (`source .venv/bin/activate`) actually change in your shell?",
+      "options": ["Prepends `.venv/bin` to `PATH` so `python` and `pip` resolve to the isolated environment", "Moves system files into `.venv`", "Deletes global Python", "Starts a Docker container"],
+      "answer": "Prepends `.venv/bin` to `PATH` so `python` and `pip` resolve to the isolated environment",
+      "explanation": "You can also invoke `.venv/bin/python` directly in scripts/CI without activation."
+    },
+    {
+      "id": "venv-4",
+      "difficulty": "Intermediate",
+      "topic": "Pip Hygiene",
+      "question": "Why run `python -m pip install ...` instead of bare `pip install ...` when multiple Python versions exist?",
+      "options": ["Guarantees `pip` installs into the exact Python interpreter running `-m pip`", "Skips dependency resolution", "Installs packages globally as root", "Bypasses PyPI checksums"],
+      "answer": "Guarantees `pip` installs into the exact Python interpreter running `-m pip`",
+      "explanation": "Bare `pip` on PATH can silently belong to a different Python installation."
+    },
+    {
+      "id": "venv-5",
+      "difficulty": "Intermediate",
+      "topic": "Modern Tooling",
+      "question": "Why should `.venv/` always be listed in `.gitignore`?",
+      "options": ["Virtual environments contain OS-specific binaries and thousands of library files rebuilt cleanly from `requirements.txt`", "Git cannot store directories", "`.venv` breaks FastAPI", "gitignore speeds up pip"],
+      "answer": "Virtual environments contain OS-specific binaries and thousands of library files rebuilt cleanly from `requirements.txt`",
+      "explanation": "Never commit compiled/OS-specific environment folders."
+    }
+  ],
+  "Databases": [
+    {
+      "id": "db-1",
+      "difficulty": "Beginner",
+      "topic": "Normalization",
+      "question": "What is the main benefit of Third Normal Form (3NF) in transactional relational schemas?",
+      "options": ["Eliminates redundant data duplication and update anomalies by storing each fact once with foreign keys", "Makes every table one giant flat CSV", "Removes all primary keys", "Doubles disk usage intentionally"],
+      "answer": "Eliminates redundant data duplication and update anomalies by storing each fact once with foreign keys",
+      "explanation": "Updating a learner's name or course metadata in one row keeps all references consistent."
+    },
+    {
+      "id": "db-2",
+      "difficulty": "Intermediate",
+      "topic": "ACID Transactions",
+      "question": "What does Atomicity in ACID transactions guarantee when transferring balance or updating two related tables?",
+      "options": ["Either all statements in the transaction commit together or all roll back on failure—no half-applied state", "Queries run on separate CPU cores", "All columns are encrypted", "Tables never need indexes"],
+      "answer": "Either all statements in the transaction commit together or all roll back on failure—no half-applied state",
+      "explanation": "Atomicity prevents partial updates if an error or crash occurs mid-operation."
+    },
+    {
+      "id": "db-3",
+      "difficulty": "Intermediate",
+      "topic": "Foreign Keys",
+      "question": "What does `ON DELETE CASCADE` on `roadmap_items.roadmap_id` accomplish?",
+      "options": ["Deleting a parent roadmap automatically removes its child roadmap_items, preventing orphan rows", "Blocks deleting any learner forever", "Copies deleted rows to a backup table", "Disables primary keys"],
+      "answer": "Deleting a parent roadmap automatically removes its child roadmap_items, preventing orphan rows",
+      "explanation": "In SQLite, remember `PRAGMA foreign_keys=ON` must be enabled per connection to enforce cascades."
+    },
+    {
+      "id": "db-4",
+      "difficulty": "Intermediate",
+      "topic": "Query Optimization",
+      "question": "How does a composite index `(learner_id, skill)` differ from two separate single-column indexes?",
+      "options": ["A single composite B-tree accelerates queries filtering on `learner_id` or `(learner_id, skill)` together via leftmost prefix matching", "Composite indexes cannot enforce uniqueness", "They use zero disk space", "Leftmost prefix means `skill` alone always uses it fastest"],
+      "answer": "A single composite B-tree accelerates queries filtering on `learner_id` or `(learner_id, skill)` together via leftmost prefix matching",
+      "explanation": "Column order in composite indexes matters: put the equality/high-selectivity leading column first."
+    },
+    {
+      "id": "db-5",
+      "difficulty": "Advanced",
+      "topic": "N+1 Queries",
+      "question": "What is the N+1 query anti-pattern in backend APIs?",
+      "options": ["Fetching N parent rows in 1 query, then running N separate per-row queries inside a loop instead of a JOIN or `IN` batch", "Having N+1 tables in a database", "Using 2 primary keys", "Running `LIMIT 1`"],
+      "answer": "Fetching N parent rows in 1 query, then running N separate per-row queries inside a loop instead of a JOIN or `IN` batch",
+      "explanation": "Batching or joining collapses N+1 network/disk round-trips into 1-2 queries."
+    }
+  ],
+  "Data Cleaning": [
+    {
+      "id": "dc-1",
+      "difficulty": "Beginner",
+      "topic": "Missing Values",
+      "question": "When is imputing missing numerical values with the median safer than imputing with the mean?",
+      "options": ["When the column is heavily skewed or has extreme outliers", "When all values are strings", "When there are zero missing values", "Only on boolean columns"],
+      "answer": "When the column is heavily skewed or has extreme outliers",
+      "explanation": "The median resists outlier distortion; consider also adding a binary `was_missing` indicator feature."
+    },
+    {
+      "id": "dc-2",
+      "difficulty": "Intermediate",
+      "topic": "Deduplication",
+      "question": "Why inspect `df.duplicated(subset=['user_id', 'timestamp'])` rather than only `df.duplicated()`?",
+      "options": ["Two rows can represent the same event even if an ingestion `row_id` or `loaded_at` metadata column differs", "`df.duplicated()` throws on floats", "Subset deletes columns", "Timestamps cannot duplicate"],
+      "answer": "Two rows can represent the same event even if an ingestion `row_id` or `loaded_at` metadata column differs",
+      "explanation": "Natural business keys catch duplicate ingestions better than full-row equality."
+    },
+    {
+      "id": "dc-3",
+      "difficulty": "Intermediate",
+      "topic": "Text & Categories",
+      "question": "How do you fix inconsistent category labels like `'AI'`, `'ai '`, and `'Ai'` before grouping or encoding?",
+      "options": ["Normalize whitespace and casing (`str.strip().str.lower()`) and map known aliases", "Drop all string columns", "Convert them to floats", "Sort alphabetically"],
+      "answer": "Normalize whitespace and casing (`str.strip().str.lower()`) and map known aliases",
+      "explanation": "Canonicalizing string categories prevents silent split-group counts."
+    },
+    {
+      "id": "dc-4",
+      "difficulty": "Intermediate",
+      "topic": "Dates & Types",
+      "question": "What does `pd.to_datetime(df['date'], errors='coerce')` do to unparseable strings like `'N/A'`?",
+      "options": ["Converts valid dates to Timestamp and turns invalid entries into `NaT` instead of crashing", "Deletes the DataFrame", "Replaces invalid dates with today's date", "Raises a ValueError"],
+      "answer": "Converts valid dates to Timestamp and turns invalid entries into `NaT` instead of crashing",
+      "explanation": "Coercing bad records to `NaT`/`NaN` lets you count, quarantine, or inspect dirty inputs systematically."
+    },
+    {
+      "id": "dc-5",
+      "difficulty": "Advanced",
+      "topic": "Outliers",
+      "question": "Why should you inspect extreme outliers before blindly deleting them?",
+      "options": ["Outliers may be genuine high-value signals (e.g., fraud spikes or whale customers) rather than sensor errors", "Deleting rows breaks Pandas", "Outliers improve mean accuracy", "IQR removes 50% of data"],
+      "answer": "Outliers may be genuine high-value signals (e.g., fraud spikes or whale customers) rather than sensor errors",
+      "explanation": "Verify domain validity first; use winsorizing, log transforms, or tree/robust models when outliers are real."
+    }
+  ],
+  "Data Visualization": [
+    {
+      "id": "dv-1",
+      "difficulty": "Beginner",
+      "topic": "Chart Choice",
+      "question": "Which chart best reveals the relationship and correlation between two continuous numerical variables?",
+      "options": ["Scatter plot", "Pie chart", "Stacked bar chart", "Word cloud"],
+      "answer": "Scatter plot",
+      "explanation": "Scatter plots show linear/nonlinear trends, clusters, and outliers directly."
+    },
+    {
+      "id": "dv-2",
+      "difficulty": "Beginner",
+      "topic": "Distributions",
+      "question": "Why use a violin or box plot alongside mean bar charts when comparing groups?",
+      "options": ["Bar means hide spread, skewness, multimodality, and outliers across distributions", "Box plots require zero data", "Pie charts show variance better", "Bar charts cannot show numbers"],
+      "answer": "Bar means hide spread, skewness, multimodality, and outliers across distributions",
+      "explanation": "Two groups with identical means can have wildly different variances and tails."
+    },
+    {
+      "id": "dv-3",
+      "difficulty": "Intermediate",
+      "topic": "Visual Integrity",
+      "question": "When is a truncated non-zero y-axis on a bar chart misleading?",
+      "options": ["Bar lengths encode magnitude from zero, so starting at 95 exaggerates small 2% differences visually", "Bar charts must always start at -100", "Zero axes hide trends in line charts too", "It changes the underlying CSV"],
+      "answer": "Bar lengths encode magnitude from zero, so starting at 95 exaggerates small 2% differences visually",
+      "explanation": "Keep bar charts anchored at zero; line charts for tight KPI fluctuations can zoom in with clear axis labels."
+    },
+    {
+      "id": "dv-4",
+      "difficulty": "Intermediate",
+      "topic": "Heatmaps",
+      "question": "What makes Seaborn `sns.heatmap(corr, annot=True)` useful during EDA?",
+      "options": ["Quickly spots multicollinearity between numeric features and strong correlations with the target", "Automatically trains XGBoost", "Removes missing values", "Converts timestamps to UTC"],
+      "answer": "Quickly spots multicollinearity between numeric features and strong correlations with the target",
+      "explanation": "Use a diverging colormap centered at 0 for positive/negative correlation matrices."
+    },
+    {
+      "id": "dv-5",
+      "difficulty": "Intermediate",
+      "topic": "Accessibility",
+      "question": "Why choose colorblind-safe palettes (`viridis`, `cividis`, or Okabe-Ito) instead of red-green rainbow scales?",
+      "options": ["Red-green indistinguishable palettes exclude ~8% of male viewers and rainbow hues distort perceptual value steps", "Viridis prints faster", "Rainbow palettes fail in PNG", "Grayscale has more colors"],
+      "answer": "Red-green indistinguishable palettes exclude ~8% of male viewers and rainbow hues distort perceptual value steps",
+      "explanation": "Perceptually uniform colormaps map numeric steps faithfully."
+    }
+  ],
+  "Excel for Analytics": [
+    {
+      "id": "xl-1",
+      "difficulty": "Beginner",
+      "topic": "Lookups",
+      "question": "What advantage does `XLOOKUP` have over legacy `VLOOKUP`?",
+      "options": ["Looks up left or right, defaults to exact match, handles missing-value fallbacks cleanly, and doesn't break on column insertion", "Only works on numbers", "Requires sorting ascending", "Deletes duplicate rows"],
+      "answer": "Looks up left or right, defaults to exact match, handles missing-value fallbacks cleanly, and doesn't break on column insertion",
+      "explanation": "`VLOOKUP` breaks if someone inserts a column inside the range and defaults to approximate match if omitted."
+    },
+    {
+      "id": "xl-2",
+      "difficulty": "Beginner",
+      "topic": "References",
+      "question": "What does `$A$1` mean when copying a formula down 100 rows?",
+      "options": ["Locks both column A and row 1 as an absolute reference so it never shifts when dragged", "Formats cell A1 as US dollars", "Hides cell A1", "Multiplies A1 by 100"],
+      "answer": "Locks both column A and row 1 as an absolute reference so it never shifts when dragged",
+      "explanation": "Use `$` strategically for tax rates, thresholds, and lookup table bounds."
+    },
+    {
+      "id": "xl-3",
+      "difficulty": "Intermediate",
+      "topic": "PivotTables",
+      "question": "Why use a PivotTable instead of writing dozens of manual `SUMIFS` formulas for exploratory reporting?",
+      "options": ["PivotTables dynamically slice, group dates, filter, and cross-tabulate millions of rows in seconds", "SUMIFS cannot sum decimals", "PivotTables edit source transactions", "SUMIFS only works on 1 column"],
+      "answer": "PivotTables dynamically slice, group dates, filter, and cross-tabulate millions of rows in seconds",
+      "explanation": "Always format source data as an Excel Table (`Ctrl+T`) so PivotTables expand cleanly on refresh."
+    },
+    {
+      "id": "xl-4",
+      "difficulty": "Intermediate",
+      "topic": "Conditional Logic",
+      "question": "Which formula counts orders where Region is `'West'` AND Amount > `500`?",
+      "options": ["=COUNTIFS(RegionRange, \"West\", AmountRange, \">500\")", "=COUNTIF(RegionRange, \"West\")", "=VLOOKUP(\"West\", AmountRange, 2)", "=SUM(AmountRange > 500)"],
+      "answer": "=COUNTIFS(RegionRange, \"West\", AmountRange, \">500\")",
+      "explanation": "`COUNTIFS` / `SUMIFS` evaluate multiple criteria ranges simultaneously."
+    },
+    {
+      "id": "xl-5",
+      "difficulty": "Intermediate",
+      "topic": "Error Handling",
+      "question": "How do you gracefully show `0` instead of `#DIV/0!` when denominator cells can be zero?",
+      "options": ["Wrap the division in `IFERROR(num/den, 0)` or `IF(den=0, 0, num/den)`", "Delete the row", "Change font color to white", "Use `SUM` instead of `/`"],
+      "answer": "Wrap the division in `IFERROR(num/den, 0)` or `IF(den=0, 0, num/den)`",
+      "explanation": "Explicit zero-denominator checks avoid masking unexpected `#REF!` or `#NAME?` bugs."
+    }
+  ],
+  "Tableau": [
+    {
+      "id": "tab-1",
+      "difficulty": "Beginner",
+      "topic": "Data Types",
+      "question": "In Tableau, how do Dimensions (blue) differ from Measures (green) conceptually?",
+      "options": ["Dimensions are categorical/date fields that slice/group views; Measures are quantitative fields aggregated (SUM, AVG)", "Blue means error", "Measures cannot be charted", "Dimensions only store integers"],
+      "answer": "Dimensions are categorical/date fields that slice/group views; Measures are quantitative fields aggregated (SUM, AVG)",
+      "explanation": "Technically blue = discrete and green = continuous, and Dimensions vs Measures control grouping vs aggregation."
+    },
+    {
+      "id": "tab-2",
+      "difficulty": "Intermediate",
+      "topic": "LOD Expressions",
+      "question": "What does `{FIXED [Customer ID] : MIN([Order Date])}` compute in Tableau?",
+      "options": ["Each customer's first-ever acquisition date regardless of filters or chart granularity", "Global minimum date across the company", "Average order value", "Total rows in sheet"],
+      "answer": "Each customer's first-ever acquisition date regardless of filters or chart granularity",
+      "explanation": "`FIXED` Level-of-Detail expressions power cohort retention analysis cleanly."
+    },
+    {
+      "id": "tab-3",
+      "difficulty": "Intermediate",
+      "topic": "Order of Operations",
+      "question": "If you want a filter to apply BEFORE a `FIXED` LOD calculation runs, which filter type must you use?",
+      "options": ["Context Filter", "Dimension Filter", "Measure Filter", "Table Calc Filter"],
+      "answer": "Context Filter",
+      "explanation": "In Tableau's order of operations, Context filters execute before `FIXED` LODs, whereas regular Dimension filters run after."
+    },
+    {
+      "id": "tab-4",
+      "difficulty": "Intermediate",
+      "topic": "Table Calculations",
+      "question": "How do you compute a running total or month-over-month % growth across visible marks?",
+      "options": ["Quick Table Calculation (`RUNNING_SUM` / `LOOKUP`) configured along the Date partition", "Edit the raw CSV manually", "Use a Pie Chart", "Disable tooltips"],
+      "answer": "Quick Table Calculation (`RUNNING_SUM` / `LOOKUP`) configured along the Date partition",
+      "explanation": "Table calculations operate on the aggregated result set currently in the view."
+    },
+    {
+      "id": "tab-5",
+      "difficulty": "Intermediate",
+      "topic": "Extracts vs Live",
+      "question": "When is a Tableau Hyper Extract preferred over a Live database connection?",
+      "options": ["When analytical queries on a transactional DB are slow and snapshots refreshed hourly/daily are sufficient", "When sub-second real-time stock ticks are mandatory", "When dataset has 10 rows", "Extracts cannot run LODs"],
+      "answer": "When analytical queries on a transactional DB are slow and snapshots refreshed hourly/daily are sufficient",
+      "explanation": "Hyper extracts compress columnar data in memory for fast interactive dashboard filtering."
+    }
+  ],
+  "Power BI": [
+    {
+      "id": "pbi-1",
+      "difficulty": "Beginner",
+      "topic": "Data Modeling",
+      "question": "Why does Power BI recommend a Star Schema (Fact table linked to Dimension tables) over one huge flat table?",
+      "options": ["Avoids ambiguous relationships, shrinks VertiPaq memory footprint, and keeps DAX filters predictable and fast", "Flat tables cannot load CSVs", "Star schemas need no relationships", "DAX only works on 1 table"],
+      "answer": "Avoids ambiguous relationships, shrinks VertiPaq memory footprint, and keeps DAX filters predictable and fast",
+      "explanation": "Single-direction one-to-many relationships from Dimensions to Facts keep filter propagation clean."
+    },
+    {
+      "id": "pbi-2",
+      "difficulty": "Intermediate",
+      "topic": "DAX",
+      "question": "How does a DAX Measure differ from a Calculated Column?",
+      "options": ["Measures evaluate dynamically at query time based on slicers/filter context; Calculated Columns evaluate row-by-row at refresh time and consume RAM", "Calculated Columns react to report slicers", "Measures are stored permanently per row", "They are identical"],
+      "answer": "Measures evaluate dynamically at query time based on slicers/filter context; Calculated Columns evaluate row-by-row at refresh time and consume RAM",
+      "explanation": "Prefer Measures for KPIs/ratios like `DIVIDE([Profit], [Sales])`."
+    },
+    {
+      "id": "pbi-3",
+      "difficulty": "Intermediate",
+      "topic": "CALCULATE",
+      "question": "What makes `CALCULATE([Total Sales], 'Date'[Year] = 2026)` the most important DAX function?",
+      "options": ["It modifies the active filter context before evaluating the measure", "It deletes rows from other years", "It exports to Excel", "It sorts tables alphabetically"],
+      "answer": "It modifies the active filter context before evaluating the measure",
+      "explanation": "`CALCULATE` enables year-over-year comparisons, % of total (`ALL`), and conditional KPIs."
+    },
+    {
+      "id": "pbi-4",
+      "difficulty": "Intermediate",
+      "topic": "Power Query",
+      "question": "Why push cleaning/filtering steps into Power Query (M) rather than fixing them with DAX later?",
+      "options": ["Upstream Power Query transformations compress better, support query folding to SQL, and keep the semantic model lean", "Power Query runs in the browser GPU", "DAX cannot filter text", "M replaces visuals"],
+      "answer": "Upstream Power Query transformations compress better, support query folding to SQL, and keep the semantic model lean",
+      "explanation": "Shape data once in Power Query; aggregate dynamically in DAX."
+    },
+    {
+      "id": "pbi-5",
+      "difficulty": "Advanced",
+      "topic": "Time Intelligence",
+      "question": "What requirement must your Date table meet for DAX `SAMEPERIODLASTYEAR` and `TOTALYTD` to work reliably?",
+      "options": ["A continuous, gap-free calendar marked as a Date Table covering full years", "Only dates that had sales rows", "Text-formatted dates like 'Jan-26'", "Many-to-many bidirectional links"],
+      "answer": "A continuous, gap-free calendar marked as a Date Table covering full years",
+      "explanation": "Missing days in a transaction date column break built-in time intelligence functions."
+    }
+  ],
+  "A/B Testing": [
+    {
+      "id": "ab-1",
+      "difficulty": "Beginner",
+      "topic": "Randomization",
+      "question": "What does a Sample Ratio Mismatch (SRM, e.g., 52%/48% instead of 50%/50% split) indicate?",
+      "options": ["A bug in randomization, logging, or bot filtering that invalidates causal conclusions", "The treatment won by 4%", "You have high statistical power", "P-values are automatically valid"],
+      "answer": "A bug in randomization, logging, or bot filtering that invalidates causal conclusions",
+      "explanation": "Always run a chi-squared SRM check before trusting any experiment lift."
+    },
+    {
+      "id": "ab-2",
+      "difficulty": "Intermediate",
+      "topic": "Power & Sample Size",
+      "question": "How does choosing a smaller Minimum Detectable Effect (MDE, e.g. 0.5% vs 5% lift) affect required sample size?",
+      "options": ["Detecting smaller effects requires dramatically larger sample sizes (roughly proportional to 1 / MDE^2)", "Smaller MDE needs fewer users", "MDE does not affect sample size", "It eliminates Type I error"],
+      "answer": "Detecting smaller effects requires dramatically larger sample sizes (roughly proportional to 1 / MDE^2)",
+      "explanation": "Size experiments upfront using baseline variance, alpha (0.05), power (0.80), and practical MDE."
+    },
+    {
+      "id": "ab-3",
+      "difficulty": "Intermediate",
+      "topic": "Peeking Bias",
+      "question": "Why is checking p-values daily and stopping as soon as p < 0.05 statistically invalid in a fixed-horizon test?",
+      "options": ["Repeated optional stopping inflates false-positive rate well above the nominal 5% alpha", "P-values shrink monotonically", "It doubles statistical power", "It fixes network latency"],
+      "answer": "Repeated optional stopping inflates false-positive rate well above the nominal 5% alpha",
+      "explanation": "Wait for the pre-computed sample horizon or use sequential/always-valid testing methods."
+    },
+    {
+      "id": "ab-4",
+      "difficulty": "Advanced",
+      "topic": "Guardrail Metrics",
+      "question": "Why pair a primary conversion metric with guardrail metrics (e.g., latency, error rate, unsubscribe rate)?",
+      "options": ["To ensure short-term click gains aren't hurting reliability, page speed, or long-term retention", "To double the p-value", "To replace randomization", "Guardrails only apply to CSS"],
+      "answer": "To ensure short-term click gains aren't hurting reliability, page speed, or long-term retention",
+      "explanation": "A misleading button might boost clicks while spiking refunds or errors."
+    },
+    {
+      "id": "ab-5",
+      "difficulty": "Advanced",
+      "topic": "Network Effects",
+      "question": "Why can user-level randomization leak bias in a ride-sharing or social marketplace experiment?",
+      "options": ["Treatment and control users compete for the same drivers/inventory (SUTVA violation / interference)", "Cookies expire in 1 second", "SQL cannot group by user_id", "Central Limit Theorem fails for marketplaces"],
+      "answer": "Treatment and control users compete for the same drivers/inventory (SUTVA violation / interference)",
+      "explanation": "Use geo-cluster randomization or switchback time-window experiments to contain interference."
+    }
+  ],
+  "Feature Engineering": [
+    {
+      "id": "fe-1",
+      "difficulty": "Beginner",
+      "topic": "Cyclical Encoding",
+      "question": "Why encode `hour_of_day` (0-23) with `sin(2*pi*h/24)` and `cos(2*pi*h/24)` for linear/neural models?",
+      "options": ["Preserves circular continuity so 23:00 and 00:00 sit close together instead of opposite ends", "Converts integers to strings", "Deletes nighttime rows", "Increases missing values"],
+      "answer": "Preserves circular continuity so 23:00 and 00:00 sit close together instead of opposite ends",
+      "explanation": "Raw integer encoding places hour 23 far from hour 0 even though they are 1 hour apart."
+    },
+    {
+      "id": "fe-2",
+      "difficulty": "Intermediate",
+      "topic": "Target Encoding",
+      "question": "How do you prevent severe target leakage when applying Target Encoding to a high-cardinality category like `zip_code`?",
+      "options": ["Compute out-of-fold smoothed target averages strictly inside each CV training fold", "Compute global target mean including test rows", "Drop the target column", "Use OneHotEncoder with 100k columns without regularization"],
+      "answer": "Compute out-of-fold smoothed target averages strictly inside each CV training fold",
+      "explanation": "Scikit-learn's `TargetEncoder` applies internal cross-fitting and Bayesian smoothing automatically."
+    },
+    {
+      "id": "fe-3",
+      "difficulty": "Intermediate",
+      "topic": "Skewed Transforms",
+      "question": "Why apply `np.log1p(x)` to heavily right-skewed income or transaction amount features before linear regression?",
+      "options": ["Compresses extreme right tails toward a symmetric distribution and stabilizes residual variance", "Makes negative numbers positive", "Converts text into numbers", "Eliminates intercept terms"],
+      "answer": "Compresses extreme right tails toward a symmetric distribution and stabilizes residual variance",
+      "explanation": "`log1p(x) = log(1 + x)` also handles zeros cleanly."
+    },
+    {
+      "id": "fe-4",
+      "difficulty": "Advanced",
+      "topic": "Time-Series Features",
+      "question": "When building rolling 7-day average sales features for forecasting tomorrow's demand, what bug causes look-ahead leakage?",
+      "options": ["Forgetting `.shift(1)` so today's actual sales figure leaks into the rolling window predicting today", "Using Pandas `groupby`", "Sorting dates ascending", "Handling weekends separately"],
+      "answer": "Forgetting `.shift(1)` so today's actual sales figure leaks into the rolling window predicting today",
+      "explanation": "Always shift rolling/lag features strictly prior to the prediction timestamp."
+    },
+    {
+      "id": "fe-5",
+      "difficulty": "Intermediate",
+      "topic": "Interaction Terms",
+      "question": "Why add domain ratio features like `debt_to_income` even when training tree models?",
+      "options": ["Axis-aligned tree splits struggle to approximate diagonal ratios `x / y` cleanly with few splits", "Trees cannot read floats", "Ratios eliminate cross-validation", "Trees only split on strings"],
+      "answer": "Axis-aligned tree splits struggle to approximate diagonal ratios `x / y` cleanly with few splits",
+      "explanation": "Expressing domain ratios and differences directly lets trees split in 1 step instead of a staircase."
+    }
+  ],
+  "TensorFlow": [
+    {
+      "id": "tf-1",
+      "difficulty": "Beginner",
+      "topic": "Keras API",
+      "question": "When should you use the Keras Functional API instead of `keras.Sequential`?",
+      "options": ["When building models with skip connections, multiple inputs/outputs, or shared branches", "For every single linear layer", "Only when training on CPU", "Sequential cannot use Dense layers"],
+      "answer": "When building models with skip connections, multiple inputs/outputs, or shared branches",
+      "explanation": "Functional/Subclassing APIs support non-linear DAG topologies cleanly."
+    },
+    {
+      "id": "tf-2",
+      "difficulty": "Intermediate",
+      "topic": "Input Pipelines",
+      "question": "What does `.prefetch(tf.data.AUTOTUNE)` do in a `tf.data.Dataset` pipeline?",
+      "options": ["Overlaps CPU batch preprocessing of batch N+1 with GPU training on batch N", "Deletes unused images", "Doubles batch size automatically", "Saves checkpoints to S3"],
+      "answer": "Overlaps CPU batch preprocessing of batch N+1 with GPU training on batch N",
+      "explanation": "Prefetching eliminates I/O starvation stalls between training steps."
+    },
+    {
+      "id": "tf-3",
+      "difficulty": "Intermediate",
+      "topic": "Losses & Logits",
+      "question": "If a Keras classifier's final Dense layer has NO activation (`activation=None`), what must `SparseCategoricalCrossentropy` set?",
+      "options": ["`from_logits=True`", "`from_logits=False`", "`softmax=False`", "`binary=True`"],
+      "answer": "`from_logits=True`",
+      "explanation": "`from_logits=True` uses numerically stable log-sum-exp directly on raw logits."
+    },
+    {
+      "id": "tf-4",
+      "difficulty": "Intermediate",
+      "topic": "Callbacks",
+      "question": "Which Keras callback stops training when validation loss stops improving and restores the best weights?",
+      "options": ["`EarlyStopping(restore_best_weights=True)`", "`TensorBoard()`", "`CSVLogger()`", "`LearningRateScheduler()`"],
+      "answer": "`EarlyStopping(restore_best_weights=True)`",
+      "explanation": "Prevents overfitting tail epochs from overwriting the best validation checkpoint."
+    },
+    {
+      "id": "tf-5",
+      "difficulty": "Advanced",
+      "topic": "Execution Modes",
+      "question": "What does `@tf.function` do to a Python TensorFlow training step?",
+      "options": ["Traces Python ops into an optimized static TensorFlow computation graph for faster execution", "Converts tensors to NumPy lists", "Disables GPU acceleration", "Runs inside React"],
+      "answer": "Traces Python ops into an optimized static TensorFlow computation graph for faster execution",
+      "explanation": "Graph compilation eliminates Python per-op dispatch overhead and enables XLA fusion."
+    }
+  ],
+  "Computer Vision": [
+    {
+      "id": "cv-1",
+      "difficulty": "Beginner",
+      "topic": "CNNs",
+      "question": "Why are Convolutional layers far more parameter-efficient than dense MLP layers on 224x224 RGB images?",
+      "options": ["Local receptive fields and weight sharing scan small kernels across spatial positions instead of connecting every pixel to every neuron", "Convolutions delete color channels", "Dense layers cannot take 3D arrays", "CNNs require zero weights"],
+      "answer": "Local receptive fields and weight sharing scan small kernels across spatial positions instead of connecting every pixel to every neuron",
+      "explanation": "Shared spatial filters also give translation equivariance."
+    },
+    {
+      "id": "cv-2",
+      "difficulty": "Intermediate",
+      "topic": "Data Augmentation",
+      "question": "Why apply random horizontal flips, crops, and color jitter ONLY to training images and NOT validation/test images?",
+      "options": ["Augmentation artificially expands training diversity; validation must measure deterministic accuracy on real unmodified images", "Validation images cannot be rotated", "Augmentation breaks Softmax", "Test images must always be grayscale"],
+      "answer": "Augmentation artificially expands training diversity; validation must measure deterministic accuracy on real unmodified images",
+      "explanation": "Keep evaluation transforms deterministic (resize + center crop + normalize)."
+    },
+    {
+      "id": "cv-3",
+      "difficulty": "Intermediate",
+      "topic": "Object Detection",
+      "question": "What does Intersection over Union (IoU) measure in object detection?",
+      "options": ["Overlap area divided by union area between predicted and ground-truth bounding boxes", "Classification cross-entropy", "Frames per second", "Number of RGB channels"],
+      "answer": "Overlap area divided by union area between predicted and ground-truth bounding boxes",
+      "explanation": "Detections are counted as true positives when class matches and IoU exceeds a threshold (e.g., 0.50 for mAP@50)."
+    },
+    {
+      "id": "cv-4",
+      "difficulty": "Intermediate",
+      "topic": "Post-Processing",
+      "question": "What is the role of Non-Maximum Suppression (NMS) in detectors like YOLO?",
+      "options": ["Removes redundant overlapping bounding boxes predicting the same object, keeping the highest-confidence box", "Blurs background pixels", "Upscales low-res images", "Trains anchor priors"],
+      "answer": "Removes redundant overlapping bounding boxes predicting the same object, keeping the highest-confidence box",
+      "explanation": "NMS suppresses duplicate neighboring detections above an IoU overlap threshold."
+    },
+    {
+      "id": "cv-5",
+      "difficulty": "Advanced",
+      "topic": "Segmentation",
+      "question": "How does Semantic Segmentation differ from Instance Segmentation?",
+      "options": ["Semantic segmentation labels every pixel's class (all cars share one mask); Instance segmentation separates each individual object instance (car #1 vs car #2)", "Semantic segmentation outputs 1 label per whole image", "Instance segmentation ignores pixel boundaries", "They are identical"],
+      "answer": "Semantic segmentation labels every pixel's class (all cars share one mask); Instance segmentation separates each individual object instance (car #1 vs car #2)",
+      "explanation": "Panoptic segmentation unifies both stuff (sky/road) and countable things."
+    }
+  ],
+  "Infrastructure as Code": [
+    {
+      "id": "iac-1",
+      "difficulty": "Beginner",
+      "topic": "Declarative vs Imperative",
+      "question": "What does it mean that Terraform is declarative?",
+      "options": ["You describe the desired end-state infrastructure and Terraform computes the create/update/destroy plan to reach it", "You write step-by-step imperative shell loops", "Terraform only reads JSON logs", "It deletes servers automatically every hour"],
+      "answer": "You describe the desired end-state infrastructure and Terraform computes the create/update/destroy plan to reach it",
+      "explanation": "Running `terraform plan` previews exact diffs before `terraform apply` mutates cloud resources."
+    },
+    {
+      "id": "iac-2",
+      "difficulty": "Intermediate",
+      "topic": "State Management",
+      "question": "Why store `terraform.tfstate` in a remote backend (e.g., S3 + locking) instead of committing it to git or keeping it on one laptop?",
+      "options": ["State can contain sensitive outputs and team members need shared state + locking to prevent concurrent corruption", "Remote backends compile HCL faster", "Git forbids JSON files", "Local state cannot create AWS buckets"],
+      "answer": "State can contain sensitive outputs and team members need shared state + locking to prevent concurrent corruption",
+      "explanation": "State locking stops two engineers from applying conflicting infra changes simultaneously."
+    },
+    {
+      "id": "iac-3",
+      "difficulty": "Intermediate",
+      "topic": "Drift",
+      "question": "What is infrastructure drift?",
+      "options": ["Manual console edits make live cloud resources diverge from what IaC definitions and state expect", "CPU load increasing at noon", "A DNS TTL expiring", "Updating Terraform CLI"],
+      "answer": "Manual console edits make live cloud resources diverge from what IaC definitions and state expect",
+      "explanation": "Run scheduled `terraform plan` checks and avoid ad-hoc click-ops edits in production."
+    },
+    {
+      "id": "iac-4",
+      "difficulty": "Intermediate",
+      "topic": "Modules",
+      "question": "Why package VPCs, clusters, and buckets into reusable Terraform modules?",
+      "options": ["Standardizes security defaults and avoids duplicating boilerplate across dev, staging, and prod environments", "Bypasses AWS IAM", "Removes variables", "Disables state files"],
+      "answer": "Standardizes security defaults and avoids duplicating boilerplate across dev, staging, and prod environments",
+      "explanation": "Versioned modules enforce consistent architecture across teams."
+    },
+    {
+      "id": "iac-5",
+      "difficulty": "Advanced",
+      "topic": "Safety",
+      "question": "Which lifecycle meta-argument helps prevent accidental deletion of a production database during a refactor?",
+      "options": ["`lifecycle { prevent_destroy = true }`", "`depends_on = []`", "`count = 0`", "`provider = null`"],
+      "answer": "`lifecycle { prevent_destroy = true }`",
+      "explanation": "Terraform errors out during plan/apply if a change would destroy a protected resource."
+    }
+  ],
+  "Network Security": [
+    {
+      "id": "nsec-1",
+      "difficulty": "Beginner",
+      "topic": "Encryption in Transit",
+      "question": "What security guarantees does TLS/HTTPS provide over plain HTTP?",
+      "options": ["Confidentiality (encryption), integrity (tamper detection), and server authenticity via signed certificates", "Only faster DNS lookups", "Automatic SQL injection immunity", "Unlimited bandwidth"],
+      "answer": "Confidentiality (encryption), integrity (tamper detection), and server authenticity via signed certificates",
+      "explanation": "TLS prevents eavesdropping and man-in-the-middle tampering on the wire."
+    },
+    {
+      "id": "nsec-2",
+      "difficulty": "Intermediate",
+      "topic": "Ports & Firewalls",
+      "question": "Why should internal databases (e.g., Postgres 5432) never bind publicly to `0.0.0.0/0` in cloud security groups?",
+      "options": ["Exposes the database directly to internet credential stuffing, brute-force, and zero-day exploits", "SQL queries fail over TCP 5432", "HTTPS uses port 5432", "Internal apps cannot connect to private subnets"],
+      "answer": "Exposes the database directly to internet credential stuffing, brute-force, and zero-day exploits",
+      "explanation": "Place databases in private subnets allowing ingress only from the application security group."
+    },
+    {
+      "id": "nsec-3",
+      "difficulty": "Intermediate",
+      "topic": "Zero Trust",
+      "question": "What is the core principle of Zero-Trust networking?",
+      "options": ["Never trust solely by network location—authenticate, authorize, and encrypt every request even inside the VPC", "Allow any IP on the corporate LAN full admin access", "Turn off TLS internally", "Share one SSH key across the company"],
+      "answer": "Never trust solely by network location—authenticate, authorize, and encrypt every request even inside the VPC",
+      "explanation": "Zero trust limits lateral movement if a single perimeter host is compromised."
+    },
+    {
+      "id": "nsec-4",
+      "difficulty": "Intermediate",
+      "topic": "TCP & Traffic Analysis",
+      "question": "Which sequence completes a standard TCP three-way handshake?",
+      "options": ["SYN -> SYN-ACK -> ACK", "GET -> POST -> 200", "DNS -> TLS -> FIN", "PING -> PONG -> ACK"],
+      "answer": "SYN -> SYN-ACK -> ACK",
+      "explanation": "Understanding SYN floods and TCP handshakes helps diagnose firewall drops and packet captures."
+    },
+    {
+      "id": "nsec-5",
+      "difficulty": "Advanced",
+      "topic": "IDS vs IPS",
+      "question": "How does an Intrusion Prevention System (IPS) differ from an Intrusion Detection System (IDS)?",
+      "options": ["IDS passively monitors and alerts on suspicious traffic; IPS sits inline and can actively drop/block malicious packets", "IDS blocks traffic and IPS ignores logs", "They are identical acronyms", "IPS only scans local Python files"],
+      "answer": "IDS passively monitors and alerts on suspicious traffic; IPS sits inline and can actively drop/block malicious packets",
+      "explanation": "Both inspect signatures and behavioral anomalies."
+    }
+  ],
+  "Cryptography Basics": [
+    {
+      "id": "cry-1",
+      "difficulty": "Beginner",
+      "topic": "Symmetric vs Asymmetric",
+      "question": "Why does TLS use asymmetric (public/private key) cryptography during the handshake and symmetric AES afterward?",
+      "options": ["Asymmetric crypto solves key exchange without a shared secret, while symmetric AES is orders of magnitude faster for bulk data", "AES cannot encrypt strings", "RSA is faster than AES", "Symmetric keys never expire"],
+      "answer": "Asymmetric crypto solves key exchange without a shared secret, while symmetric AES is orders of magnitude faster for bulk data",
+      "explanation": "Hybrid encryption combines convenient key establishment with high-speed bulk confidentiality."
+    },
+    {
+      "id": "cry-2",
+      "difficulty": "Intermediate",
+      "topic": "Authenticated Encryption",
+      "question": "Why prefer AES-GCM over raw AES-ECB or unauthenticated CBC?",
+      "options": ["AES-GCM provides both confidentiality and integrity/authentication (AEAD) and avoids ECB's visible plaintext block patterns", "ECB is stronger than GCM", "GCM requires no keys", "CBC hashes passwords"],
+      "answer": "AES-GCM provides both confidentiality and integrity/authentication (AEAD) and avoids ECB's visible plaintext block patterns",
+      "explanation": "Never reuse a nonce/IV with the same key in AES-GCM."
+    },
+    {
+      "id": "cry-3",
+      "difficulty": "Intermediate",
+      "topic": "Hashing vs Encryption",
+      "question": "What fundamentally distinguishes a cryptographic hash (SHA-256) from encryption (AES)?",
+      "options": ["Hashing is one-way deterministic digesting for integrity verification; encryption is reversible with the decryption key", "SHA-256 can be decrypted with the salt", "AES cannot be reversed", "Hashing makes files smaller so they unzip"],
+      "answer": "Hashing is one-way deterministic digesting for integrity verification; encryption is reversible with the decryption key",
+      "explanation": "Use SHA-256 for file checksums/signatures, Argon2/bcrypt for passwords, and AES-GCM for secret data."
+    },
+    {
+      "id": "cry-4",
+      "difficulty": "Intermediate",
+      "topic": "Digital Signatures",
+      "question": "Which key creates a digital signature and which key verifies it?",
+      "options": ["Signer signs with their private key; anyone verifies with the signer's public key", "Signer signs with public key; verifies with private key", "Both use the server password", "Signatures use Base64 only"],
+      "answer": "Signer signs with their private key; anyone verifies with the signer's public key",
+      "explanation": "Signatures prove authenticity and non-repudiation of software releases, JWTs, and certificates."
+    },
+    {
+      "id": "cry-5",
+      "difficulty": "Advanced",
+      "topic": "Forward Secrecy",
+      "question": "What does Perfect Forward Secrecy (via ephemeral ECDHE) protect against?",
+      "options": ["Even if a server's long-term private key leaks later, attackers cannot decrypt previously recorded TLS traffic", "SQL injection", "Weak user passwords", "XSS scripts"],
+      "answer": "Even if a server's long-term private key leaks later, attackers cannot decrypt previously recorded TLS traffic",
+      "explanation": "Each session derives ephemeral session keys that are discarded afterward."
+    }
+  ],
+  "Ethical Hacking": [
+    {
+      "id": "eh-1",
+      "difficulty": "Beginner",
+      "topic": "Authorization & Scope",
+      "question": "What is the mandatory prerequisite before running any penetration test or vulnerability scan against a target?",
+      "options": ["Explicit written authorization and clearly defined rules of engagement / scope", "Using a VPN", "Running Nmap quietly at midnight", "Testing only on weekends"],
+      "answer": "Explicit written authorization and clearly defined rules of engagement / scope",
+      "explanation": "Unauthorized scanning or exploitation is illegal and unethical."
+    },
+    {
+      "id": "eh-2",
+      "difficulty": "Intermediate",
+      "topic": "SSRF",
+      "question": "What is Server-Side Request Forgery (SSRF) and why is it dangerous in cloud apps?",
+      "options": ["Attacker tricks the backend into fetching internal URLs like cloud metadata `169.254.169.254` to steal IAM credentials", "Browser blocks CORS", "CSS loads slow fonts", "User forgets password"],
+      "answer": "Attacker tricks the backend into fetching internal URLs like cloud metadata `169.254.169.254` to steal IAM credentials",
+      "explanation": "Block private/link-local IP ranges after DNS resolution, validate URL allowlists, and enforce IMDSv2."
+    },
+    {
+      "id": "eh-3",
+      "difficulty": "Intermediate",
+      "topic": "CSRF",
+      "question": "How do SameSite cookies and anti-CSRF tokens protect authenticated web apps?",
+      "options": ["Prevent malicious third-party sites from forging state-changing requests using the victim's ambient browser cookies", "Encrypt the local hard drive", "Prevent SQL injection", "Compress images"],
+      "answer": "Prevent malicious third-party sites from forging state-changing requests using the victim's ambient browser cookies",
+      "explanation": "Bearer tokens in `Authorization` headers are also immune to ambient cookie CSRF."
+    },
+    {
+      "id": "eh-4",
+      "difficulty": "Intermediate",
+      "topic": "Enumeration",
+      "question": "During authorized reconnaissance, why check HTTP response headers, robots.txt, and open ports systematically?",
+      "options": ["To map attack surface, exposed admin endpoints, outdated server banners, and missing security headers", "To crash the server immediately", "To delete database logs", "To bypass TLS math"],
+      "answer": "To map attack surface, exposed admin endpoints, outdated server banners, and missing security headers",
+      "explanation": "Thorough enumeration uncovers misconfigurations before exploitation."
+    },
+    {
+      "id": "eh-5",
+      "difficulty": "Advanced",
+      "topic": "Path Traversal",
+      "question": "An endpoint `/download?file=report.pdf` lets attackers read `/etc/passwd` using `../../../../etc/passwd`. How do you fix it?",
+      "options": ["Canonicalize/resolve the path and enforce it resides strictly inside the allowed download directory (or map opaque IDs)", "Strip `'../'` once with `.replace('../', '')`", "Hide the endpoint URL", "Use POST instead of GET"],
+      "answer": "Canonicalize/resolve the path and enforce it resides strictly inside the allowed download directory (or map opaque IDs)",
+      "explanation": "Single-pass string stripping fails on `....//` tricks."
+    }
+  ],
+  "Identity and Access Management": [
+    {
+      "id": "iam-1",
+      "difficulty": "Beginner",
+      "topic": "AuthN vs AuthZ",
+      "question": "What is the difference between Authentication (AuthN) and Authorization (AuthZ)?",
+      "options": ["AuthN verifies who the user is; AuthZ checks what actions/resources that verified identity is permitted to access", "They mean the exact same thing", "AuthZ runs before login", "AuthN stores CSS permissions"],
+      "answer": "AuthN verifies who the user is; AuthZ checks what actions/resources that verified identity is permitted to access",
+      "explanation": "Both must be verified on the backend for every protected route."
+    },
+    {
+      "id": "iam-2",
+      "difficulty": "Intermediate",
+      "topic": "JWT Security",
+      "question": "Why must a backend ALWAYS verify a JWT's signature and `exp` claim instead of just Base64-decoding its payload?",
+      "options": ["JWT payloads are merely Base64-encoded (readable and forgeable by anyone) unless verified with the issuer's secret/public key", "JWTs are encrypted by default", "Base64 prevents tampering", "`exp` only works in browsers"],
+      "answer": "JWT payloads are merely Base64-encoded (readable and forgeable by anyone) unless verified with the issuer's secret/public key",
+      "explanation": "Also pin expected signing algorithms (rejecting `alg: none`) and never store secrets inside JWT claims."
+    },
+    {
+      "id": "iam-3",
+      "difficulty": "Intermediate",
+      "topic": "OAuth 2.0 & OIDC",
+      "question": "What does OpenID Connect (OIDC) add on top of OAuth 2.0?",
+      "options": ["An identity layer (ID Token) verifying user authentication, whereas OAuth 2.0 alone only delegates API authorization", "SQL database hosting", "Docker container builds", "Passwordless SSH"],
+      "answer": "An identity layer (ID Token) verifying user authentication, whereas OAuth 2.0 alone only delegates API authorization",
+      "explanation": "Use Authorization Code + PKCE for SPAs and mobile apps."
+    },
+    {
+      "id": "iam-4",
+      "difficulty": "Intermediate",
+      "topic": "RBAC & Least Privilege",
+      "question": "Why prefer scoped Role-Based Access Control (RBAC) over giving every microservice an `admin` role?",
+      "options": ["Limits blast radius so a compromised service or user can only touch its strictly required resources", "Admin roles cost more per HTTP call", "RBAC eliminates HTTPS", "Microservices cannot share roles"],
+      "answer": "Limits blast radius so a compromised service or user can only touch its strictly required resources",
+      "explanation": "Review and prune stale IAM policies regularly."
+    },
+    {
+      "id": "iam-5",
+      "difficulty": "Advanced",
+      "topic": "Token Lifecycle",
+      "question": "Why pair short-lived Access Tokens (5-15 min) with Refresh Token rotation?",
+      "options": ["Limits damage if an access token leaks while detecting stolen refresh token reuse immediately", "Access tokens cannot expire", "Refresh tokens replace passwords permanently", "Makes JWTs 10x larger"],
+      "answer": "Limits damage if an access token leaks while detecting stolen refresh token reuse immediately",
+      "explanation": "Reuse of an already-rotated refresh token signals theft so the entire session family can be revoked."
+    }
+  ],
+  "Vulnerability Assessment": [
+    {
+      "id": "va-1",
+      "difficulty": "Beginner",
+      "topic": "CVSS Scoring",
+      "question": "What does CVSS help security teams communicate during vulnerability assessment?",
+      "options": ["Standardized severity (0-10) factoring attack vector, complexity, privileges required, and CIA impact", "How fast CPU runs", "Number of lines of code", "Exact dollar cost of AWS"],
+      "answer": "Standardized severity (0-10) factoring attack vector, complexity, privileges required, and CIA impact",
+      "explanation": "Prioritize remediation by combining CVSS with real exposure (internet-facing, exploitability/EPSS) and asset criticality."
+    },
+    {
+      "id": "va-2",
+      "difficulty": "Intermediate",
+      "topic": "Supply Chain",
+      "question": "Why run automated SCA tools (`pip-audit`, `npm audit`, Trivy) in CI/CD?",
+      "options": ["Detects known CVEs in third-party libraries and container base images before shipping to production", "Rewrites React components", "Deletes old git commits", "Encrypts SQLite rows"],
+      "answer": "Detects known CVEs in third-party libraries and container base images before shipping to production",
+      "explanation": "Most modern app compromises exploit unpatched transitive dependencies or containers."
+    },
+    {
+      "id": "va-3",
+      "difficulty": "Intermediate",
+      "topic": "SAST vs DAST",
+      "question": "Distinguish SAST (Static) from DAST (Dynamic) application security testing.",
+      "options": ["SAST inspects source/bytecode without running the app; DAST probes the running app externally for runtime flaws like auth/config bugs", "SAST requires live production traffic", "DAST reads source code only", "They are identical"],
+      "answer": "SAST inspects source/bytecode without running the app; DAST probes the running app externally for runtime flaws like auth/config bugs",
+      "explanation": "Combining SAST, DAST, and dependency scanning catches both code-level and deployment-level flaws."
+    },
+    {
+      "id": "va-4",
+      "difficulty": "Intermediate",
+      "topic": "False Positives",
+      "question": "When a scanner flags a Critical CVE in a transitive dependency, what should you verify before panic-patching?",
+      "options": ["Whether the vulnerable function/code path is actually reachable and exposed in your environment, then patch or mitigate cleanly", "Delete the scanner", "Ignore all Critical CVEs", "Rename the package"],
+      "answer": "Whether the vulnerable function/code path is actually reachable and exposed in your environment, then patch or mitigate cleanly",
+      "explanation": "Reachability triage keeps remediation focused on real risk."
+    },
+    {
+      "id": "va-5",
+      "difficulty": "Intermediate",
+      "topic": "Secret Scanning",
+      "question": "If an API key is accidentally committed to git and pushed, why isn't a new commit deleting the line enough?",
+      "options": ["The secret remains in git commit history and may already be scraped—you must immediately revoke/rotate the key", "Git deletes old commits automatically after 1 minute", "`.gitignore` removes pushed commits", "Base64 hides keys"],
+      "answer": "The secret remains in git commit history and may already be scraped—you must immediately revoke/rotate the key",
+      "explanation": "Rotate exposed credentials first, then purge history if needed and add pre-commit secret scanning."
+    }
+  ],
+  "Incident Response": [
+    {
+      "id": "ir-1",
+      "difficulty": "Beginner",
+      "topic": "NIST Lifecycle",
+      "question": "What is the standard order of phases in NIST's Incident Response lifecycle?",
+      "options": ["Preparation -> Detection & Analysis -> Containment, Eradication & Recovery -> Post-Incident Activity", "Delete logs -> Reboot -> Forget", "Recovery -> Preparation -> Detection", "Eradication before Detection"],
+      "answer": "Preparation -> Detection & Analysis -> Containment, Eradication & Recovery -> Post-Incident Activity",
+      "explanation": "Preparation (runbooks, centralized logs, backups) determines how fast teams contain real incidents."
+    },
+    {
+      "id": "ir-2",
+      "difficulty": "Intermediate",
+      "topic": "Containment vs Destruction",
+      "question": "During a live compromise, why isolate/snapshot an infected VM before wiping or rebooting it?",
+      "options": ["Preserves volatile RAM, running processes, and forensic evidence needed to find root cause and lateral movement", "Reboots erase attackers forever automatically", "Snapshots double disk speed", "Wiping creates logs"],
+      "answer": "Preserves volatile RAM, running processes, and forensic evidence needed to find root cause and lateral movement",
+      "explanation": "Network isolation stops exfiltration while preserving forensic artifacts."
+    },
+    {
+      "id": "ir-3",
+      "difficulty": "Intermediate",
+      "topic": "Log Integrity",
+      "question": "Why ship application, auth, and cloud audit logs immediately to an append-only central SIEM/bucket?",
+      "options": ["Attackers gaining root on a host often tamper with local `/var/log` files; central logs preserve an untampered timeline", "Local logs cannot store timestamps", "SIEM compresses CSS", "Central logs prevent TLS errors"],
+      "answer": "Attackers gaining root on a host often tamper with local `/var/log` files; central logs preserve an untampered timeline",
+      "explanation": "Synchronized UTC timestamps (`NTP`) across services make timeline reconstruction accurate."
+    },
+    {
+      "id": "ir-4",
+      "difficulty": "Intermediate",
+      "topic": "Credential Rotation",
+      "question": "After containing an unauthorized access breach, why rotate ALL potentially exposed tokens, SSH keys, and service secrets before declaring recovery?",
+      "options": ["Assumes attackers copied valid credentials for persistent re-entry even after patching the initial bug", "Tokens expire every 2 seconds anyway", "Rotation improves CPU cache", "Users prefer new passwords weekly"],
+      "answer": "Assumes attackers copied valid credentials for persistent re-entry even after patching the initial bug",
+      "explanation": "Eradication requires closing both the vulnerability and any stolen persistence mechanisms."
+    },
+    {
+      "id": "ir-5",
+      "difficulty": "Advanced",
+      "topic": "Post-Mortem",
+      "question": "What makes a blameless post-incident review effective?",
+      "options": ["Focuses on systemic control gaps, detection blind spots, and concrete action items with owners rather than punishing individuals", "Assigns blame to the on-call engineer", "Skips root-cause analysis", "Hides findings from engineering"],
+      "answer": "Focuses on systemic control gaps, detection blind spots, and concrete action items with owners rather than punishing individuals",
+      "explanation": "Psychological safety surfaces accurate timelines so teams fix systemic weaknesses."
+    }
+  ],
+  "React Native": [
+    {
+      "id": "rn-1",
+      "difficulty": "Beginner",
+      "topic": "Core Components",
+      "question": "Why does React Native render `<View>` and `<Text>` instead of `<div>` and `<p>`?",
+      "options": ["They map directly to native iOS (`UIView`/`UILabel`) and Android (`ViewGroup`/`TextView`) UI primitives", "JavaScript cannot parse `<div>`", "Native apps run HTML inside CSS", "`<Text>` compiles to SQL"],
+      "answer": "They map directly to native iOS (`UIView`/`UILabel`) and Android (`ViewGroup`/`TextView`) UI primitives",
+      "explanation": "React Native bridges or uses JSI/Fabric to drive genuine native platform views."
+    },
+    {
+      "id": "rn-2",
+      "difficulty": "Intermediate",
+      "topic": "Lists & Performance",
+      "question": "Why use `<FlatList>` (or FlashList) instead of `.map()` inside `<ScrollView>` for 1,000 items?",
+      "options": ["`FlatList` virtualizes rendering to mount only visible viewport rows instead of creating 1,000 native views upfront", "`ScrollView` cannot scroll vertically", "`FlatList` runs on the backend", "`.map()` throws on arrays > 10"],
+      "answer": "`FlatList` virtualizes rendering to mount only visible viewport rows instead of creating 1,000 native views upfront",
+      "explanation": "View recycling keeps memory low and scrolling smooth at 60/120fps."
+    },
+    {
+      "id": "rn-3",
+      "difficulty": "Intermediate",
+      "topic": "Animations",
+      "question": "Why run complex gesture animations on the UI thread (e.g., Reanimated worklets / `useNativeDriver: true`) rather than the JS thread?",
+      "options": ["Heavy JS state/network work won't cause dropped animation frames if animations run directly on the native UI thread", "JS thread cannot calculate numbers", "Native driver skips screen rendering", "UI thread has unlimited battery"],
+      "answer": "Heavy JS state/network work won't cause dropped animation frames if animations run directly on the native UI thread",
+      "explanation": "Keeping frame updates off the JS thread prevents gesture jank."
+    },
+    {
+      "id": "rn-4",
+      "difficulty": "Intermediate",
+      "topic": "Storage Security",
+      "question": "Where should auth tokens be stored on mobile devices rather than plaintext `AsyncStorage`?",
+      "options": ["Encrypted OS Keychain/Keystore via `expo-secure-store` or `react-native-keychain`", "Global React state only", "App `package.json`", "Plaintext text file on SD card"],
+      "answer": "Encrypted OS Keychain/Keystore via `expo-secure-store` or `react-native-keychain`",
+      "explanation": "`AsyncStorage` is unencrypted and unsuitable for sensitive secrets."
+    },
+    {
+      "id": "rn-5",
+      "difficulty": "Beginner",
+      "topic": "Safe Areas",
+      "question": "Why wrap top-level mobile screens with `SafeAreaView` / `useSafeAreaInsets`?",
+      "options": ["Prevents headers and buttons from colliding with notches, Dynamic Island, status bars, and home indicators", "Encrypts API calls", "Forces portrait orientation", "Compresses images"],
+      "answer": "Prevents headers and buttons from colliding with notches, Dynamic Island, status bars, and home indicators",
+      "explanation": "Hardware insets vary across iOS and Android devices."
+    }
+  ],
+  "Flutter": [
+    {
+      "id": "fl-1",
+      "difficulty": "Beginner",
+      "topic": "Widgets",
+      "question": "How does a `StatelessWidget` differ from a `StatefulWidget` in Flutter?",
+      "options": ["`StatelessWidget` is immutable once built from props; `StatefulWidget` holds mutable `State` that triggers rebuilds via `setState()`", "`StatefulWidget` cannot accept constructor arguments", "`StatelessWidget` runs on servers", "They are identical"],
+      "answer": "`StatelessWidget` is immutable once built from props; `StatefulWidget` holds mutable `State` that triggers rebuilds via `setState()`",
+      "explanation": "Keep widgets small and push `const` constructors wherever possible to skip unnecessary rebuilds."
+    },
+    {
+      "id": "fl-2",
+      "difficulty": "Intermediate",
+      "topic": "Dart Null Safety",
+      "question": "What does Dart's sound null safety (`String name` vs `String? nickname`) prevent at compile time?",
+      "options": ["Accidental null-dereference runtime crashes unless explicitly declared nullable and safely handled", "Network latency", "Large APK size", "CSS overflow"],
+      "answer": "Accidental null-dereference runtime crashes unless explicitly declared nullable and safely handled",
+      "explanation": "Avoid reckless `!` assertions; prefer `?.`, `??`, and explicit null checks."
+    },
+    {
+      "id": "fl-3",
+      "difficulty": "Intermediate",
+      "topic": "Keys & Rebuilds",
+      "question": "When reordering or removing stateful items in a Flutter `ListView`, why pass a `ValueKey` / `ObjectKey`?",
+      "options": ["Preserves the right `State` object paired with each data item instead of matching by positional index", "Increases font size", "Compiles Dart to JavaScript", "Removes scrollbars"],
+      "answer": "Preserves the right `State` object paired with each data item instead of matching by positional index",
+      "explanation": "Element reconciliation relies on runtimeType + Key."
+    },
+    {
+      "id": "fl-4",
+      "difficulty": "Intermediate",
+      "topic": "Async UI",
+      "question": "Which built-in Flutter widgets declaratively render loading/error/data states from a `Future` or `Stream`?",
+      "options": ["`FutureBuilder` and `StreamBuilder`", "`Row` and `Column`", "`Scaffold` and `AppBar`", "`Container` and `Padding`"],
+      "answer": "`FutureBuilder` and `StreamBuilder`",
+      "explanation": "Always instantiate the `Future` in `initState` or a provider—not directly inside `build()`—to avoid re-triggering requests on every rebuild."
+    },
+    {
+      "id": "fl-5",
+      "difficulty": "Advanced",
+      "topic": "Concurrency",
+      "question": "How do you run heavy JSON parsing or image processing in Flutter without freezing UI animations?",
+      "options": ["Offload work to a separate Dart Isolate (`compute()` / `Isolate.run()`) instead of blocking the main UI isolate", "Use `sleep()`", "Call `setState` in a tight loop", "Disable Skia/Impeller"],
+      "answer": "Offload work to a separate Dart Isolate (`compute()` / `Isolate.run()`) instead of blocking the main UI isolate",
+      "explanation": "Dart is single-threaded per isolate; background isolates keep frame budgets under 8-16ms."
+    }
+  ],
+  "Mobile UI Design": [
+    {
+      "id": "mui-1",
+      "difficulty": "Beginner",
+      "topic": "Ergonomics",
+      "question": "What is the minimum recommended touch-target size in Material 3 and Apple HIG for comfortable tapping?",
+      "options": ["48x48 dp (Material) / 44x44 pt (Apple)", "12x12 px", "100x100 pt minimum", "8x8 dp"],
+      "answer": "48x48 dp (Material) / 44x44 pt (Apple)",
+      "explanation": "Adequate touch targets prevent mis-taps even when visual icons are smaller (24dp)."
+    },
+    {
+      "id": "mui-2",
+      "difficulty": "Beginner",
+      "topic": "Thumb Zone",
+      "question": "Why place primary navigation tabs and frequent CTAs at the bottom of mobile screens?",
+      "options": ["The bottom third sits comfortably within natural one-handed thumb reach", "Top bars cannot hold buttons", "Bottom pixels use less battery", "Android forbids top toolbars"],
+      "answer": "The bottom third sits comfortably within natural one-handed thumb reach",
+      "explanation": "Reserve top bars for titles, back navigation, and infrequent secondary actions."
+    },
+    {
+      "id": "mui-3",
+      "difficulty": "Intermediate",
+      "topic": "Accessibility",
+      "question": "Why test mobile layouts with OS Dynamic Type / Font Scaling set to 200%?",
+      "options": ["Ensures low-vision users don't encounter clipped labels, overlapping buttons, or broken fixed-height cards", "Makes animations run faster", "Reduces app binary size", "Enables dark mode"],
+      "answer": "Ensures low-vision users don't encounter clipped labels, overlapping buttons, or broken fixed-height cards",
+      "explanation": "Avoid rigid pixel heights on text containers; let text wrap and scroll gracefully."
+    },
+    {
+      "id": "mui-4",
+      "difficulty": "Intermediate",
+      "topic": "Feedback States",
+      "question": "Which UI states should every mobile data screen design explicitly beyond the happy path?",
+      "options": ["Loading (skeleton/spinner), Empty state with clear CTA, Error state with retry, and Offline/cached banner", "Only the populated happy path", "Just a blank white screen", "Raw JSON stack traces"],
+      "answer": "Loading (skeleton/spinner), Empty state with clear CTA, Error state with retry, and Offline/cached banner",
+      "explanation": "Mobile networks drop frequently—resilient states keep users oriented."
+    },
+    {
+      "id": "mui-5",
+      "difficulty": "Intermediate",
+      "topic": "Contrast",
+      "question": "What WCAG AA minimum contrast ratio applies to normal body text against its background?",
+      "options": ["4.5:1", "1.2:1", "2.0:1", "100:1"],
+      "answer": "4.5:1",
+      "explanation": "High contrast keeps screens legible outdoors in bright sunlight and for color/vision impairments."
+    }
+  ],
+  "App Store Deployment": [
+    {
+      "id": "asd-1",
+      "difficulty": "Beginner",
+      "topic": "Versioning",
+      "question": "How do `version` (e.g., `1.2.0`) and `buildNumber` / `versionCode` (e.g., `42`) differ in store submissions?",
+      "options": ["`version` is user-facing semantic version; `buildNumber`/`versionCode` must strictly increment on every uploaded binary", "They must always be identical strings", "Stores ignore build numbers", "Version resets to 0.1 on every patch"],
+      "answer": "`version` is user-facing semantic version; `buildNumber`/`versionCode` must strictly increment on every uploaded binary",
+      "explanation": "App Store Connect and Google Play reject uploads reusing an existing build number."
+    },
+    {
+      "id": "asd-2",
+      "difficulty": "Intermediate",
+      "topic": "Code Signing",
+      "question": "What happens if you lose your Google Play upload/signing keystore without Play App Signing enabled?",
+      "options": ["You cannot ship updates to the existing app listing and would have to publish under a new package ID", "Google emails you a new identical key", "Keystores regenerate automatically", "Users are unaffected"],
+      "answer": "You cannot ship updates to the existing app listing and would have to publish under a new package ID",
+      "explanation": "Use Google Play App Signing and back up signing credentials securely in encrypted CI/secret vaults."
+    },
+    {
+      "id": "asd-3",
+      "difficulty": "Intermediate",
+      "topic": "Beta Testing",
+      "question": "Why distribute builds through TestFlight and Google Play Internal Testing tracks before public rollout?",
+      "options": ["Validates real device installs, push notifications, permissions, and crash-free startup before public review", "Skips app signing", "Makes builds run 10x faster", "Avoids privacy disclosures"],
+      "answer": "Validates real device installs, push notifications, permissions, and crash-free startup before public review",
+      "explanation": "Pair with staged rollouts (e.g., 5% -> 25% -> 100%) and Sentry/Crashlytics monitoring."
+    },
+    {
+      "id": "asd-4",
+      "difficulty": "Intermediate",
+      "topic": "Store Review",
+      "question": "What are two common reasons mobile builds get rejected during App Store / Play Store review?",
+      "options": ["Missing privacy/data-safety disclosures or requesting sensitive permissions (camera/location) without clear user justification", "Using TypeScript", "Having dark mode", "Supporting tablets"],
+      "answer": "Missing privacy/data-safety disclosures or requesting sensitive permissions (camera/location) without clear user justification",
+      "explanation": "Also provide valid demo reviewer credentials if the app requires login."
+    },
+    {
+      "id": "asd-5",
+      "difficulty": "Advanced",
+      "topic": "OTA Updates",
+      "question": "What can Over-The-Air (OTA) JS bundle updates (like EAS Update) safely update vs what requires a full native store binary?",
+      "options": ["OTA can patch JS/UI logic and assets, whereas new native SDKs, permissions, or Info.plist/Manifest changes require a full binary rebuild", "OTA updates native Swift/Kotlin binaries silently", "OTA bypasses App Store rules for native code", "Full binaries cannot be updated"],
+      "answer": "OTA can patch JS/UI logic and assets, whereas new native SDKs, permissions, or Info.plist/Manifest changes require a full binary rebuild",
+      "explanation": "Pin runtime versions (`runtimeVersion`) so OTA bundles never load against incompatible native binaries."
+    }
+  ]
+}

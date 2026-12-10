@@ -3,3 +3,4 @@ uvicorn[standard]>=0.30
 pydantic>=2.8
 networkx>=3.3
 python-dotenv>=1.0
+pymongo[srv]>=4.8

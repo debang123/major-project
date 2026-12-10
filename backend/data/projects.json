@@ -62,7 +62,7 @@
   "REST APIs": [
     {
       "title": "Public API Explorer",
-      "description": "Design a page that fetches and filters items from the Github public API, displaying user profiles and repo lists.",
+      "description": "Design a page that fetches and filters items from the GitHub public API, displaying user profiles and repo lists.",
       "difficulty": "Intermediate",
       "estimated_hours": 6
     }
@@ -70,7 +70,7 @@
   "Testing": [
     {
       "title": "Tested Auth Utility",
-      "description": "Write a login authentication helper library and achieve 95% unit test coverage using Jest.",
+      "description": "Write a login authentication helper library and achieve 95% unit test coverage using Jest or Pytest.",
       "difficulty": "Intermediate",
       "estimated_hours": 8
     }
@@ -94,7 +94,7 @@
   "Python Basics": [
     {
       "title": "Command-line Task Manager",
-      "description": "Build a CLI script allowing users to add, delete, and list tasks saved to a local text file.",
+      "description": "Build a CLI script allowing users to add, delete, and list tasks saved to a local JSON file.",
       "difficulty": "Beginner",
       "estimated_hours": 4
     }
@@ -102,7 +102,31 @@
   "OOP": [
     {
       "title": "RPG Text Battle Engine",
-      "description": "Design a console-based battle system using python classes, encapsulation, inheritance, and polymorphism for game characters.",
+      "description": "Design a console-based battle system using Python classes, encapsulation, inheritance, and polymorphism.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 8
+    }
+  ],
+  "File Handling": [
+    {
+      "title": "Automated Log & CSV Normalizer",
+      "description": "Scan nested directories with pathlib, parse mixed CSV/JSON logs, and output clean summary reports.",
+      "difficulty": "Beginner",
+      "estimated_hours": 4
+    }
+  ],
+  "Virtual Environments": [
+    {
+      "title": "Reproducible CLI Package Starter",
+      "description": "Configure an isolated Python environment with pinned dependencies, entry-point scripts, and lockfiles.",
+      "difficulty": "Beginner",
+      "estimated_hours": 2
+    }
+  ],
+  "FastAPI & Async Python": [
+    {
+      "title": "Async AI Gateway API",
+      "description": "Build a FastAPI microservice with Pydantic validation, rate-limited async requests, and health endpoints.",
       "difficulty": "Intermediate",
       "estimated_hours": 8
     }
@@ -115,17 +139,41 @@
       "estimated_hours": 5
     }
   ],
+  "Databases": [
+    {
+      "title": "Multi-Tenant SaaS Schema & Migration Suite",
+      "description": "Design normalized relational tables with foreign keys, composite indexes, and transactional updates.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 7
+    }
+  ],
   "Pandas": [
     {
       "title": "Sales Report Generator",
-      "description": "Read multi-sheet CSV transaction records, group sales by categories/months, handle empty cells, and output summary sheets.",
+      "description": "Read multi-sheet CSV transaction records, group sales by categories/months, handle missing cells, and export summaries.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 6
+    }
+  ],
+  "NumPy": [
+    {
+      "title": "Vectorized Cosine Similarity Engine",
+      "description": "Implement normalized dot-product similarity search across embedding matrices using pure NumPy broadcasting.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 5
+    }
+  ],
+  "Data Cleaning": [
+    {
+      "title": "Messy E-Commerce Dataset Cleaner",
+      "description": "Automate deduplication, missing-value imputation, date normalization, and anomaly filtering.",
       "difficulty": "Intermediate",
       "estimated_hours": 6
     }
   ],
   "Data Visualization": [
     {
-      "title": "Covid-19 Global Analytics Dashboard",
+      "title": "Global Analytics Dashboard",
       "description": "Plot trends, heatmap regions, and draw comparison histograms using Seaborn and Plotly charts.",
       "difficulty": "Intermediate",
       "estimated_hours": 8
@@ -139,24 +187,64 @@
       "estimated_hours": 10
     }
   ],
+  "A/B Testing": [
+    {
+      "title": "Conversion Funnel Experiment Simulator",
+      "description": "Compute minimum detectable effect, sample size, and statistical significance across multi-variant funnels.",
+      "difficulty": "Advanced",
+      "estimated_hours": 8
+    }
+  ],
   "Machine Learning Basics": [
     {
       "title": "House Price Prediction",
-      "description": "Clean a housing dataset, extract key features, fit a Linear Regression model, and evaluate performance using RMSE.",
+      "description": "Clean a housing dataset, extract key features, fit a Linear Regression model, and evaluate using RMSE.",
       "difficulty": "Intermediate",
       "estimated_hours": 12
     },
     {
       "title": "Customer Churn Classifier",
-      "description": "Build a Random Forest classifier to identify customers at risk of cancellation, tuning hyper-parameters with GridSearch.",
+      "description": "Build a Random Forest classifier to identify customers at risk of cancellation, tuning hyperparameters with GridSearch.",
       "difficulty": "Intermediate",
       "estimated_hours": 15
+    }
+  ],
+  "Supervised Learning": [
+    {
+      "title": "Credit Risk Gradient Boosting Pipeline",
+      "description": "Build an end-to-end scikit-learn Pipeline with ColumnTransformer and XGBoost for imbalanced classification.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 12
+    }
+  ],
+  "Unsupervised Learning": [
+    {
+      "title": "Customer Segmentation with K-Means & PCA",
+      "description": "Reduce high-dimensional behavioral features with PCA and cluster customer personas using silhouette analysis.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 10
+    }
+  ],
+  "Model Evaluation": [
+    {
+      "title": "Model Calibration & Threshold Audit",
+      "description": "Compare ROC-AUC, PR-AUC, F1, and confusion matrices across cost-sensitive business thresholds.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 7
+    }
+  ],
+  "Feature Engineering": [
+    {
+      "title": "Time-Series Demand Feature Store",
+      "description": "Engineer rolling lags, cyclical encodings, and target encodings without leaking future data.",
+      "difficulty": "Advanced",
+      "estimated_hours": 10
     }
   ],
   "Neural Networks": [
     {
       "title": "MNIST Digit Classifier from Scratch",
-      "description": "Implement forward and backward propagation formulas manually to classify handwritten numbers.",
+      "description": "Implement forward and backward propagation formulas manually in NumPy to classify handwritten numbers.",
       "difficulty": "Advanced",
       "estimated_hours": 15
     }
@@ -164,47 +252,127 @@
   "Deep Learning": [
     {
       "title": "Image Classifier Transfer Learning",
-      "description": "Train a pre-trained network to categorize food items from a custom image dataset.",
+      "description": "Fine-tune a pretrained vision backbone to categorize custom image datasets with data augmentation.",
       "difficulty": "Advanced",
       "estimated_hours": 18
     }
   ],
   "PyTorch": [
     {
-      "title": "Sentiment Classifier",
-      "description": "Build a PyTorch network using embedding layers and LSTM cells to predict movie review polarities.",
+      "title": "Sentiment Classifier with PyTorch",
+      "description": "Build a PyTorch network using embedding layers and attention/LSTM blocks to classify review polarities.",
       "difficulty": "Advanced",
       "estimated_hours": 16
     }
   ],
+  "TensorFlow": [
+    {
+      "title": "Keras Multi-Label Image Tagger",
+      "description": "Train a tf.data + Keras Functional model and export it to SavedModel for inference.",
+      "difficulty": "Advanced",
+      "estimated_hours": 14
+    }
+  ],
+  "Natural Language Processing": [
+    {
+      "title": "Transformer Text Classifier & NER Extractor",
+      "description": "Fine-tune a Hugging Face encoder model for named entity recognition and domain classification.",
+      "difficulty": "Advanced",
+      "estimated_hours": 14
+    }
+  ],
+  "Computer Vision": [
+    {
+      "title": "Real-Time Defect Detection with YOLO",
+      "description": "Annotate sample images, train an object detector, and measure mAP@50 on held-out frames.",
+      "difficulty": "Advanced",
+      "estimated_hours": 15
+    }
+  ],
+  "Generative AI Foundations": [
+    {
+      "title": "GenAI Use-Case Architecture Blueprint",
+      "description": "Evaluate three enterprise workflows across latency, cost, privacy, and prompt vs RAG vs fine-tuning trade-offs.",
+      "difficulty": "Beginner",
+      "estimated_hours": 4
+    }
+  ],
+  "Prompt Engineering": [
+    {
+      "title": "AI Assistant System Prompts Builder",
+      "description": "Author structured system templates with JSON schemas, few-shot examples, and prompt-injection guardrails.",
+      "difficulty": "Beginner",
+      "estimated_hours": 4
+    }
+  ],
   "Large Language Models": [
     {
-      "title": "Chatbot with Memory Buffer",
-      "description": "Integrate an open-source LLM client to sustain conversations, preserving key discussion history contextually.",
+      "title": "Chatbot with Memory & Structured Outputs",
+      "description": "Integrate an LLM client with rolling conversation summarization, tool schemas, and token budgeting.",
       "difficulty": "Advanced",
       "estimated_hours": 12
     }
   ],
   "Retrieval Augmented Generation": [
     {
-      "title": "PDF Document Q&A Bot",
-      "description": "Create a system that processes PDF files, chunks text into a vector store, and uses RAG to answer queries grounded in the file.",
+      "title": "Hybrid RAG Document Q&A Copilot",
+      "description": "Chunk technical docs, combine BM25 + dense cosine search via RRF, and generate answers with inline source citations.",
       "difficulty": "Advanced",
-      "estimated_hours": 20
+      "estimated_hours": 16
     }
   ],
-  "Prompt Engineering": [
+  "Vector Databases": [
     {
-      "title": "AI Assistant System Prompts Builder",
-      "description": "Author structured system templates for different personas and test outputs systematically against safety guardrails.",
+      "title": "Semantic Knowledge Index with Metadata Filters",
+      "description": "Index 5,000+ document chunks in Qdrant or Chroma with HNSW tuning and role-based payload filtering.",
+      "difficulty": "Advanced",
+      "estimated_hours": 10
+    }
+  ],
+  "AI Agents & Tool Use": [
+    {
+      "title": "Autonomous Research & Code-Review Agent",
+      "description": "Build a ReAct/LangGraph agent with web/DB tools, retry guardrails, and structured final verification.",
+      "difficulty": "Advanced",
+      "estimated_hours": 16
+    }
+  ],
+  "LLM Evaluation & Guardrails": [
+    {
+      "title": "Automated RAG Triad & Hallucination Harness",
+      "description": "Create a 50-case golden evaluation dataset measuring context recall, faithfulness, and PII/injection checks.",
+      "difficulty": "Advanced",
+      "estimated_hours": 10
+    }
+  ],
+  "Fine-Tuning & LoRA": [
+    {
+      "title": "Domain-Adapted LoRA Assistant",
+      "description": "Fine-tune an open-weights 7B model using QLoRA on curated Q&A pairs and compare against base RAG.",
+      "difficulty": "Advanced",
+      "estimated_hours": 14
+    }
+  ],
+  "MLOps & Model Serving": [
+    {
+      "title": "Containerized Model Serving & Drift Monitor",
+      "description": "Serve an ML/LLM endpoint with FastAPI + Docker, track latency/drift metrics, and automate CI model checks.",
+      "difficulty": "Advanced",
+      "estimated_hours": 14
+    }
+  ],
+  "Linux Basics": [
+    {
+      "title": "Automated Server Health & Backup Script",
+      "description": "Write a bash script monitoring disk, CPU, and systemd logs with scheduled cron rotation.",
       "difficulty": "Beginner",
-      "estimated_hours": 3
+      "estimated_hours": 4
     }
   ],
   "Docker": [
     {
-      "title": "Dockerized Web App Stack",
-      "description": "Write Dockerfiles for a frontend and backend, configuring a compose file to spin up databases together.",
+      "title": "Dockerized AI & Web App Stack",
+      "description": "Write multi-stage Dockerfiles for a React frontend and FastAPI backend connected via Docker Compose.",
       "difficulty": "Intermediate",
       "estimated_hours": 5
     }
@@ -212,7 +380,7 @@
   "Kubernetes": [
     {
       "title": "Microservice Deployment Cluster",
-      "description": "Deploy a multi-service web app, defining YAML manifests for rolling-update Deployments, Services, and Ingress routing.",
+      "description": "Deploy a multi-service web app with YAML manifests for rolling Deployments, Services, HPA, and Ingress.",
       "difficulty": "Advanced",
       "estimated_hours": 15
     }
@@ -220,7 +388,7 @@
   "CI/CD": [
     {
       "title": "Lint, Test, and Deploy Pipeline",
-      "description": "Construct a GitHub actions YAML workflow triggered on PR events to check styles, run tests, and publish to hosting.",
+      "description": "Construct a GitHub Actions YAML workflow triggered on PR events to lint, run pytest, and publish builds.",
       "difficulty": "Intermediate",
       "estimated_hours": 6
     }
@@ -228,23 +396,71 @@
   "AWS Basics": [
     {
       "title": "Static Web Hosting and CDN Setup",
-      "description": "Configure S3 bucket page hosting, distribute content globally via CloudFront CDN, and set up secure SSL certificates.",
+      "description": "Configure S3 bucket hosting, distribute content globally via CloudFront CDN, and configure IAM least-privilege roles.",
       "difficulty": "Intermediate",
       "estimated_hours": 5
     }
   ],
+  "Infrastructure as Code": [
+    {
+      "title": "Terraform Modular Cloud Stack",
+      "description": "Provision a VPC, S3 storage, and containerized compute service cleanly using reusable Terraform modules.",
+      "difficulty": "Advanced",
+      "estimated_hours": 10
+    }
+  ],
   "Network Security": [
     {
-      "title": "Packet Capture Port Scanner",
-      "description": "Write a Python script that analyzes networks, lists open ports, and flags potential security exposures.",
+      "title": "Packet Capture & Port Audit Script",
+      "description": "Analyze local network captures, inspect open ports, and document TLS/firewall hardening steps.",
       "difficulty": "Intermediate",
+      "estimated_hours": 10
+    }
+  ],
+  "Cryptography Basics": [
+    {
+      "title": "Encrypted File Vault CLI",
+      "description": "Build a Python CLI encrypting files with AES-GCM, Argon2 key derivation, and SHA-256 integrity checks.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 8
+    }
+  ],
+  "Ethical Hacking": [
+    {
+      "title": "OWASP Juice Shop Vulnerability Walkthrough",
+      "description": "Identify, exploit safely in a local lab, and patch SQLi, XSS, and broken access control flaws.",
+      "difficulty": "Advanced",
+      "estimated_hours": 12
+    }
+  ],
+  "Identity and Access Management": [
+    {
+      "title": "RBAC & OAuth2 Token Verifier",
+      "description": "Implement role-based access middleware with short-lived JWTs, refresh rotation, and audit logging.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 8
+    }
+  ],
+  "Vulnerability Assessment": [
+    {
+      "title": "Automated Container & Dependency Audit Report",
+      "description": "Scan a sample app stack for CVEs, score risk using CVSS, and draft a prioritized remediation plan.",
+      "difficulty": "Intermediate",
+      "estimated_hours": 6
+    }
+  ],
+  "Incident Response": [
+    {
+      "title": "Simulated Breach Timeline & Playbook",
+      "description": "Reconstruct attacker lateral movement from auth/nginx logs and author a containment playbook.",
+      "difficulty": "Advanced",
       "estimated_hours": 10
     }
   ],
   "React Native": [
     {
       "title": "Daily Habit Tracker App",
-      "description": "Build a React Native app with checklists, custom streak counts, and reminders using local push notifications.",
+      "description": "Build a React Native app with checklists, custom streak counts, and local reminders.",
       "difficulty": "Intermediate",
       "estimated_hours": 15
     }
@@ -255,6 +471,30 @@
       "description": "Develop a Dart app fetching live coin price tickers and plotting chart histories in Flutter.",
       "difficulty": "Intermediate",
       "estimated_hours": 12
+    }
+  ],
+  "Mobile UI Design": [
+    {
+      "title": "Accessible Fintech Mobile Prototype",
+      "description": "Design responsive mobile screens following Material 3 spacing, contrast, and thumb-zone ergonomics.",
+      "difficulty": "Beginner",
+      "estimated_hours": 6
+    }
+  ],
+  "App Store Deployment": [
+    {
+      "title": "Automated Beta Release Pipeline",
+      "description": "Configure EAS Build signing, semantic versioning, and TestFlight/Internal Track deployment.",
+      "difficulty": "Advanced",
+      "estimated_hours": 6
+    }
+  ],
+  "Security Basics": [
+    {
+      "title": "Hardened Login & Input Validation Service",
+      "description": "Refactor a vulnerable API to enforce parameterized SQL, bcrypt hashing, rate limits, and secure headers.",
+      "difficulty": "Beginner",
+      "estimated_hours": 5
     }
   ]
 }

@@ -1,6 +1,28 @@
 import json
+import os
 import sqlite3
 from pathlib import Path
+
+def _load_env_file():
+    env_path = Path(__file__).resolve().parents[1] / ".env"
+    if not env_path.exists():
+        return
+    try:
+        from dotenv import load_dotenv
+        load_dotenv(env_path)
+    except Exception:
+        for raw in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            k = k.strip()
+            v = v.strip().strip('"').strip("'")
+            if k and k not in os.environ:
+                os.environ[k] = v
+
+
+_load_env_file()
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -14,6 +36,12 @@ def connection():
 
 
 def init_db():
+    # If MongoDB is configured, initialize MongoDB indexes as well
+    from . import store
+    if store.is_mongo():
+        store.init_mongo_indexes()
+        return
+
     conn = connection()
     conn.executescript("""
     PRAGMA foreign_keys=ON;
@@ -64,12 +92,56 @@ def init_db():
       message TEXT NOT NULL, details TEXT NOT NULL DEFAULT '{}', created_at TEXT DEFAULT CURRENT_TIMESTAMP,
       FOREIGN KEY(learner_id) REFERENCES learners(id) ON DELETE CASCADE
     );
+    CREATE TABLE IF NOT EXISTS chat_messages (
+      id INTEGER PRIMARY KEY, learner_id INTEGER NOT NULL, role TEXT NOT NULL,
+      mode TEXT NOT NULL DEFAULT 'qa', content TEXT NOT NULL,
+      meta TEXT NOT NULL DEFAULT '{}', created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY(learner_id) REFERENCES learners(id) ON DELETE CASCADE
+    );
+    CREATE TABLE IF NOT EXISTS certificates (
+      id INTEGER PRIMARY KEY, learner_id INTEGER NOT NULL, certificate_code TEXT NOT NULL,
+      learner_name TEXT NOT NULL, skill TEXT NOT NULL, course_title TEXT NOT NULL,
+      score REAL NOT NULL, assessment_type TEXT NOT NULL DEFAULT 'skill',
+      issued_at TEXT DEFAULT CURRENT_TIMESTAMP,
+      UNIQUE(learner_id, skill),
+      FOREIGN KEY(learner_id) REFERENCES learners(id) ON DELETE CASCADE
+    );
+    CREATE TABLE IF NOT EXISTS users (
+      id INTEGER PRIMARY KEY,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL UNIQUE,
+      password_hash TEXT NOT NULL DEFAULT '',
+      role TEXT NOT NULL DEFAULT 'learner',
+      learner_id INTEGER,
+      auth_provider TEXT NOT NULL DEFAULT 'password',
+      google_sub TEXT DEFAULT '',
+      avatar_url TEXT DEFAULT '',
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY(learner_id) REFERENCES learners(id) ON DELETE SET NULL
+    );
+    CREATE TABLE IF NOT EXISTS user_sessions (
+      token TEXT PRIMARY KEY,
+      user_id INTEGER NOT NULL,
+      expires_at TEXT NOT NULL,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
     """)
     # Lightweight forward migrations keep existing demo databases usable.
     columns = {r[1] for r in conn.execute("PRAGMA table_info(learners)")}
     if "updated_at" not in columns:
         conn.execute("ALTER TABLE learners ADD COLUMN updated_at TEXT")
-    conn.commit(); conn.close()
+
+    user_cols = {r[1] for r in conn.execute("PRAGMA table_info(users)")}
+    if "auth_provider" not in user_cols:
+        conn.execute("ALTER TABLE users ADD COLUMN auth_provider TEXT NOT NULL DEFAULT 'password'")
+    if "google_sub" not in user_cols:
+        conn.execute("ALTER TABLE users ADD COLUMN google_sub TEXT DEFAULT ''")
+    if "avatar_url" not in user_cols:
+        conn.execute("ALTER TABLE users ADD COLUMN avatar_url TEXT DEFAULT ''")
+
+    conn.commit()
+    conn.close()
 
 
 def catalog(name):
